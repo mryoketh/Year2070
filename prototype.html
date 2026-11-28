@@ -2492,9 +2492,11 @@
     const btnSyncSheetsNow = document.getElementById('btnSyncSheetsNow');
     const btnOpenSheetsDoc = document.getElementById('btnOpenSheetsDoc');
 
+    const DEFAULT_SPREADSHEET_URL = 'https://docs.google.com/spreadsheets/d/1SHhNfmNrE9Kp1Tmj7MpT92W6SpcqSkHymksEyGMyl70/edit?gid=255369030';
+
     function updateSheetsModalUI() {
       const apiUrl = localStorage.getItem('gt_planner_sheets_api_url') || '';
-      const docUrl = localStorage.getItem('gt_planner_sheets_url') || '';
+      const docUrl = localStorage.getItem('gt_planner_sheets_url') || DEFAULT_SPREADSHEET_URL;
       if (inputSheetsApiUrl) inputSheetsApiUrl.value = apiUrl;
       if (inputSheetsDocUrl) inputSheetsDocUrl.value = docUrl;
       if (sheetsStatusBadge) {
@@ -2503,7 +2505,7 @@
           sheetsStatusBadge.style.background = '#e6f4ea';
           sheetsStatusBadge.style.color = '#137333';
         } else {
-          sheetsStatusBadge.textContent = '⚪ ยังไม่เชื่อมต่อ';
+          sheetsStatusBadge.textContent = '⚪ ยังไม่เชื่อมต่อ API';
           sheetsStatusBadge.style.background = '#f1f3f4';
           sheetsStatusBadge.style.color = '#5f6368';
         }
@@ -2558,7 +2560,7 @@
 
     if (btnOpenSheetsDoc) {
       btnOpenSheetsDoc.onclick = () => {
-        const docUrl = (inputSheetsDocUrl ? inputSheetsDocUrl.value : '').trim() || 'https://docs.google.com/spreadsheets/';
+        const docUrl = (inputSheetsDocUrl ? inputSheetsDocUrl.value : '').trim() || DEFAULT_SPREADSHEET_URL;
         window.open(docUrl, '_blank');
       };
     }
