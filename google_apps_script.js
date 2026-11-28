@@ -3,18 +3,19 @@
  * Yearly Planner 2570 (Year 2027) - Google Sheets Cloud Database Backend
  * =========================================================================
  * คำแนะนำการติดตั้ง (เพียง 1 นาที):
- * 1. สร้าง Google Sheet ใหม่ที่ https://sheets.new
+ * 1. สร้าง Google Sheet หรือเปิดชีตเดิม:
+ *    https://docs.google.com/spreadsheets/d/1SHhNfmNrE9Kp1Tmj7MpT92W6SpcqSkHymksEyGMyl70/edit
  * 2. ไปที่เมนู "ส่วนขยาย" (Extensions) > "Apps Script"
  * 3. ลบโค้ดเดิมออกทั้งหมด แล้ววางโค้ดไฟล์นี้ลงไป
  * 4. กดปุ่มสีน้ำเงิน "การทำให้ใช้งานได้" (Deploy) > "การทำให้ใช้งานได้รายการใหม่" (New deployment)
  * 5. คลิกไอคอนฟันเฟือง เลือกประเภทเป็น "เว็บแอป" (Web app)
  * 6. ตั้งค่าดังนี้:
  *    - คำอธิบาย (Description): Yearly Planner Database
- *    - ดำเนินการในฐานะ (Execute as): "ฉัน" (Me - your email)
+ *    - ดำเนินการในฐานะ (Execute as): "ฉัน" (Me - sirithapeschool@gmail.com)
  *    - ผู้มีสิทธิ์เข้าถึง (Who has access): "ทุกคน" (Anyone) **สำคัญมาก**
  * 7. กด "การทำให้ใช้งานได้" (Deploy) และให้สิทธิ์เข้าถึง (Authorize access)
- * 8. คัดลอก "URL ของเว็บแอป" (ขึ้นต้นด้วย https://script.google.com/macros/s/...)
- *    นำไปวางในปุ่ม "Database Google Sheets" บนหน้าเว็บแอปได้ทันทีครับ!
+ * 8. คัดลอก "URL ของเว็บแอป" (https://script.google.com/macros/s/.../exec)
+ *    นำไปใช้งานกับระบบปฏิทินวางแผนงานประจำปีได้ทันทีครับ!
  * =========================================================================
  */
 
