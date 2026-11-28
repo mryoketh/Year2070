@@ -1261,7 +1261,12 @@
         </div>
         <span class="brand-title">ปฏิทินวางแผนงาน</span>
       </div>
-      <button class="btn-today" id="btnToday">วันนี้</button>
+            <button class="btn-today" id="btnToday">วันนี้</button>
+
+      <!-- AUTO SAVE STATUS BADGE (อยู่หลังวันที่และเวลา) -->
+      <div class="auto-save-badge" id="autoSaveBadge" title="ระบบบันทึกข้อมูลทุกการเปลี่ยนแปลงอัตโนมัติแบบเรียลไทม์">
+        <i class="fa-solid fa-cloud-arrow-up"></i> <span>บันทึกอัตโนมัติแล้ว</span>
+      </div>
 
       <!-- View Filter Buttons: ทั้งปี, 6 เดือน (สลับ 6 เดือนแรก/หลัง), ไตรมาส (สลับ Q1, Q2, Q3, Q4) -->
       <div class="quarter-filter-group" id="quarterFilterGroup">
@@ -1287,10 +1292,7 @@
         <i class="fa-solid fa-file-export"></i>
       </button>
 
-      <!-- AUTO SAVE STATUS BADGE -->
-      <div class="auto-save-badge" id="autoSaveBadge" title="ระบบบันทึกข้อมูลทุกการเปลี่ยนแปลงลงในเบราว์เซอร์อัตโนมัติแบบเรียลไทม์">
-        <i class="fa-solid fa-cloud-arrow-up"></i> <span>บันทึกอัตโนมัติแล้ว</span>
-      </div>
+
 
       <!-- Database Google Sheets Button -->
       <button class="btn-tool" id="btnGoogleSheets" style="display:none;" title="เปิดฐานข้อมูล Google Sheets" style="background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4); color: #10b981; font-weight: 500;">
