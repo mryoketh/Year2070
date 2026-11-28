@@ -1498,7 +1498,7 @@
   <div class="toast-pill" id="toastPill">บันทึกข้อมูลสำเร็จ</div>
 
   <script>
-    const DEFAULT_SHEETS_API_URL = 'https://script.google.com/macros/s/AKfycbwkGARc9EeKtycG7XnjFhx6HIGHTMe3FdDxT-h_YhWarVhg2WDqWXSUs0566XuUwIg4/exec';
+    const DEFAULT_SHEETS_API_URL = 'https://script.google.com/macros/s/AKfycbznr-iA06suGWLbXB8OrLwde4_fx4uGzUMfSbxyfrrFwWC3sSimXWZ_SKm3Oaf3896V/exec';
     const DEFAULT_SPREADSHEET_URL = 'https://docs.google.com/spreadsheets/d/1SHhNfmNrE9Kp1Tmj7MpT92W6SpcqSkHymksEyGMyl70/edit?gid=255369030';
 
     const MONTHS = [
@@ -1591,7 +1591,11 @@
       const hh = String(now.getHours()).padStart(2, '0');
       const mm = String(now.getMinutes()).padStart(2, '0');
       const ss = String(now.getSeconds()).padStart(2, '0');
-      badge.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> <span>บันทึกอัตโนมัติแล้ว (' + hh + ':' + mm + ':' + ss + ')</span>';
+      if (synced) {
+        badge.innerHTML = '<i class="fa-solid fa-cloud-arrow-up" style="color: #1e8e3e;"></i> <span style="color: #137333; font-weight: 600;">ซิงค์ลง ' + (targetName || 'Google Sheets') + ' แล้ว (' + hh + ':' + mm + ':' + ss + ')</span>';
+      } else {
+        badge.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> <span>บันทึกอัตโนมัติแล้ว (' + hh + ':' + mm + ':' + ss + ')</span>';
+      }
     }
 
     function saveData() {
@@ -1601,6 +1605,29 @@
         localStorage.setItem('gt_planner_year_v14', currentYear);
         localStorage.setItem('gt_planner_last_saved', new Date().toISOString());
         updateAutoSaveBadge(false);
+
+        // ซิงค์อัตโนมัติลง Google Sheets ในพื้นหลังแบบ Real-time
+        const sheetsApiUrl = localStorage.getItem('gt_planner_sheets_api_url') || DEFAULT_SHEETS_API_URL;
+        if (sheetsApiUrl) {
+          const payload = JSON.stringify({
+            version: "2.1_GoogleCalendarEdition",
+            year: currentYear,
+            departments: departments,
+            data: data,
+            updatedAt: new Date().toISOString()
+          });
+
+          fetch(sheetsApiUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: payload
+          })
+          .then(() => {
+            updateAutoSaveBadge(true, 'Google Sheets');
+          })
+          .catch(() => {});
+        }
       } catch(e) {
         console.error('saveData error:', e);
       }
@@ -2101,7 +2128,8 @@
           document.querySelectorAll('.activity-col').forEach(c => c.classList.remove('drag-over'));
         });
 
-        itemEl.querySelector('.activity-text').onclick = (e) => {
+        itemEl.onclick = (e) => {
+          if (e.target.closest('.activity-actions') || e.target.closest('.activity-drag-handle')) return;
           openActivityEdit(m, colIndex, itemIdx, e);
         };
 
