@@ -394,24 +394,104 @@
       align-items: center;
     }
 
-    .btn-month-left {
+    /* Month Header Left Actions: ปุ่มเพิ่มแผนก และ ปุ่มเพิ่มกิจกรรม ต่อท้ายกัน */
+    .month-header-left {
       position: absolute;
       left: 6px;
       top: 50%;
       transform: translateY(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      z-index: 2;
+    }
+
+    .btn-month-left, .btn-month-act {
       background: #ffffff;
       border: 1px solid #cbd5e1;
       color: #334155;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 12px;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 3px;
-      transition: all 0.15s;
-      opacity: 0.9;
+      transition: all 0.15s ease;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+      line-height: 1.2;
+      opacity: 0.92;
+    }
+
+    .month-cell:hover .btn-month-left,
+    .month-cell:hover .btn-month-act {
+      opacity: 1;
+    }
+
+    .btn-month-left:hover, .btn-month-act:hover {
+      background: #eef2ff;
+      border-color: var(--google-blue);
+      color: var(--google-blue);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+    }
+
+    /* Top Toolbar Quarterly Segmented Filter */
+    .quarter-filter-group {
+      display: inline-flex;
+      align-items: center;
+      background: #f1f3f4;
+      padding: 2px;
+      border-radius: 20px;
+      gap: 2px;
+      border: 1px solid #dadce0;
+      margin-left: 8px;
+    }
+
+    .btn-quarter {
+      background: transparent;
+      border: none;
+      color: #5f6368;
+      padding: 4px 10px;
+      border-radius: 16px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-quarter:hover {
+      color: var(--google-text-title);
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .btn-quarter.active {
+      background: #ffffff;
+      color: var(--google-blue);
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(60,64,67,0.2);
+    }
+
+    /* Auto Save Status Badge */
+    .auto-save-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: #1e8e3e;
+      background: #e6f4ea;
+      padding: 3px 9px;
+      border-radius: 12px;
+      user-select: none;
+      transition: all 0.2s ease;
+      border: 1px solid #ceead6;
+      white-space: nowrap;
+    }
+
+    .auto-save-badge i {
+      font-size: 0.78rem;
     }
 
     .month-cell:hover .btn-month-left {
@@ -673,29 +753,40 @@
     }
 
     .btn-add-col-item {
-      background: #f8fafd;
-      border: 1px dashed var(--google-border);
-      color: var(--google-text-secondary);
-      border-radius: 4px;
-      padding: 1.5px 0;
-      font-size: 0.64rem;
+      display: none !important;
+    }
+
+    /* Single Add Activity Button for Month Card */
+    .btn-add-month-activity {
+      width: 100%;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      color: #64748b;
+      border-radius: 5px;
+      padding: 3.5px 0;
+      font-size: 0.72rem;
       font-weight: 600;
       cursor: pointer;
-      opacity: 0.55;
-      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 3px;
       transition: all 0.15s ease;
-      margin-top: auto;
+      opacity: 0.75;
+      flex-shrink: 0;
     }
 
-    .month-cell:hover .btn-add-col-item {
-      opacity: 0.9;
-    }
-
-    .btn-add-col-item:hover {
+    .month-cell:hover .btn-add-month-activity {
       opacity: 1;
-      background: var(--google-hover);
-      color: var(--google-text-title);
-      border-color: #c6c9cc;
+      border-color: #94a3b8;
+      color: #1e293b;
+    }
+
+    .btn-add-month-activity:hover {
+      background: #eff6ff;
+      border-color: var(--google-blue);
+      color: var(--google-blue);
     }
 
     .month-empty-state {
@@ -1126,7 +1217,7 @@
 
     /* Print View */
     @media print {
-      .top-toolbar, .btn-month-left, .btn-month-right, .btn-add-col-item, .activity-actions, .activity-drag-handle, .modal-backdrop, .toast-pill, .single-month-nav button, .col-header-del {
+      .top-toolbar, .auto-save-badge, .quarter-filter-group, .btn-month-left, .btn-month-act, .btn-month-right, .btn-header-add-activity, .btn-add-col-item, .btn-add-month-activity, .single-month-add-wrap, .activity-actions, .activity-drag-handle, .modal-backdrop, .toast-pill, .single-month-nav button, .col-header-del {
         display: none !important;
       }
       html, body {
@@ -1165,6 +1256,13 @@
         <span class="brand-title">ปฏิทินวางแผนงาน</span>
       </div>
       <button class="btn-today" id="btnToday">วันนี้</button>
+
+      <!-- View Filter Buttons: ทั้งปี, 6 เดือน (สลับ 6 เดือนแรก/หลัง), ไตรมาส (สลับ Q1, Q2, Q3, Q4) -->
+      <div class="quarter-filter-group" id="quarterFilterGroup">
+        <button class="btn-quarter active" id="btnViewAll" data-view="ALL" title="แสดงครบทั้ง 12 เดือน">ทั้งปี</button>
+        <button class="btn-quarter" id="btnViewHalf" data-view="HALF" title="คลิกเพื่อสลับ 6 เดือนแรก / 6 เดือนหลัง">6 เดือนแรก</button>
+        <button class="btn-quarter" id="btnViewQuarter" data-view="QUARTER" title="คลิกเพื่อสลับ Q1, Q2, Q3, Q4">Q1</button>
+      </div>
     </div>
 
     <!-- Department Google Chips Bar in Header -->
@@ -1173,25 +1271,24 @@
     </div>
 
     <div class="toolbar-actions">
-      <!-- CREATE BUTTON -->
-      <button class="btn-create-fab" id="btnCreateEvent" title="สร้างกิจกรรมใหม่">
-        <span class="google-plus-icon">+</span>
-        <span>สร้าง</span>
-      </button>
-
       <!-- OPEN FILE BUTTON -->
       <button class="btn-tool open" id="btnOpenFile" title="เปิดไฟล์ข้อมูลที่บันทึกไว้ (.json)">
         <i class="fa-solid fa-folder-open"></i> เปิดไฟล์
       </button>
 
-      <!-- SAVE FILE BUTTON -->
-      <button class="btn-tool save" id="btnSaveFile" title="บันทึกข้อมูลเป็นไฟล์และบันทึกลงเครื่อง">
-        <i class="fa-solid fa-floppy-disk"></i> เซฟข้อมูล
+      <!-- EXPORT FILE BUTTON -->
+      <button class="btn-tool save" id="btnSaveFile" title="Export data to .json file">
+        <i class="fa-solid fa-file-export"></i> Export
       </button>
 
-      <!-- Edit Departments Button -->
-      <button class="btn-tool" id="btnEditDepts" title="ตั้งค่าชื่อแผนก สี และไอคอน">
-        <i class="fa-solid fa-palette"></i> จัดการแผนก
+      <!-- AUTO SAVE STATUS BADGE -->
+      <div class="auto-save-badge" id="autoSaveBadge" title="ระบบบันทึกข้อมูลทุกการเปลี่ยนแปลงลงในเบราว์เซอร์อัตโนมัติแบบเรียลไทม์">
+        <i class="fa-solid fa-cloud-arrow-up"></i> <span>บันทึกอัตโนมัติแล้ว</span>
+      </div>
+
+      <!-- Database Google Sheets Button -->
+      <button class="btn-tool" id="btnGoogleSheets" title="เปิดฐานข้อมูล Google Sheets" style="background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.4); color: #10b981; font-weight: 500;">
+        <i class="fa-solid fa-table"></i> Database Google Sheets
       </button>
 
       <!-- Year Selector -->
@@ -1238,6 +1335,9 @@
         </button>
         <button class="btn-tool" id="btnAddDeptSingleMonth" style="margin-left: 10px;">
           <i class="fa-solid fa-plus"></i> เพิ่มแผนกในเดือนนี้
+        </button>
+        <button class="btn-tool save" id="btnAddActivitySingleMonth" style="margin-left: 8px;">
+          <i class="fa-solid fa-plus"></i> เพิ่มกิจกรรม
         </button>
       </div>
 
@@ -1313,6 +1413,12 @@
 
         <!-- Activity Form Inputs -->
         <div>
+          <div style="margin-bottom: 12px;" id="activityDeptGroup">
+            <label style="font-size: 0.78rem; font-weight: 700; color: #5f6368; margin-bottom: 4px; display: block;">แผนก</label>
+            <select id="activityDeptInput" class="single-input" style="margin-bottom: 0; height: 38px; cursor: pointer;">
+            </select>
+          </div>
+
           <div style="margin-bottom: 12px;">
             <label style="font-size: 0.78rem; font-weight: 700; color: #5f6368; margin-bottom: 4px; display: block;">วันที่เลือก (หรือคลิกเลือกบนปฏิทิน)</label>
             <select id="activityDayInput" class="single-input" style="margin-bottom: 0; height: 38px; cursor: pointer;">
@@ -1408,11 +1514,68 @@
       saveData();
     }
 
+    function updateAutoSaveBadge(syncedToDisk = false) {
+      const badge = document.getElementById('autoSaveBadge');
+      if (!badge) return;
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      if (syncedToDisk) {
+        badge.innerHTML = `<i class="fa-solid fa-cloud-arrow-up" style="color: #1e8e3e;"></i> <span>ซิงค์ลงไดรฟ์ C แล้ว (${hh}:${mm}:${ss})</span>`;
+      } else {
+        badge.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> <span>บันทึกอัตโนมัติแล้ว (${hh}:${mm}:${ss})</span>`;
+      }
+    }
+
     function saveData() {
       localStorage.setItem('gt_planner_data_v14', JSON.stringify(data));
       localStorage.setItem('gt_planner_depts_v14', JSON.stringify(departments));
       localStorage.setItem('gt_planner_year_v14', currentYear);
       localStorage.setItem('gt_planner_last_saved', new Date().toISOString());
+      updateAutoSaveBadge(false);
+
+      // ซิงค์ตรงเข้าไฟล์บนไดรฟ์ C ทันทีผ่าน Backend API
+      const payload = {
+        version: "2.1_GoogleCalendarEdition",
+        year: currentYear,
+        departments: departments,
+        data: data,
+        updatedAt: new Date().toISOString()
+      };
+
+      fetch('/api/data', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+      .then(res => {
+        if (res.ok) {
+          updateAutoSaveBadge(true);
+        }
+      })
+      .catch(() => {
+        // รองรับการทำงานออฟไลน์หรือบน Static Hosting
+      });
+    }
+
+    // โหลดข้อมูลล่าสุดจากไดรฟ์ C ทันทีที่เปิดหน้าเว็บ
+    function loadInitialDataFromDisk() {
+      fetch('/api/data')
+        .then(res => res.ok ? res.json() : null)
+        .then(resData => {
+          if (resData && (resData.data || resData.departments)) {
+            if (resData.data) data = resData.data;
+            if (resData.departments) departments = resData.departments;
+            if (resData.year) currentYear = resData.year;
+            localStorage.setItem('gt_planner_data_v14', JSON.stringify(data));
+            localStorage.setItem('gt_planner_depts_v14', JSON.stringify(departments));
+            localStorage.setItem('gt_planner_year_v14', currentYear);
+            renderApp();
+            updateAutoSaveBadge(true);
+          }
+        })
+        .catch(() => {});
     }
 
     // Helper Functions for Data compatibility
@@ -1451,6 +1614,7 @@
     const btnPrevMonth = document.getElementById('btnPrevMonth');
     const btnNextMonth = document.getElementById('btnNextMonth');
     const btnAddDeptSingleMonth = document.getElementById('btnAddDeptSingleMonth');
+    const btnAddActivitySingleMonth = document.getElementById('btnAddActivitySingleMonth');
 
     const yearInput = document.getElementById('yearInput');
     const calIconYear = document.getElementById('calIconYear');
@@ -1479,6 +1643,8 @@
 
     const activityModal = document.getElementById('activityModal');
     const activityModalTitle = document.getElementById('activityModalTitle');
+    const activityDeptGroup = document.getElementById('activityDeptGroup');
+    const activityDeptInput = document.getElementById('activityDeptInput');
     const activityModalInput = document.getElementById('activityModalInput');
     const activityDayInput = document.getElementById('activityDayInput');
     const btnDeleteFromModal = document.getElementById('btnDeleteFromModal');
@@ -1499,7 +1665,7 @@
       setTimeout(() => toastPill.classList.remove('show'), 2400);
     }
 
-    // 💾 SAVE TO FILE
+    // 📤 EXPORT TO FILE (ส่งออกข้อมูล)
     btnSaveFile.onclick = () => {
       saveData();
       const exportObject = {
@@ -1519,7 +1685,7 @@
       dl.click();
       dl.remove();
 
-      showToast(`💾 บันทึกและดาวน์โหลดไฟล์ Yearly_Planner_${currentYear}.json เรียบร้อยแล้ว`, 'success');
+      showToast(`Exported Yearly_Planner_${currentYear}.json successfully`, 'success');
     };
 
     // 📂 OPEN FILE
@@ -1554,13 +1720,19 @@
       reader.readAsText(file);
     };
 
-    btnCreateEvent.onclick = () => {
-      // Create quick event in current active or first month
-      const m = expandedMonth || 1;
-      const dept = departments[0];
-      addItem(m, 0, "กิจกรรมใหม่");
-      showToast(`เพิ่มกิจกรรมใหม่ในเดือน${MONTHS[m - 1]} เรียบร้อยแล้ว`);
-    };
+    if (btnCreateEvent) {
+      btnCreateEvent.onclick = () => {
+        const m = expandedMonth || 1;
+        openAddActivityModal(m);
+      };
+    }
+
+    if (btnAddActivitySingleMonth) {
+      btnAddActivitySingleMonth.onclick = () => {
+        const m = expandedMonth || 1;
+        openAddActivityModal(m);
+      };
+    }
 
     // แสดงวันที่ตามด้วยเวลาแบบเรียลไทม์แทนคำว่า "วันนี้"
     function updateLiveDateTime() {
@@ -1584,6 +1756,16 @@
       renderApp();
       showToast(`เปิดดูเดือนปัจจุบัน (${MONTHS[now.getMonth()]})`);
     };
+
+    const brandLogoHome = document.getElementById('brandLogoHome');
+    if (brandLogoHome) {
+      brandLogoHome.style.cursor = 'pointer';
+      brandLogoHome.onclick = () => {
+        currentViewMode = 'ALL';
+        expandedMonth = null;
+        renderApp();
+      };
+    }
 
     function renderDeptSummary() {
       deptSummaryBar.innerHTML = '';
@@ -1616,11 +1798,100 @@
       }
     }
 
-    // 12-Month Grid View: HIGHLIGHTED DARK GRAY MONTH HEADERS
+    // View States: ทั้งปี, 6 เดือน (สลับ 6 เดือนแรก/หลัง), ไตรมาส (วนลูป Q1 -> Q2 -> Q3 -> Q4 -> Q1)
+    let currentViewMode = 'ALL'; // 'ALL', 'HALF', 'QUARTER'
+    let currentHalf = 'H1';      // 'H1' (ม.ค. - มิ.ย.) หรือ 'H2' (ก.ค. - ธ.ค.)
+    let currentQuarter = 'Q1';   // 'Q1', 'Q2', 'Q3', 'Q4'
+
+    const btnViewAll = document.getElementById('btnViewAll');
+    const btnViewHalf = document.getElementById('btnViewHalf');
+    const btnViewQuarter = document.getElementById('btnViewQuarter');
+
+    if (btnViewAll) {
+      btnViewAll.onclick = () => {
+        currentViewMode = 'ALL';
+        expandedMonth = null;
+        renderApp();
+      };
+    }
+
+    if (btnViewHalf) {
+      btnViewHalf.onclick = () => {
+        if (currentViewMode !== 'HALF') {
+          currentViewMode = 'HALF';
+        } else {
+          // สลับระหว่าง 6 เดือนแรก กับ 6 เดือนหลัง
+          currentHalf = (currentHalf === 'H1') ? 'H2' : 'H1';
+        }
+        expandedMonth = null;
+        renderApp();
+      };
+    }
+
+    if (btnViewQuarter) {
+      btnViewQuarter.onclick = () => {
+        if (currentViewMode !== 'QUARTER') {
+          currentViewMode = 'QUARTER';
+        } else {
+          // วนลูป Q1 -> Q2 -> Q3 -> Q4 -> Q1 ตามคำสั่งบอส
+          const cycle = { Q1: 'Q2', Q2: 'Q3', Q3: 'Q4', Q4: 'Q1' };
+          currentQuarter = cycle[currentQuarter] || 'Q1';
+        }
+        expandedMonth = null;
+        renderApp();
+      };
+    }
+
+    // Grid View: แสดงทั้งปี 12 เดือน, แบบ 6 เดือน (ครึ่งปีแรก/หลัง), หรือ แสดงทีละ 1 ไตรมาส (3 เดือน)
     function renderGrid() {
       gridContainer.innerHTML = '';
 
-      for (let m = 1; m <= 12; m++) {
+      let monthsToShow = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+
+      if (currentViewMode === 'ALL') {
+        monthsToShow = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+        gridContainer.style.gridTemplateColumns = 'repeat(4, 1fr)';
+        gridContainer.style.gridTemplateRows = 'repeat(3, 1fr)';
+      } else if (currentViewMode === 'HALF') {
+        if (currentHalf === 'H1') {
+          monthsToShow = [1, 2, 3, 4, 5, 6];
+        } else {
+          monthsToShow = [7, 8, 9, 10, 11, 12];
+        }
+        gridContainer.style.gridTemplateColumns = 'repeat(3, 1fr)';
+        gridContainer.style.gridTemplateRows = 'repeat(2, 1fr)';
+      } else if (currentViewMode === 'QUARTER') {
+        if (currentQuarter === 'Q1') monthsToShow = [1, 2, 3];
+        else if (currentQuarter === 'Q2') monthsToShow = [4, 5, 6];
+        else if (currentQuarter === 'Q3') monthsToShow = [7, 8, 9];
+        else if (currentQuarter === 'Q4') monthsToShow = [10, 11, 12];
+
+        gridContainer.style.gridTemplateColumns = 'repeat(3, 1fr)';
+        gridContainer.style.gridTemplateRows = '1fr';
+      }
+
+      // ปรับปุ่ม Active และข้อความบนปุ่มแบบไดนามิก
+      if (btnViewAll) btnViewAll.classList.toggle('active', currentViewMode === 'ALL');
+      if (btnViewHalf) {
+        btnViewHalf.classList.toggle('active', currentViewMode === 'HALF');
+        btnViewHalf.textContent = (currentHalf === 'H1') ? '6 เดือนแรก' : '6 เดือนหลัง';
+        btnViewHalf.title = (currentHalf === 'H1')
+          ? 'มุมมอง 6 เดือนแรก (ม.ค. - มิ.ย.) - คลิกเพื่อสลับเป็น 6 เดือนหลัง'
+          : 'มุมมอง 6 เดือนหลัง (ก.ค. - ธ.ค.) - คลิกเพื่อสลับเป็น 6 เดือนแรก';
+      }
+      if (btnViewQuarter) {
+        btnViewQuarter.classList.toggle('active', currentViewMode === 'QUARTER');
+        btnViewQuarter.textContent = currentQuarter;
+        const qTitles = {
+          Q1: 'ไตรมาส 1 (ม.ค. - มี.ค.) - คลิกเพื่อสลับเป็น Q2',
+          Q2: 'ไตรมาส 2 (เม.ย. - มิ.ย.) - คลิกเพื่อสลับเป็น Q3',
+          Q3: 'ไตรมาส 3 (ก.ค. - ก.ย.) - คลิกเพื่อสลับเป็น Q4',
+          Q4: 'ไตรมาส 4 (ต.ค. - ธ.ค.) - คลิกเพื่อสลับเป็น Q1'
+        };
+        btnViewQuarter.title = qTitles[currentQuarter] || 'คลิกเพื่อสลับไตรมาส Q1-Q4';
+      }
+
+      for (const m of monthsToShow) {
         const monthName = MONTHS[m - 1];
         const monthCols = data[m] || [];
 
@@ -1629,13 +1900,18 @@
 
         const season = MONTH_SEASONS[m - 1];
 
-        // Header with Soft Gray and Season Icon
+        // Header: ปุ่มเพิ่มแผนก และ ปุ่มเพิ่มกิจกรรม อยู่ทางซ้ายต่อท้ายกันอย่างลงตัว
         const header = document.createElement('div');
         header.className = 'month-header';
         header.innerHTML = `
-          <button class="btn-month-left" onclick="openAddDeptModal(${m})" title="เพิ่มแผนกในเดือน${monthName}">
-            <i class="fa-solid fa-plus"></i> แผนก
-          </button>
+          <div class="month-header-left">
+            <button class="btn-month-left" onclick="openAddDeptModal(${m})" title="เพิ่มแผนกในเดือน${monthName}">
+              <i class="fa-solid fa-plus"></i> แผนก
+            </button>
+            <button class="btn-month-act" onclick="openAddActivityModal(${m}); event.stopPropagation();" title="เพิ่มกิจกรรมในเดือน${monthName}">
+              <i class="fa-solid fa-plus"></i> กิจกรรม
+            </button>
+          </div>
           <div class="month-title" onclick="zoomMonth(${m})" title="เดือน ${monthName} (${season.season}) คลิกเพื่อขยายเต็มหน้าจอ">
             <span class="season-icon" title="${season.season}">${season.emoji}</span>
             <span>${monthName} ${currentYear}</span>
@@ -1676,6 +1952,14 @@
       const season = MONTH_SEASONS[m - 1];
       singleMonthTitle.innerHTML = `<span class="season-icon" style="font-size: 1.5rem;">${season.emoji}</span> <span>${monthName} ${currentYear} <small style="font-size: 0.85rem; opacity: 0.75; font-weight: 500;">(${season.season})</small></span>`;
       singleMonthCols.innerHTML = '';
+
+      if (currentViewMode === 'HALF') {
+        btnBackToGrid.innerHTML = `<i class="fa-solid fa-arrow-left"></i> กลับสู่ ${currentHalf === 'H1' ? '6 เดือนแรก' : '6 เดือนหลัง'}`;
+      } else if (currentViewMode === 'QUARTER') {
+        btnBackToGrid.innerHTML = `<i class="fa-solid fa-arrow-left"></i> กลับสู่ ${currentQuarter}`;
+      } else {
+        btnBackToGrid.innerHTML = `<i class="fa-solid fa-arrow-left"></i> กลับสู่มุมมอง 12 เดือน`;
+      }
 
       const monthCols = data[m] || [];
 
@@ -1787,17 +2071,6 @@
       });
 
       colEl.appendChild(itemsList);
-
-      // + Add Item Button at bottom of column
-      const addBtn = document.createElement('button');
-      addBtn.className = 'btn-add-col-item';
-      addBtn.innerHTML = `+ เพิ่ม`;
-      addBtn.title = `เพิ่มกิจกรรมในแผนก ${dept.name}`;
-      addBtn.onclick = () => {
-        const count = (colData.items || []).length + 1;
-        addItem(m, colIndex, `กิจกรรม ${count}`, null);
-      };
-      colEl.appendChild(addBtn);
 
       return colEl;
     }
@@ -1953,6 +2226,92 @@
       }
     };
 
+    // เปิด Modal เพิ่มกิจกรรมใหม่ (1 ปุ่มต่อเดือน)
+    window.openAddActivityModal = function(month, preselectedCol = 0) {
+      if (!data[month] || data[month].length === 0) {
+        data[month] = [{ deptId: departments[0].id, items: [] }];
+        saveData();
+      }
+
+      activeActivityEdit = { month, isNew: true };
+      activityModalTitle.innerHTML = `<i class="fa-solid fa-circle-plus" style="color: var(--google-blue);"></i> เพิ่มกิจกรรม (เดือน${MONTHS[month - 1]} ${currentYear})`;
+      activityModalInput.value = '';
+      btnDeleteFromModal.style.display = 'none';
+
+      // Dropdown เลือกแผนก
+      const monthCols = data[month] || [];
+      let deptOpts = '';
+      monthCols.forEach((c, idx) => {
+        const d = getDept(c.deptId);
+        const sel = (idx === preselectedCol) ? 'selected' : '';
+        deptOpts += `<option value="${idx}" ${sel}>${d.name}</option>`;
+      });
+      activityDeptInput.innerHTML = deptOpts;
+      activityDeptGroup.style.display = (monthCols.length > 1) ? 'block' : 'none';
+
+      // Dropdown วันที่
+      let currentDay = null;
+      const totalDays = getDaysInMonth(month, currentYear);
+      let dayOpts = `<option value="">-- ไม่ระบุวันที่ --</option>`;
+      for (let d = 1; d <= totalDays; d++) {
+        dayOpts += `<option value="${d}">วันที่ ${d}</option>`;
+      }
+      activityDayInput.innerHTML = dayOpts;
+
+      // Render Interactive Visual Calendar
+      function renderMiniCal(selectedD) {
+        miniCalMonthYear.textContent = `${MONTHS[month - 1]} ${currentYear}`;
+        if (selectedD) {
+          miniCalSelectedBadge.textContent = `(วันที่ ${selectedD})`;
+          activityDayInput.value = String(selectedD);
+        } else {
+          miniCalSelectedBadge.textContent = '';
+          activityDayInput.value = '';
+        }
+
+        let y = parseInt(currentYear, 10);
+        if (isNaN(y)) y = 2027;
+        if (y > 2400) y -= 543;
+        else if (y < 100) y += 1957;
+        const firstDayOfWeek = new Date(y, month - 1, 1).getDay();
+
+        miniCalDaysGrid.innerHTML = '';
+        for (let i = 0; i < firstDayOfWeek; i++) {
+          const emptyCell = document.createElement('div');
+          emptyCell.className = 'mini-cal-day empty';
+          miniCalDaysGrid.appendChild(emptyCell);
+        }
+        for (let d = 1; d <= totalDays; d++) {
+          const dayCell = document.createElement('div');
+          dayCell.className = `mini-cal-day ${selectedD === d ? 'selected' : ''}`;
+          dayCell.textContent = d;
+          dayCell.onclick = () => {
+            currentDay = d;
+            renderMiniCal(d);
+          };
+          miniCalDaysGrid.appendChild(dayCell);
+        }
+      }
+
+      renderMiniCal(null);
+
+      activityDayInput.onchange = () => {
+        const val = activityDayInput.value;
+        currentDay = val ? parseInt(val, 10) : null;
+        renderMiniCal(currentDay);
+      };
+
+      btnClearSelectedDay.onclick = () => {
+        currentDay = null;
+        renderMiniCal(null);
+      };
+
+      activityModal.classList.add('active');
+      setTimeout(() => {
+        activityModalInput.focus();
+      }, 60);
+    };
+
     window.openActivityEdit = function(month, colIndex, itemIdx, e) {
       if (e) e.stopPropagation();
       if (!data[month] || !data[month][colIndex] || !data[month][colIndex].items) return;
@@ -1961,9 +2320,21 @@
       let currentDay = getItemDay(rawItem);
       const dept = getDept(data[month][colIndex].deptId);
 
-      activeActivityEdit = { month, colIndex, itemIdx };
+      activeActivityEdit = { month, colIndex, itemIdx, isNew: false };
       activityModalTitle.innerHTML = `<i class="fa-regular fa-pen-to-square" style="color: var(--google-blue);"></i> แก้ไขกิจกรรม (${dept.name} - เดือน${MONTHS[month - 1]})`;
       activityModalInput.value = currentText;
+      btnDeleteFromModal.style.display = 'inline-flex';
+
+      // Dropdown เลือกแผนก
+      const monthCols = data[month] || [];
+      let deptOpts = '';
+      monthCols.forEach((c, idx) => {
+        const d = getDept(c.deptId);
+        const sel = (idx === colIndex) ? 'selected' : '';
+        deptOpts += `<option value="${idx}" ${sel}>${d.name}</option>`;
+      });
+      activityDeptInput.innerHTML = deptOpts;
+      activityDeptGroup.style.display = (monthCols.length > 1) ? 'block' : 'none';
 
       // Populate Days dropdown for this specific month
       const totalDays = getDaysInMonth(month, currentYear);
@@ -2035,7 +2406,10 @@
     btnCancelActivityModal.onclick = () => activityModal.classList.remove('active');
 
     btnDeleteFromModal.onclick = () => {
-      if (!activeActivityEdit) return;
+      if (!activeActivityEdit || activeActivityEdit.isNew) {
+        activityModal.classList.remove('active');
+        return;
+      }
       const { month, colIndex, itemIdx } = activeActivityEdit;
       if (data[month] && data[month][colIndex] && data[month][colIndex].items) {
         data[month][colIndex].items.splice(itemIdx, 1);
@@ -2051,13 +2425,37 @@
       const text = activityModalInput.value.trim();
       const rawDay = activityDayInput.value;
       const day = rawDay ? parseInt(rawDay, 10) : null;
-      const { month, colIndex, itemIdx } = activeActivityEdit;
+      const { month, isNew } = activeActivityEdit;
 
-      if (text && data[month] && data[month][colIndex]) {
-        data[month][colIndex].items[itemIdx] = {
-          text: text,
-          day: day
-        };
+      if (!text) {
+        alert('กรุณากรอกชื่อกิจกรรม');
+        return;
+      }
+
+      const targetColIndex = parseInt(activityDeptInput.value, 10) || 0;
+
+      if (isNew) {
+        if (!data[month]) data[month] = [];
+        if (!data[month][targetColIndex]) {
+          data[month][targetColIndex] = { deptId: departments[0].id, items: [] };
+        }
+        if (!data[month][targetColIndex].items) data[month][targetColIndex].items = [];
+        data[month][targetColIndex].items.push({ text: text, day: day });
+        saveData();
+        renderApp();
+        showToast(`เพิ่มกิจกรรมในเดือน${MONTHS[month - 1]} เรียบร้อยแล้ว`);
+      } else {
+        const { colIndex, itemIdx } = activeActivityEdit;
+        if (targetColIndex !== colIndex && !isNaN(targetColIndex)) {
+          data[month][colIndex].items.splice(itemIdx, 1);
+          if (!data[month][targetColIndex]) {
+            data[month][targetColIndex] = { deptId: departments[targetColIndex % departments.length].id, items: [] };
+          }
+          if (!data[month][targetColIndex].items) data[month][targetColIndex].items = [];
+          data[month][targetColIndex].items.push({ text: text, day: day });
+        } else {
+          data[month][colIndex].items[itemIdx] = { text: text, day: day };
+        }
         saveData();
         renderApp();
         showToast('บันทึกกิจกรรมเรียบร้อย');
@@ -2094,7 +2492,17 @@
       deptModal.classList.add('active');
     }
 
-    btnEditDepts.onclick = openDeptModal;
+    const btnGoogleSheets = document.getElementById('btnGoogleSheets');
+    if (btnGoogleSheets) {
+      btnGoogleSheets.onclick = () => {
+        let currentUrl = localStorage.getItem('gt_planner_sheets_url') || 'https://docs.google.com/spreadsheets/';
+        const newUrl = prompt('🔗 ใส่ลิงก์ Google Sheets ของคุณ หรือกด ตกลง เพื่อเปิดชีตทันที:', currentUrl);
+        if (newUrl !== null && newUrl.trim() !== '') {
+          localStorage.setItem('gt_planner_sheets_url', newUrl.trim());
+          window.open(newUrl.trim(), '_blank');
+        }
+      };
+    }
     deptSummaryBar.onclick = openDeptModal;
     btnCancelDeptModal.onclick = () => deptModal.classList.remove('active');
 
@@ -2149,6 +2557,7 @@
     }
 
     renderApp();
+    loadInitialDataFromDisk();
   </script>
 </body>
 </html>
