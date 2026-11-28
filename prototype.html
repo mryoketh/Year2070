@@ -2287,83 +2287,28 @@
       }
     };
 
-    // เปิด Modal เพิ่มกิจกรรมใหม่ (1 ปุ่มต่อเดือน)
-    window.openAddActivityModal = function(month, preselectedCol = 0) {
+    // เพิ่มกิจกรรมใหม่ลงแผนกแรกทันทีแบบ 1 คลิก (ออโต้ลงแผนกแรก ไม่ต้องถามค่า setting หรือเปิดหน้าต่างใดๆ)
+    window.openAddActivityModal = function(month) {
       if (!data[month] || data[month].length === 0) {
         data[month] = [{ deptId: departments[0].id, items: [] }];
-        saveData();
+      } else if (!data[month][0]) {
+        data[month][0] = { deptId: departments[0].id, items: [] };
+      }
+      if (!data[month][0].items) {
+        data[month][0].items = [];
       }
 
-      // แผนกแรกเสมอตามคำสั่งบอส (ไม่ต้องถามค่า setting)
-      const firstDept = departments[0] || { id: 1, name: 'แผนกแรก' };
-      activityModalTitle.innerHTML = `<i class="fa-solid fa-circle-plus" style="color: var(--google-blue);"></i> เพิ่มกิจกรรม (${firstDept.name} - เดือน${MONTHS[month - 1]} ${currentYear})`;
-      activityModalInput.value = '';
-      btnDeleteFromModal.style.display = 'none';
+      // เพิ่มกิจกรรมลงแผนกแรกทันที
+      const newItem = { text: "กิจกรรมใหม่", day: null };
+      data[month][0].items.push(newItem);
+      const newIdx = data[month][0].items.length - 1;
 
-      // ล็อกเป้าหมายลงแผนกแรกเสมอ (index 0) ไม่มีการถามค่า setting
-      activityDeptInput.value = "0";
+      // 3. บันทึกและเรนเดอร์ทันทีบนหน้าจอ
+      saveData();
+      renderApp();
 
-      // Dropdown วันที่
-      let currentDay = null;
-      const totalDays = getDaysInMonth(month, currentYear);
-      let dayOpts = `<option value="">-- ไม่ระบุวันที่ --</option>`;
-      for (let d = 1; d <= totalDays; d++) {
-        dayOpts += `<option value="${d}">วันที่ ${d}</option>`;
-      }
-      activityDayInput.innerHTML = dayOpts;
-
-      // Render Interactive Visual Calendar
-      function renderMiniCal(selectedD) {
-        miniCalMonthYear.textContent = `${MONTHS[month - 1]} ${currentYear}`;
-        if (selectedD) {
-          miniCalSelectedBadge.textContent = `(วันที่ ${selectedD})`;
-          activityDayInput.value = String(selectedD);
-        } else {
-          miniCalSelectedBadge.textContent = '';
-          activityDayInput.value = '';
-        }
-
-        let y = parseInt(currentYear, 10);
-        if (isNaN(y)) y = 2027;
-        if (y > 2400) y -= 543;
-        else if (y < 100) y += 1957;
-        const firstDayOfWeek = new Date(y, month - 1, 1).getDay();
-
-        miniCalDaysGrid.innerHTML = '';
-        for (let i = 0; i < firstDayOfWeek; i++) {
-          const emptyCell = document.createElement('div');
-          emptyCell.className = 'mini-cal-day empty';
-          miniCalDaysGrid.appendChild(emptyCell);
-        }
-        for (let d = 1; d <= totalDays; d++) {
-          const dayCell = document.createElement('div');
-          dayCell.className = `mini-cal-day ${selectedD === d ? 'selected' : ''}`;
-          dayCell.textContent = d;
-          dayCell.onclick = () => {
-            currentDay = d;
-            renderMiniCal(d);
-          };
-          miniCalDaysGrid.appendChild(dayCell);
-        }
-      }
-
-      renderMiniCal(null);
-
-      activityDayInput.onchange = () => {
-        const val = activityDayInput.value;
-        currentDay = val ? parseInt(val, 10) : null;
-        renderMiniCal(currentDay);
-      };
-
-      btnClearSelectedDay.onclick = () => {
-        currentDay = null;
-        renderMiniCal(null);
-      };
-
-      activityModal.classList.add('active');
-      setTimeout(() => {
-        activityModalInput.focus();
-      }, 60);
+      const firstDeptName = (departments[0] && departments[0].name) ? departments[0].name : 'แผนกแรก';
+      showToast(`⚡ เพิ่มกิจกรรมลง ${firstDeptName} (${MONTHS[month - 1]}) เรียบร้อยแล้ว`);
     };
 
     window.openActivityEdit = function(month, colIndex, itemIdx, e) {
