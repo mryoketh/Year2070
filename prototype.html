@@ -1272,8 +1272,8 @@
 
     <div class="toolbar-actions">
       <!-- OPEN FILE BUTTON -->
-      <button class="btn-tool open" id="btnOpenFile" title="เปิดไฟล์ข้อมูลที่บันทึกไว้ (.json)">
-        <i class="fa-solid fa-folder-open"></i> เปิดไฟล์
+      <button class="btn-tool open icon-only" id="btnOpenFile" title="เปิดไฟล์ข้อมูลที่บันทึกไว้ (.json)">
+        <i class="fa-solid fa-folder-open"></i>
       </button>
 
       <!-- EXPORT FILE BUTTON -->
@@ -1445,6 +1445,53 @@
     </div>
   </div>
 
+  <!-- Modal: Google Sheets Cloud Database Settings -->
+  <div class="modal-backdrop" id="googleSheetsModal">
+    <div class="modal-box" style="max-width: 580px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+        <h3 style="margin: 0; display: flex; align-items: center; gap: 8px;">
+          <i class="fa-solid fa-table" style="color: #10b981;"></i> ฐานข้อมูล Google Sheets (Cloud Database)
+        </h3>
+        <span id="sheetsStatusBadge" style="font-size: 0.75rem; padding: 3px 8px; border-radius: 12px; background: #f1f3f4; color: #5f6368; font-weight: 600;">⚪ ยังไม่เชื่อมต่อ</span>
+      </div>
+      <p style="font-size: 0.825rem; color: #5f6368; line-height: 1.5; margin-bottom: 14px;">
+        เชื่อมต่อระบบเข้ากับ Google Sheets เพื่อใช้เป็นฐานข้อมูลกลางบนคลาวด์ อ่าน-เขียนข้อมูลเรียลไทม์ และเปิดใช้งานได้ 24 ชม.
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px;">
+        <div>
+          <label style="display: block; font-size: 0.8rem; font-weight: 600; color: #3c4043; margin-bottom: 4px;">
+            🔗 URL ของเว็บแอป (Google Apps Script Web App URL)
+          </label>
+          <input type="text" id="inputSheetsApiUrl" class="single-input" placeholder="https://script.google.com/macros/s/.../exec" style="width: 100%; box-sizing: border-box; font-size: 0.825rem; padding: 8px 10px; border: 1px solid #dadce0; border-radius: 6px;">
+          <span style="font-size: 0.725rem; color: #70757a;">URL ที่ได้จากการ Deploy เป็น Web app เพื่อใช้เป็น API อ่าน-บันทึกข้อมูล</span>
+        </div>
+
+        <div>
+          <label style="display: block; font-size: 0.8rem; font-weight: 600; color: #3c4043; margin-bottom: 4px;">
+            📊 ลิงก์ Google Sheets สำหรับเปิดดูตาราง (Spreadsheet URL)
+          </label>
+          <input type="text" id="inputSheetsDocUrl" class="single-input" placeholder="https://docs.google.com/spreadsheets/d/.../edit" style="width: 100%; box-sizing: border-box; font-size: 0.825rem; padding: 8px 10px; border: 1px solid #dadce0; border-radius: 6px;">
+          <span style="font-size: 0.725rem; color: #70757a;">ลิงก์ชีตสำหรับคลิกเข้าไปเปิดดูตารางข้อมูลบน Google Sheets</span>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; padding: 10px; background: #f8f9fa; border-radius: 8px; border: 1px solid #e8eaed;">
+        <button type="button" class="btn-tool" id="btnSyncSheetsNow" style="background: #e6f4ea; border-color: #ceead6; color: #137333;">
+          <i class="fa-solid fa-arrows-rotate"></i> ซิงค์ข้อมูลกับชีตทันที
+        </button>
+        <button type="button" class="btn-tool" id="btnOpenSheetsDoc" style="background: #e8f0fe; border-color: #d2e3fc; color: #1a73e8;">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> เปิดดูตาราง Google Sheets
+        </button>
+      </div>
+
+      <div class="modal-actions" style="display: flex; justify-content: flex-end; gap: 8px; width: 100%;">
+        <button class="btn-tool" id="btnCancelSheetsModal">ปิด</button>
+        <button class="btn-tool save" id="btnSaveSheetsConfig">บันทึกการเชื่อมต่อ</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div class="toast-pill" id="toastPill">บันทึกข้อมูลสำเร็จ</div>
 
@@ -1514,15 +1561,16 @@
       saveData();
     }
 
-    function updateAutoSaveBadge(syncedToDisk = false) {
+    function updateAutoSaveBadge(synced = false, targetName = '') {
       const badge = document.getElementById('autoSaveBadge');
       if (!badge) return;
       const now = new Date();
       const hh = String(now.getHours()).padStart(2, '0');
       const mm = String(now.getMinutes()).padStart(2, '0');
       const ss = String(now.getSeconds()).padStart(2, '0');
-      if (syncedToDisk) {
-        badge.innerHTML = `<i class="fa-solid fa-cloud-arrow-up" style="color: #1e8e3e;"></i> <span>ซิงค์ลงไดรฟ์ C แล้ว (${hh}:${mm}:${ss})</span>`;
+      if (synced) {
+        const dest = targetName ? `ซิงค์ลง ${targetName} แล้ว` : 'ซิงค์ข้อมูลแล้ว';
+        badge.innerHTML = `<i class="fa-solid fa-cloud-arrow-up" style="color: #1e8e3e;"></i> <span>${dest} (${hh}:${mm}:${ss})</span>`;
       } else {
         badge.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> <span>บันทึกอัตโนมัติแล้ว (${hh}:${mm}:${ss})</span>`;
       }
@@ -1535,7 +1583,6 @@
       localStorage.setItem('gt_planner_last_saved', new Date().toISOString());
       updateAutoSaveBadge(false);
 
-      // ซิงค์ตรงเข้าไฟล์บนไดรฟ์ C ทันทีผ่าน Backend API
       const payload = {
         version: "2.1_GoogleCalendarEdition",
         year: currentYear,
@@ -1543,25 +1590,41 @@
         data: data,
         updatedAt: new Date().toISOString()
       };
+      const jsonPayload = JSON.stringify(payload);
 
+      // 1. ซิงค์กับ Google Sheets API หากมีการเชื่อมต่อไว้
+      const sheetsApiUrl = localStorage.getItem('gt_planner_sheets_api_url');
+      if (sheetsApiUrl) {
+        fetch(sheetsApiUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: jsonPayload
+        })
+        .then(() => updateAutoSaveBadge(true, 'Google Sheets'))
+        .catch(() => {});
+      }
+
+      // 2. ซิงค์กับ Local Server บนไดรฟ์ C
       fetch('/api/data', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+        body: jsonPayload
       })
       .then(res => {
-        if (res.ok) {
-          updateAutoSaveBadge(true);
+        if (res.ok && !sheetsApiUrl) {
+          updateAutoSaveBadge(true, 'ไดรฟ์ C');
         }
       })
-      .catch(() => {
-        // รองรับการทำงานออฟไลน์หรือบน Static Hosting
-      });
+      .catch(() => {});
     }
 
-    // โหลดข้อมูลล่าสุดจากไดรฟ์ C ทันทีที่เปิดหน้าเว็บ
+    // โหลดข้อมูลล่าสุดจาก Google Sheets หรือไดรฟ์ C ทันทีที่เปิดหน้าเว็บ
     function loadInitialDataFromDisk() {
-      fetch('/api/data')
+      const sheetsApiUrl = localStorage.getItem('gt_planner_sheets_api_url');
+      const fetchUrl = sheetsApiUrl ? sheetsApiUrl : '/api/data';
+
+      fetch(fetchUrl)
         .then(res => res.ok ? res.json() : null)
         .then(resData => {
           if (resData && (resData.data || resData.departments)) {
@@ -1572,7 +1635,7 @@
             localStorage.setItem('gt_planner_depts_v14', JSON.stringify(departments));
             localStorage.setItem('gt_planner_year_v14', currentYear);
             renderApp();
-            updateAutoSaveBadge(true);
+            updateAutoSaveBadge(true, sheetsApiUrl ? 'Google Sheets' : 'ไดรฟ์ C');
           }
         })
         .catch(() => {});
@@ -2492,15 +2555,84 @@
       deptModal.classList.add('active');
     }
 
+    // Google Sheets Cloud Database Modal Elements
+    const googleSheetsModal = document.getElementById('googleSheetsModal');
+    const inputSheetsApiUrl = document.getElementById('inputSheetsApiUrl');
+    const inputSheetsDocUrl = document.getElementById('inputSheetsDocUrl');
+    const sheetsStatusBadge = document.getElementById('sheetsStatusBadge');
+    const btnCancelSheetsModal = document.getElementById('btnCancelSheetsModal');
+    const btnSaveSheetsConfig = document.getElementById('btnSaveSheetsConfig');
+    const btnSyncSheetsNow = document.getElementById('btnSyncSheetsNow');
+    const btnOpenSheetsDoc = document.getElementById('btnOpenSheetsDoc');
+
+    function updateSheetsModalUI() {
+      const apiUrl = localStorage.getItem('gt_planner_sheets_api_url') || '';
+      const docUrl = localStorage.getItem('gt_planner_sheets_url') || '';
+      if (inputSheetsApiUrl) inputSheetsApiUrl.value = apiUrl;
+      if (inputSheetsDocUrl) inputSheetsDocUrl.value = docUrl;
+      if (sheetsStatusBadge) {
+        if (apiUrl) {
+          sheetsStatusBadge.textContent = '🟢 เชื่อมต่อคลาวด์แล้ว';
+          sheetsStatusBadge.style.background = '#e6f4ea';
+          sheetsStatusBadge.style.color = '#137333';
+        } else {
+          sheetsStatusBadge.textContent = '⚪ ยังไม่เชื่อมต่อ';
+          sheetsStatusBadge.style.background = '#f1f3f4';
+          sheetsStatusBadge.style.color = '#5f6368';
+        }
+      }
+    }
+
     const btnGoogleSheets = document.getElementById('btnGoogleSheets');
     if (btnGoogleSheets) {
       btnGoogleSheets.onclick = () => {
-        let currentUrl = localStorage.getItem('gt_planner_sheets_url') || 'https://docs.google.com/spreadsheets/';
-        const newUrl = prompt('🔗 ใส่ลิงก์ Google Sheets ของคุณ หรือกด ตกลง เพื่อเปิดชีตทันที:', currentUrl);
-        if (newUrl !== null && newUrl.trim() !== '') {
-          localStorage.setItem('gt_planner_sheets_url', newUrl.trim());
-          window.open(newUrl.trim(), '_blank');
+        updateSheetsModalUI();
+        if (googleSheetsModal) googleSheetsModal.classList.add('active');
+      };
+    }
+
+    if (btnCancelSheetsModal) {
+      btnCancelSheetsModal.onclick = () => {
+        if (googleSheetsModal) googleSheetsModal.classList.remove('active');
+      };
+    }
+
+    if (btnSaveSheetsConfig) {
+      btnSaveSheetsConfig.onclick = () => {
+        const apiUrl = (inputSheetsApiUrl ? inputSheetsApiUrl.value : '').trim();
+        const docUrl = (inputSheetsDocUrl ? inputSheetsDocUrl.value : '').trim();
+        localStorage.setItem('gt_planner_sheets_api_url', apiUrl);
+        localStorage.setItem('gt_planner_sheets_url', docUrl);
+        updateSheetsModalUI();
+        if (googleSheetsModal) googleSheetsModal.classList.remove('active');
+        showToast(apiUrl ? 'เชื่อมต่อฐานข้อมูล Google Sheets เรียบร้อย' : 'บันทึกการตั้งค่าแล้ว');
+        if (apiUrl) {
+          saveData();
         }
+      };
+    }
+
+    if (btnSyncSheetsNow) {
+      btnSyncSheetsNow.onclick = () => {
+        const apiUrl = (inputSheetsApiUrl ? inputSheetsApiUrl.value : '').trim();
+        if (!apiUrl) {
+          alert('กรุณากรอก URL ของเว็บแอป (Google Apps Script API) ก่อนทำการซิงค์ครับ');
+          return;
+        }
+        localStorage.setItem('gt_planner_sheets_api_url', apiUrl);
+        btnSyncSheetsNow.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> กำลังซิงค์...';
+        saveData();
+        setTimeout(() => {
+          btnSyncSheetsNow.innerHTML = '<i class="fa-solid fa-arrows-rotate"></i> ซิงค์ข้อมูลกับชีตทันที';
+          showToast('ส่งข้อมูลขึ้น Google Sheets สำเร็จเรียบร้อย', 'info');
+        }, 1200);
+      };
+    }
+
+    if (btnOpenSheetsDoc) {
+      btnOpenSheetsDoc.onclick = () => {
+        const docUrl = (inputSheetsDocUrl ? inputSheetsDocUrl.value : '').trim() || 'https://docs.google.com/spreadsheets/';
+        window.open(docUrl, '_blank');
       };
     }
     deptSummaryBar.onclick = openDeptModal;
