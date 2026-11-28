@@ -1591,7 +1591,7 @@
       const hh = String(now.getHours()).padStart(2, '0');
       const mm = String(now.getMinutes()).padStart(2, '0');
       const ss = String(now.getSeconds()).padStart(2, '0');
-      badge.innerHTML = <i class="fa-solid fa-cloud-arrow-up"></i> <span>บันทึกอัตโนมัติแล้ว ( + hh + : + mm + : + ss + )</span>;
+      badge.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> <span>บันทึกอัตโนมัติแล้ว (' + hh + ':' + mm + ':' + ss + ')</span>';
     }
 
     function saveData() {
