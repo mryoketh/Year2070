@@ -1277,8 +1277,8 @@
       </button>
 
       <!-- EXPORT FILE BUTTON -->
-      <button class="btn-tool save" id="btnSaveFile" title="Export data to .json file">
-        <i class="fa-solid fa-file-export"></i> Export
+      <button class="btn-tool save icon-only" id="btnSaveFile" title="Export data to .json file">
+        <i class="fa-solid fa-file-export"></i>
       </button>
 
       <!-- AUTO SAVE STATUS BADGE -->
@@ -2296,21 +2296,16 @@
         saveData();
       }
 
-      activeActivityEdit = { month, isNew: true };
-      activityModalTitle.innerHTML = `<i class="fa-solid fa-circle-plus" style="color: var(--google-blue);"></i> เพิ่มกิจกรรม (เดือน${MONTHS[month - 1]} ${currentYear})`;
+      // แผนกแรกเสมอตามคำสั่งบอส (ไม่ต้องถามค่า setting)
+      const firstDept = departments[0] || { id: 1, name: 'แผนกแรก' };
+      activityModalTitle.innerHTML = `<i class="fa-solid fa-circle-plus" style="color: var(--google-blue);"></i> เพิ่มกิจกรรม (${firstDept.name} - เดือน${MONTHS[month - 1]} ${currentYear})`;
       activityModalInput.value = '';
       btnDeleteFromModal.style.display = 'none';
 
-      // Dropdown เลือกแผนก
-      const monthCols = data[month] || [];
-      let deptOpts = '';
-      monthCols.forEach((c, idx) => {
-        const d = getDept(c.deptId);
-        const sel = (idx === preselectedCol) ? 'selected' : '';
-        deptOpts += `<option value="${idx}" ${sel}>${d.name}</option>`;
-      });
-      activityDeptInput.innerHTML = deptOpts;
-      activityDeptGroup.style.display = (monthCols.length > 1) ? 'block' : 'none';
+      // ซ่อน Dropdown แผนก ไม่ต้องถาม setting และออโต้เลือกแผนกแรก (index 0)
+      activityDeptInput.innerHTML = `<option value="0" selected>${firstDept.name}</option>`;
+      activityDeptInput.value = "0";
+      activityDeptGroup.style.display = 'none';
 
       // Dropdown วันที่
       let currentDay = null;
@@ -2495,18 +2490,19 @@
         return;
       }
 
-      const targetColIndex = parseInt(activityDeptInput.value, 10) || 0;
+      // ออโต้ลงแผนกแรกเสมอเมื่อเพิ่มกิจกรรมใหม่
+      const targetColIndex = isNew ? 0 : (parseInt(activityDeptInput.value, 10) || 0);
 
       if (isNew) {
         if (!data[month]) data[month] = [];
-        if (!data[month][targetColIndex]) {
-          data[month][targetColIndex] = { deptId: departments[0].id, items: [] };
+        if (!data[month][0]) {
+          data[month][0] = { deptId: departments[0].id, items: [] };
         }
-        if (!data[month][targetColIndex].items) data[month][targetColIndex].items = [];
-        data[month][targetColIndex].items.push({ text: text, day: day });
+        if (!data[month][0].items) data[month][0].items = [];
+        data[month][0].items.push({ text: text, day: day });
         saveData();
         renderApp();
-        showToast(`เพิ่มกิจกรรมในเดือน${MONTHS[month - 1]} เรียบร้อยแล้ว`);
+        showToast(`เพิ่มกิจกรรมลงแผนก ${departments[0].name} (เดือน${MONTHS[month - 1]}) เรียบร้อย`);
       } else {
         const { colIndex, itemIdx } = activeActivityEdit;
         if (targetColIndex !== colIndex && !isNaN(targetColIndex)) {
