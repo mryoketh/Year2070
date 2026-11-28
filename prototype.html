@@ -1495,6 +1495,9 @@
   <div class="toast-pill" id="toastPill">บันทึกข้อมูลสำเร็จ</div>
 
   <script>
+    const DEFAULT_SHEETS_API_URL = 'https://script.google.com/macros/s/AKfycbwkGARc9EeKtycG7XnjFhx6HIGHTMe3FdDxT-h_YhWarVhg2WDqWXSUs0566XuUwIg4/exec';
+    const DEFAULT_SPREADSHEET_URL = 'https://docs.google.com/spreadsheets/d/1SHhNfmNrE9Kp1Tmj7MpT92W6SpcqSkHymksEyGMyl70/edit?gid=255369030';
+
     const MONTHS = [
       "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน",
       "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม",
@@ -1591,8 +1594,8 @@
       };
       const jsonPayload = JSON.stringify(payload);
 
-      // 1. ซิงค์กับ Google Sheets API หากมีการเชื่อมต่อไว้
-      const sheetsApiUrl = localStorage.getItem('gt_planner_sheets_api_url');
+      // 1. ซิงค์กับ Google Sheets API อัตโนมัติแบบเรียลไทม์
+      const sheetsApiUrl = localStorage.getItem('gt_planner_sheets_api_url') || DEFAULT_SHEETS_API_URL;
       if (sheetsApiUrl) {
         fetch(sheetsApiUrl, {
           method: 'POST',
@@ -1604,7 +1607,7 @@
         .catch(() => {});
       }
 
-      // 2. ซิงค์กับ Local Server บนไดรฟ์ C
+      // 2. ซิงค์กับ Local Server บนไดรฟ์ C (หากเปิดรันในเครื่อง)
       fetch('/api/data', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -1620,21 +1623,21 @@
 
     // โหลดข้อมูลล่าสุดจาก Google Sheets หรือไดรฟ์ C ทันทีที่เปิดหน้าเว็บ
     function loadInitialDataFromDisk() {
-      const sheetsApiUrl = localStorage.getItem('gt_planner_sheets_api_url');
+      const sheetsApiUrl = localStorage.getItem('gt_planner_sheets_api_url') || DEFAULT_SHEETS_API_URL;
       const fetchUrl = sheetsApiUrl ? sheetsApiUrl : '/api/data';
 
       fetch(fetchUrl)
         .then(res => res.ok ? res.json() : null)
         .then(resData => {
           if (resData && (resData.data || resData.departments)) {
-            if (resData.data) data = resData.data;
-            if (resData.departments) departments = resData.departments;
+            if (resData.data && Object.keys(resData.data).length > 0) data = resData.data;
+            if (resData.departments && resData.departments.length > 0) departments = resData.departments;
             if (resData.year) currentYear = resData.year;
             localStorage.setItem('gt_planner_data_v14', JSON.stringify(data));
             localStorage.setItem('gt_planner_depts_v14', JSON.stringify(departments));
             localStorage.setItem('gt_planner_year_v14', currentYear);
             renderApp();
-            updateAutoSaveBadge(true, sheetsApiUrl ? 'Google Sheets' : 'ไดรฟ์ C');
+            updateAutoSaveBadge(true, 'Google Sheets');
           }
         })
         .catch(() => {});
@@ -2495,20 +2498,14 @@
     const DEFAULT_SPREADSHEET_URL = 'https://docs.google.com/spreadsheets/d/1SHhNfmNrE9Kp1Tmj7MpT92W6SpcqSkHymksEyGMyl70/edit?gid=255369030';
 
     function updateSheetsModalUI() {
-      const apiUrl = localStorage.getItem('gt_planner_sheets_api_url') || '';
+      const apiUrl = localStorage.getItem('gt_planner_sheets_api_url') || DEFAULT_SHEETS_API_URL;
       const docUrl = localStorage.getItem('gt_planner_sheets_url') || DEFAULT_SPREADSHEET_URL;
       if (inputSheetsApiUrl) inputSheetsApiUrl.value = apiUrl;
       if (inputSheetsDocUrl) inputSheetsDocUrl.value = docUrl;
       if (sheetsStatusBadge) {
-        if (apiUrl) {
-          sheetsStatusBadge.textContent = '🟢 เชื่อมต่อคลาวด์แล้ว';
-          sheetsStatusBadge.style.background = '#e6f4ea';
-          sheetsStatusBadge.style.color = '#137333';
-        } else {
-          sheetsStatusBadge.textContent = '⚪ ยังไม่เชื่อมต่อ API';
-          sheetsStatusBadge.style.background = '#f1f3f4';
-          sheetsStatusBadge.style.color = '#5f6368';
-        }
+        sheetsStatusBadge.textContent = '🟢 เชื่อมต่อคลาวด์แล้ว (Real-time)';
+        sheetsStatusBadge.style.background = '#e6f4ea';
+        sheetsStatusBadge.style.color = '#137333';
       }
     }
 
