@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>ตารางวางแผนงาน 12 เดือน 70 (Google Calendar Edition)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1413,11 +1416,7 @@
 
         <!-- Activity Form Inputs -->
         <div>
-          <div style="margin-bottom: 12px;" id="activityDeptGroup">
-            <label style="font-size: 0.78rem; font-weight: 700; color: #5f6368; margin-bottom: 4px; display: block;">แผนก</label>
-            <select id="activityDeptInput" class="single-input" style="margin-bottom: 0; height: 38px; cursor: pointer;">
-            </select>
-          </div>
+          <input type="hidden" id="activityDeptInput" value="0">
 
           <div style="margin-bottom: 12px;">
             <label style="font-size: 0.78rem; font-weight: 700; color: #5f6368; margin-bottom: 4px; display: block;">วันที่เลือก (หรือคลิกเลือกบนปฏิทิน)</label>
@@ -1706,7 +1705,6 @@
 
     const activityModal = document.getElementById('activityModal');
     const activityModalTitle = document.getElementById('activityModalTitle');
-    const activityDeptGroup = document.getElementById('activityDeptGroup');
     const activityDeptInput = document.getElementById('activityDeptInput');
     const activityModalInput = document.getElementById('activityModalInput');
     const activityDayInput = document.getElementById('activityDayInput');
@@ -2302,10 +2300,8 @@
       activityModalInput.value = '';
       btnDeleteFromModal.style.display = 'none';
 
-      // ซ่อน Dropdown แผนก ไม่ต้องถาม setting และออโต้เลือกแผนกแรก (index 0)
-      activityDeptInput.innerHTML = `<option value="0" selected>${firstDept.name}</option>`;
+      // ล็อกเป้าหมายลงแผนกแรกเสมอ (index 0) ไม่มีการถามค่า setting
       activityDeptInput.value = "0";
-      activityDeptGroup.style.display = 'none';
 
       // Dropdown วันที่
       let currentDay = null;
@@ -2382,17 +2378,7 @@
       activityModalTitle.innerHTML = `<i class="fa-regular fa-pen-to-square" style="color: var(--google-blue);"></i> แก้ไขกิจกรรม (${dept.name} - เดือน${MONTHS[month - 1]})`;
       activityModalInput.value = currentText;
       btnDeleteFromModal.style.display = 'inline-flex';
-
-      // Dropdown เลือกแผนก
-      const monthCols = data[month] || [];
-      let deptOpts = '';
-      monthCols.forEach((c, idx) => {
-        const d = getDept(c.deptId);
-        const sel = (idx === colIndex) ? 'selected' : '';
-        deptOpts += `<option value="${idx}" ${sel}>${d.name}</option>`;
-      });
-      activityDeptInput.innerHTML = deptOpts;
-      activityDeptGroup.style.display = (monthCols.length > 1) ? 'block' : 'none';
+      activityDeptInput.value = String(colIndex);
 
       // Populate Days dropdown for this specific month
       const totalDays = getDaysInMonth(month, currentYear);
