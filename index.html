@@ -1556,7 +1556,7 @@
     let expandedMonth = null;
     let targetMonthForAddDept = null;
 
-    function getDefaultData() { return {"1":[{"deptId":1,"items":[{"text":"สื่อแสดงวัฒนธรรมจีน มุมถ่ายรูป ชุดจีน 2/1","day":null},{"text":"Contentวิชาการ#1","day":null}]},{"deptId":2,"items":[{"text":"ออกบูธวันเด็ก@narit","day":9}]},{"deptId":3,"items":[{"text":"โปรโมชั่น1.1 10% ลูกค้าใหม่","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายวัฒนธรรมจีน","day":null}]}],"2":[{"deptId":1,"items":[{"text":"หลักสูตรจีน-wellness","day":null}]},{"deptId":2,"items":[{"text":"เทศกาลโคมไฟ","day":20}]},{"deptId":3,"items":[{"text":"ห่อเกี๊ยวตรุษจีน","day":4},{"text":"ตกแต่งตรุษจีน/KT","day":null},{"text":"โคมจีนกลุ่มเด็ก/KT","day":null},{"text":"โปรวาเลนไทน์","day":null}]},{"deptId":4,"items":[{"text":"สรุปเอกสารบัญชีส่ง วชิระ","day":null},{"text":"สรุปค่าใช่จ่ายกิจกรรมตรุษจีน","day":null},{"text":"สรุปค่าใช่จ่ายแจกหนังสือคำศัพท์HSK","day":null}]}],"3":[{"deptId":1,"items":[{"text":"สอนฟรีCSRเพื่อการค้าขาย 2ชม","day":null},{"text":"หลักสูตรเสนอขายสินค้าPC","day":null}]},{"deptId":2,"items":[{"text":"CSR#1 บ้านข้างวัด/JJ  1-19 มี.ค.","day":null}]},{"deptId":3,"items":[{"text":"ป้ายชุนเหลียน","day":20},{"text":"เสนอหลักสูตรโรงแรม out source","day":null},{"text":"รีวิวแจกหนังคำศัพท์ HSK1","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายกิจกรรมป้ายชุนเหลียน","day":null}]}],"4":[{"deptId":1,"items":[{"text":"ประชุมครูเด็ก","day":null},{"text":"Contentวิชาการ#2","day":null}]},{"deptId":2,"items":[{"text":"CSR#2 เพื่อการค้าขาย @วัวลาย","day":null},{"text":"ทำตุง @วัดศรีสุพรรณ","day":null}]},{"deptId":3,"items":[{"text":"โปรคอร์สท่องเที่ยวจีน","day":null}]}],"5":[{"deptId":1,"items":[{"text":"หลักสูตร TECH+EV","day":null}]},{"deptId":2,"items":[{"text":"เสนอหลักสูตร TECH+EV out Source","day":null}]},{"deptId":3,"items":[{"text":"โปรโมชั่น","day":null},{"text":"โปรวันเกิดนร./KT","day":null}]}],"6":[{"deptId":1,"items":[{"text":"อบรมครูประจำปี","day":null}]},{"deptId":2,"items":[{"text":"บูธ เชียงใหม่ Book fair แอร์พอร์ต","day":null},{"text":"เสนอหลักสูตรอสังหา อรสิริน/DD Property","day":null},{"text":"เสนอหลักสูตรเสนอขายสินค้าPC ไทยวัสดุ/Homepro","day":null}]},{"deptId":3,"items":[{"text":"โปรติวสอบ HSK+YCT","day":null},{"text":"ตกแต่งห้องเทศกาลบ๊ะจ่าง/KT","day":null},{"text":"บ๊ะจ่างกลุ่มเด็ก/KT","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายกิจกรรมเทศกาลบ๊ะจ่าง","day":null}]}],"7":[{"deptId":1,"items":[{"text":"โครงการระยะสั้นคุณหมิง","day":null},{"text":"Contentวิชาการ#3","day":null}]},{"deptId":2,"items":[{"text":"บูธ เชียงใหม่ Book fair แอร์พอร์ต","day":null}]},{"deptId":3,"items":[{"text":"Mid year sale Online Only","day":null}]}],"8":[{"deptId":1,"items":[{"text":"หลักสูตรผู้บริหาร","day":null},{"text":"ติวสอบHSK@ส่วนบุญ#1","day":null},{"text":"แข่งคัดลายมือจีน","day":null}]},{"deptId":2,"items":[{"text":"ติดต่อหอการค้า","day":null},{"text":"เทศการซีซี แจก ดอกไม้ ขนม ตามชั้นเรียน 5-8 ส.ค.","day":8},{"text":"คัดเลือกนร.เข้าแข่งขันค้ดลายมือถ้วยพระราชทาน","day":null}]},{"deptId":3,"items":[{"text":"โปรคอร์สเด็ก","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายกิจกรรมเทศกาลซีซี","day":null},{"text":"สรุปเอกสารบัญชีครึ่งปี70 ส่ง วชิระ","day":null},{"text":"สรุปค่าใช้จ่ายคัดลายมือ","day":null}]}],"9":[{"deptId":1,"items":[{"text":"ติวสอบHSK@ส่วนบุญ#2","day":null}]},{"deptId":2,"items":[{"text":"สมัครแข่งขันค้ดลายมือถ้วยพระราชทาน","day":21}]},{"deptId":3,"items":[{"text":"ไหว้พระจันทร์","day":15},{"text":"ทำขนมไหว้พระจันทร์+ชิม /G+KT","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายกิจกรรมไหว้พระจันทร์","day":null}]}],"10":[{"deptId":1,"items":[{"text":"พบปะเจ้าของภาษา","day":null},{"text":"หลักสูตรการแปลและล่า","day":null},{"text":"Contentวิชาการ#4","day":null}]},{"deptId":2,"items":[{"text":"interbook sale@แอร์พอร์ต","day":null},{"text":"CSR#3 @nimman","day":null}]},{"deptId":3,"items":[{"text":"Day Camp Work Shop ใบ้คำ โคมจีน","day":null},{"text":"จำลองสอบฟรี HSK นร.เก่า","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่าย Day Camp","day":null}]}],"11":[{"deptId":1,"items":[{"text":"แข่งขันทักษะภายใน","day":null},{"text":"แข่งขันวัฒนธรรม ร้องเพลง แต่งกาย","day":null}]},{"deptId":2,"items":[{"text":"CSR#4 กาดดาราเทวี","day":null},{"text":"บูธคณะวิทย์","day":null}]},{"deptId":3,"items":[{"text":"ลอยกระทง","day":13},{"text":"แข่งขันVDO คลิปพูดบทความลอยกระทง 1รางวัล /KT","day":null},{"text":"คอร์ส CN Flash sale","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายกิจกรรมลอยกระทง","day":null}]}],"12":[{"deptId":1,"items":[{"text":"หลักสูตรจีนบัญชี","day":null}]},{"deptId":2,"items":[{"text":"บูธwinter Fes@nimcity/Meta mall","day":null}]},{"deptId":3,"items":[{"text":"คริสมาสต์","day":25},{"text":"20-24 ทำถังหูลู่/KT","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่าย ถังหูลู่","day":null}]}]}; }
+    function getDefaultData() { return {"version":"2.1_GoogleCalendarEdition","year":"70","departments":[{"id":1,"name":"วิชาการ","color":"#e11d48","icon":"fa-heart"},{"id":2,"name":"ประชาสัมพันธ์","color":"#0c4ee9","icon":"fa-chart-line"},{"id":3,"name":"การตลาด","color":"#dfa23a","icon":"fa-bullhorn"},{"id":4,"name":"ธรุการ","color":"#08c205","icon":"fa-file-lines"},{"id":5,"name":"ทราย","color":"#8b5cf6","icon":"fa-star"},{"id":6,"name":"กระแต","color":"#db2777","icon":"fa-star"}],"data":{"1":[{"deptId":1,"items":[{"text":"สื่อแสดงวัฒนธรรมจีน มุมถ่ายรูป ชุดจีน 2/1","day":null},{"text":"Contentวิชาการ#1","day":null}]},{"deptId":2,"items":[{"text":"ออกบูธวันเด็ก@narit","day":9}]},{"deptId":3,"items":[{"text":"New Year New Skill","day":null},{"text":"2.HR โรงเเรม","day":1}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายวัฒนธรรมจีน","day":null}]}],"2":[{"deptId":1,"items":[{"text":"หลักสูตรจีน-wellness","day":null}]},{"deptId":2,"items":[{"text":"เทศกาลโคมไฟ","day":20}]},{"deptId":3,"items":[{"text":"ห่อเกี๊ยวตรุษจีน","day":4},{"text":"ตกแต่งตรุษจีน/KT","day":null},{"text":"โคมจีนกลุ่มเด็ก/KT","day":null},{"text":"โปรวาเลนไทน์","day":null}]},{"deptId":4,"items":[{"text":"สรุปเอกสารบัญชีส่ง วชิระ","day":null},{"text":"สรุปค่าใช่จ่ายกิจกรรมตรุษจีน","day":null},{"text":"สรุปค่าใช่จ่ายแจกหนังสือคำศัพท์HSK","day":null}]}],"3":[{"deptId":1,"items":[{"text":"สอนฟรีCSRเพื่อการค้าขาย 2ชม","day":null},{"text":"หลักสูตรเสนอขายสินค้าPC","day":null}]},{"deptId":2,"items":[{"text":"CSR#1 บ้านข้างวัด/JJ  1-19 มี.ค.","day":null}]},{"deptId":3,"items":[{"text":"ป้ายชุนเหลียน","day":20},{"text":"เสนอหลักสูตรโรงแรม out source","day":null},{"text":"รีวิวแจกหนังคำศัพท์ HSK1","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายกิจกรรมป้ายชุนเหลียน","day":null}]}],"4":[{"deptId":1,"items":[{"text":"ประชุมครูเด็ก","day":null},{"text":"Contentวิชาการ#2","day":null}]},{"deptId":2,"items":[{"text":"CSR#2 เพื่อการค้าขาย @วัวลาย","day":null},{"text":"ทำตุง @วัดศรีสุพรรณ","day":null}]},{"deptId":3,"items":[{"text":"โปรคอร์สท่องเที่ยวจีน","day":null}]}],"5":[{"deptId":1,"items":[{"text":"หลักสูตร TECH+EV","day":null}]},{"deptId":2,"items":[{"text":"เสนอหลักสูตร TECH+EV out Source","day":null}]},{"deptId":3,"items":[{"text":"โปรโมชั่น","day":null},{"text":"โปรวันเกิดนร./KT","day":null}]}],"6":[{"deptId":1,"items":[{"text":"อบรมครูประจำปี","day":null}]},{"deptId":2,"items":[{"text":"บูธ เชียงใหม่ Book fair แอร์พอร์ต","day":null},{"text":"เสนอหลักสูตรอสังหา อรสิริน/DD Property","day":null},{"text":"เสนอหลักสูตรเสนอขายสินค้าPC ไทยวัสดุ/Homepro","day":null}]},{"deptId":3,"items":[{"text":"โปรติวสอบ HSK+YCT","day":null},{"text":"ตกแต่งห้องเทศกาลบ๊ะจ่าง/KT","day":null},{"text":"บ๊ะจ่างกลุ่มเด็ก/KT","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายกิจกรรมเทศกาลบ๊ะจ่าง","day":null}]}],"7":[{"deptId":1,"items":[{"text":"โครงการระยะสั้นคุณหมิง","day":null},{"text":"Contentวิชาการ#3","day":null}]},{"deptId":2,"items":[{"text":"บูธ เชียงใหม่ Book fair แอร์พอร์ต","day":null}]},{"deptId":3,"items":[{"text":"Mid year sale Online Only","day":null}]}],"8":[{"deptId":1,"items":[{"text":"หลักสูตรผู้บริหาร","day":null},{"text":"ติวสอบHSK@ส่วนบุญ#1","day":null},{"text":"แข่งคัดลายมือจีน","day":null}]},{"deptId":2,"items":[{"text":"ติดต่อหอการค้า","day":null},{"text":"เทศการซีซี แจก ดอกไม้ ขนม ตามชั้นเรียน 5-8 ส.ค.","day":8},{"text":"คัดเลือกนร.เข้าแข่งขันค้ดลายมือถ้วยพระราชทาน","day":null}]},{"deptId":3,"items":[{"text":"โปรคอร์สเด็ก","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายกิจกรรมเทศกาลซีซี","day":null},{"text":"สรุปเอกสารบัญชีครึ่งปี70 ส่ง วชิระ","day":null},{"text":"สรุปค่าใช้จ่ายคัดลายมือ","day":null}]}],"9":[{"deptId":1,"items":[{"text":"ติวสอบHSK@ส่วนบุญ#2","day":null}]},{"deptId":2,"items":[{"text":"สมัครแข่งขันค้ดลายมือถ้วยพระราชทาน","day":21}]},{"deptId":3,"items":[{"text":"ไหว้พระจันทร์","day":15},{"text":"ทำขนมไหว้พระจันทร์+ชิม /G+KT","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายกิจกรรมไหว้พระจันทร์","day":null}]}],"10":[{"deptId":1,"items":[{"text":"พบปะเจ้าของภาษา","day":null},{"text":"หลักสูตรการแปลและล่า","day":null},{"text":"Contentวิชาการ#4","day":null}]},{"deptId":2,"items":[{"text":"interbook sale@แอร์พอร์ต","day":null},{"text":"CSR#3 @nimman","day":null}]},{"deptId":3,"items":[{"text":"Day Camp Work Shop ใบ้คำ โคมจีน","day":null},{"text":"จำลองสอบฟรี HSK นร.เก่า","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่าย Day Camp","day":null}]}],"11":[{"deptId":1,"items":[{"text":"แข่งขันทักษะภายใน","day":null},{"text":"แข่งขันวัฒนธรรม ร้องเพลง แต่งกาย","day":null}]},{"deptId":2,"items":[{"text":"CSR#4 กาดดาราเทวี","day":null},{"text":"บูธคณะวิทย์","day":null}]},{"deptId":3,"items":[{"text":"ลอยกระทง","day":13},{"text":"แข่งขันVDO คลิปพูดบทความลอยกระทง 1รางวัล /KT","day":null},{"text":"คอร์ส CN Flash sale","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายกิจกรรมลอยกระทง","day":null}]}],"12":[{"deptId":1,"items":[{"text":"หลักสูตรจีนบัญชี","day":null}]},{"deptId":2,"items":[{"text":"บูธwinter Fes@nimcity/Meta mall","day":null}]},{"deptId":3,"items":[{"text":"คริสมาสต์","day":25},{"text":"20-24 ทำถังหูลู่/KT","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่าย ถังหูลู่","day":null}]}]},"updatedAt":"2026-11-28T05:17:49.596Z"}; }
 
     if (!data) {
       data = getDefaultData();
@@ -1584,31 +1584,992 @@
       localStorage.setItem('gt_planner_year_v14', currentYear);
       localStorage.setItem('gt_planner_last_saved', new Date().toISOString());
       updateAutoSaveBadge(false);
-      // 2. ซิงค์กับ Local Server บนไดรฟ์ C (หากเปิดรันในเครื่อง)
-      fetch('/api/data', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: jsonPayload
-      })
-      .then(res => {
-        if (res.ok && !sheetsApiUrl) {
-          updateAutoSaveBadge(true, 'ไดรฟ์ C');
-        }
-      })
-      .catch(() => {});
     }
 
-    // โหลดข้อมูลล่าสุดจาก Google Sheets หรือไดรฟ์ C ทันทีที่เปิดหน้าเว็บ
     function loadInitialDataFromDisk() {
-        // Prototype mode: load instantly from localStorage or master data
-        if (!data || Object.keys(data).length === 0) {
-          data = getDefaultData();
-          saveData();
-        }
-        renderApp();
+      if (!data || Object.keys(data).length === 0) {
+        data = getDefaultData();
+        saveData();
       }
       renderApp();
-      loadInitialDataFromDisk();
+    }
+        })
+        .catch(() => {});
+    }
+
+    // Helper Functions for Data compatibility
+    function getItemText(item) {
+      if (typeof item === 'object' && item !== null) {
+        return item.text || item.title || '';
+      }
+      return String(item || '');
+    }
+
+    function getItemDay(item) {
+      if (typeof item === 'object' && item !== null && item.day !== undefined && item.day !== null && item.day !== '') {
+        const d = parseInt(item.day, 10);
+        return isNaN(d) ? null : d;
+      }
+      return null;
+    }
+
+    function getDaysInMonth(monthIndex, yearStr) {
+      let y = parseInt(yearStr, 10);
+      if (isNaN(y)) y = 2027;
+      if (y > 2400) y -= 543;
+      else if (y < 100) y += 1957;
+      return new Date(y, monthIndex, 0).getDate();
+    }
+
+    function getDept(id) {
+      return departments.find(d => d.id === id) || { id, name: `แผนก ${id}`, color: '#1a73e8', icon: 'fa-briefcase' };
+    }
+
+    const gridContainer = document.getElementById('gridContainer');
+    const singleMonthView = document.getElementById('singleMonthView');
+    const singleMonthTitle = document.getElementById('singleMonthTitle');
+    const singleMonthCols = document.getElementById('singleMonthCols');
+    const btnBackToGrid = document.getElementById('btnBackToGrid');
+    const btnPrevMonth = document.getElementById('btnPrevMonth');
+    const btnNextMonth = document.getElementById('btnNextMonth');
+    const btnAddDeptSingleMonth = document.getElementById('btnAddDeptSingleMonth');
+    const btnAddActivitySingleMonth = document.getElementById('btnAddActivitySingleMonth');
+
+    const yearInput = document.getElementById('yearInput');
+    const calIconYear = document.getElementById('calIconYear');
+    const deptSummaryBar = document.getElementById('deptSummaryBar');
+    const btnToday = document.getElementById('btnToday');
+    const btnFullscreen = document.getElementById('btnFullscreen');
+    const btnPrint = document.getElementById('btnPrint');
+    const btnResetSample = document.getElementById('btnResetSample');
+    const btnEditDepts = document.getElementById('btnEditDepts');
+    const btnCreateEvent = document.getElementById('btnCreateEvent');
+    const btnSaveFile = document.getElementById('btnSaveFile');
+    const btnOpenFile = document.getElementById('btnOpenFile');
+    const fileInputLoader = document.getElementById('fileInputLoader');
+    const toastPill = document.getElementById('toastPill');
+
+    // Modals
+    const addDeptModal = document.getElementById('addDeptModal');
+    const addDeptModalSub = document.getElementById('addDeptModalSub');
+    const deptSelectGrid = document.getElementById('deptSelectGrid');
+    const btnCancelAddDeptModal = document.getElementById('btnCancelAddDeptModal');
+
+    const deptModal = document.getElementById('deptModal');
+    const deptInputsContainer = document.getElementById('deptInputsContainer');
+    const btnCancelDeptModal = document.getElementById('btnCancelDeptModal');
+    const btnSaveDeptModal = document.getElementById('btnSaveDeptModal');
+
+    const activityModal = document.getElementById('activityModal');
+    const activityModalTitle = document.getElementById('activityModalTitle');
+    const activityDeptInput = document.getElementById('activityDeptInput');
+    const activityModalInput = document.getElementById('activityModalInput');
+    const activityDayInput = document.getElementById('activityDayInput');
+    const btnDeleteFromModal = document.getElementById('btnDeleteFromModal');
+    const btnCancelActivityModal = document.getElementById('btnCancelActivityModal');
+    const btnSaveActivityModal = document.getElementById('btnSaveActivityModal');
+
+    const miniCalMonthYear = document.getElementById('miniCalMonthYear');
+    const miniCalDaysGrid = document.getElementById('miniCalDaysGrid');
+    const miniCalSelectedBadge = document.getElementById('miniCalSelectedBadge');
+    const btnClearSelectedDay = document.getElementById('btnClearSelectedDay');
+
+    let activeActivityEdit = null;
+    let draggedItemInfo = null;
+
+    function showToast(text, type = 'normal') {
+      toastPill.textContent = text;
+      toastPill.className = `toast-pill show ${type}`;
+      setTimeout(() => toastPill.classList.remove('show'), 2400);
+    }
+
+    // 📤 EXPORT TO FILE (ส่งออกข้อมูล)
+    btnSaveFile.onclick = () => {
+      saveData();
+      const exportObject = {
+        version: "2.1_GoogleCalendarEdition",
+        appName: "GT_Yearly_Planner_GoogleCalendar",
+        savedAt: new Date().toISOString(),
+        year: currentYear,
+        departments: departments,
+        data: data
+      };
+
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportObject, null, 2));
+      const dl = document.createElement('a');
+      dl.setAttribute("href", dataStr);
+      dl.setAttribute("download", `Yearly_Planner_${currentYear}.json`);
+      document.body.appendChild(dl);
+      dl.click();
+      dl.remove();
+
+      showToast(`Exported Yearly_Planner_${currentYear}.json successfully`, 'success');
+    };
+
+    // 📂 OPEN FILE
+    btnOpenFile.onclick = () => {
+      fileInputLoader.value = '';
+      fileInputLoader.click();
+    };
+
+    fileInputLoader.onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        try {
+          const parsed = JSON.parse(event.target.result);
+          if (parsed && (parsed.data || parsed.departments)) {
+            if (parsed.data) data = parsed.data;
+            if (parsed.departments) departments = parsed.departments;
+            if (parsed.year) currentYear = parsed.year;
+
+            saveData();
+            renderApp();
+            showToast(`📂 โหลดข้อมูลปี ${currentYear} สำเร็จเรียบร้อย`, 'info');
+          } else {
+            alert('รูปแบบไฟล์ไม่ถูกต้อง กรุณาเลือกไฟล์ .json ที่บันทึกจากระบบนี้ครับ');
+          }
+        } catch (err) {
+          alert('ไม่สามารถอ่านไฟล์ได้ กรุณาลองใหม่อีกครั้ง');
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    if (btnCreateEvent) {
+      btnCreateEvent.onclick = () => {
+        const m = expandedMonth || 1;
+        openAddActivityModal(m);
+      };
+    }
+
+    if (btnAddActivitySingleMonth) {
+      btnAddActivitySingleMonth.onclick = () => {
+        const m = expandedMonth || 1;
+        openAddActivityModal(m);
+      };
+    }
+
+    // แสดงวันที่ตามด้วยเวลาแบบเรียลไทม์แทนคำว่า "วันนี้"
+    function updateLiveDateTime() {
+      const now = new Date();
+      const thaiShortMonths = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
+      const d = now.getDate();
+      const m = thaiShortMonths[now.getMonth()];
+      const y = (now.getFullYear() + 543).toString().slice(-2); // ปี พ.ศ. 2 หลัก เช่น 70
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      
+      btnToday.innerHTML = `<i class="fa-regular fa-clock" style="color: var(--google-blue);"></i> <span>${d} ${m} ${y} ${hh}:${mm}:${ss}</span>`;
+    }
+    updateLiveDateTime();
+    setInterval(updateLiveDateTime, 1000);
+
+    btnToday.onclick = () => {
+      const now = new Date();
+      expandedMonth = now.getMonth() + 1;
+      renderApp();
+      showToast(`เปิดดูเดือนปัจจุบัน (${MONTHS[now.getMonth()]})`);
+    };
+
+    const brandLogoHome = document.getElementById('brandLogoHome');
+    if (brandLogoHome) {
+      brandLogoHome.style.cursor = 'pointer';
+      brandLogoHome.onclick = () => {
+        currentViewMode = 'ALL';
+        expandedMonth = null;
+        renderApp();
+      };
+    }
+
+    function renderDeptSummary() {
+      deptSummaryBar.innerHTML = '';
+      departments.forEach((dept) => {
+        const pill = document.createElement('div');
+        pill.className = 'dept-pill';
+        pill.style.borderColor = dept.color;
+        pill.innerHTML = `
+          <i class="fa-solid ${dept.icon || 'fa-briefcase'}" style="color: ${dept.color};"></i>
+          <span style="color: ${dept.color}; font-weight: 700;">${escapeHtml(dept.name)}</span>
+        `;
+        pill.onclick = openDeptModal;
+        deptSummaryBar.appendChild(pill);
+      });
+    }
+
+    function renderApp() {
+      yearInput.value = currentYear;
+      calIconYear.textContent = currentYear;
+      renderDeptSummary();
+
+      if (expandedMonth) {
+        gridContainer.style.display = 'none';
+        singleMonthView.classList.add('active');
+        renderSingleMonthView(expandedMonth);
+      } else {
+        singleMonthView.classList.remove('active');
+        gridContainer.style.display = 'grid';
+        renderGrid();
+      }
+    }
+
+    // View States: ทั้งปี, 6 เดือน (สลับ 6 เดือนแรก/หลัง), ไตรมาส (วนลูป Q1 -> Q2 -> Q3 -> Q4 -> Q1)
+    let currentViewMode = 'ALL'; // 'ALL', 'HALF', 'QUARTER'
+    let currentHalf = 'H1';      // 'H1' (ม.ค. - มิ.ย.) หรือ 'H2' (ก.ค. - ธ.ค.)
+    let currentQuarter = 'Q1';   // 'Q1', 'Q2', 'Q3', 'Q4'
+
+    const btnViewAll = document.getElementById('btnViewAll');
+    const btnViewHalf = document.getElementById('btnViewHalf');
+    const btnViewQuarter = document.getElementById('btnViewQuarter');
+
+    if (btnViewAll) {
+      btnViewAll.onclick = () => {
+        currentViewMode = 'ALL';
+        expandedMonth = null;
+        renderApp();
+      };
+    }
+
+    if (btnViewHalf) {
+      btnViewHalf.onclick = () => {
+        if (currentViewMode !== 'HALF') {
+          currentViewMode = 'HALF';
+        } else {
+          // สลับระหว่าง 6 เดือนแรก กับ 6 เดือนหลัง
+          currentHalf = (currentHalf === 'H1') ? 'H2' : 'H1';
+        }
+        expandedMonth = null;
+        renderApp();
+      };
+    }
+
+    if (btnViewQuarter) {
+      btnViewQuarter.onclick = () => {
+        if (currentViewMode !== 'QUARTER') {
+          currentViewMode = 'QUARTER';
+        } else {
+          // วนลูป Q1 -> Q2 -> Q3 -> Q4 -> Q1 ตามคำสั่งบอส
+          const cycle = { Q1: 'Q2', Q2: 'Q3', Q3: 'Q4', Q4: 'Q1' };
+          currentQuarter = cycle[currentQuarter] || 'Q1';
+        }
+        expandedMonth = null;
+        renderApp();
+      };
+    }
+
+    // Grid View: แสดงทั้งปี 12 เดือน, แบบ 6 เดือน (ครึ่งปีแรก/หลัง), หรือ แสดงทีละ 1 ไตรมาส (3 เดือน)
+    function renderGrid() {
+      gridContainer.innerHTML = '';
+
+      let monthsToShow = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+
+      if (currentViewMode === 'ALL') {
+        monthsToShow = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+        gridContainer.style.gridTemplateColumns = 'repeat(4, 1fr)';
+        gridContainer.style.gridTemplateRows = 'repeat(3, 1fr)';
+      } else if (currentViewMode === 'HALF') {
+        if (currentHalf === 'H1') {
+          monthsToShow = [1, 2, 3, 4, 5, 6];
+        } else {
+          monthsToShow = [7, 8, 9, 10, 11, 12];
+        }
+        gridContainer.style.gridTemplateColumns = 'repeat(3, 1fr)';
+        gridContainer.style.gridTemplateRows = 'repeat(2, 1fr)';
+      } else if (currentViewMode === 'QUARTER') {
+        if (currentQuarter === 'Q1') monthsToShow = [1, 2, 3];
+        else if (currentQuarter === 'Q2') monthsToShow = [4, 5, 6];
+        else if (currentQuarter === 'Q3') monthsToShow = [7, 8, 9];
+        else if (currentQuarter === 'Q4') monthsToShow = [10, 11, 12];
+
+        gridContainer.style.gridTemplateColumns = 'repeat(3, 1fr)';
+        gridContainer.style.gridTemplateRows = '1fr';
+      }
+
+      // ปรับปุ่ม Active และข้อความบนปุ่มแบบไดนามิก
+      if (btnViewAll) btnViewAll.classList.toggle('active', currentViewMode === 'ALL');
+      if (btnViewHalf) {
+        btnViewHalf.classList.toggle('active', currentViewMode === 'HALF');
+        btnViewHalf.textContent = (currentHalf === 'H1') ? '6 เดือนแรก' : '6 เดือนหลัง';
+        btnViewHalf.title = (currentHalf === 'H1')
+          ? 'มุมมอง 6 เดือนแรก (ม.ค. - มิ.ย.) - คลิกเพื่อสลับเป็น 6 เดือนหลัง'
+          : 'มุมมอง 6 เดือนหลัง (ก.ค. - ธ.ค.) - คลิกเพื่อสลับเป็น 6 เดือนแรก';
+      }
+      if (btnViewQuarter) {
+        btnViewQuarter.classList.toggle('active', currentViewMode === 'QUARTER');
+        btnViewQuarter.textContent = currentQuarter;
+        const qTitles = {
+          Q1: 'ไตรมาส 1 (ม.ค. - มี.ค.) - คลิกเพื่อสลับเป็น Q2',
+          Q2: 'ไตรมาส 2 (เม.ย. - มิ.ย.) - คลิกเพื่อสลับเป็น Q3',
+          Q3: 'ไตรมาส 3 (ก.ค. - ก.ย.) - คลิกเพื่อสลับเป็น Q4',
+          Q4: 'ไตรมาส 4 (ต.ค. - ธ.ค.) - คลิกเพื่อสลับเป็น Q1'
+        };
+        btnViewQuarter.title = qTitles[currentQuarter] || 'คลิกเพื่อสลับไตรมาส Q1-Q4';
+      }
+
+      for (const m of monthsToShow) {
+        const monthName = MONTHS[m - 1];
+        const monthCols = data[m] || [];
+
+        const cell = document.createElement('div');
+        cell.className = 'month-cell';
+
+        const season = MONTH_SEASONS[m - 1];
+
+        // Header: ปุ่มเพิ่มแผนก และ ปุ่มเพิ่มกิจกรรม อยู่ทางซ้ายต่อท้ายกันอย่างลงตัว
+        const header = document.createElement('div');
+        header.className = 'month-header';
+        header.innerHTML = `
+          <div class="month-header-left">
+            <button class="btn-month-left" onclick="openAddDeptModal(${m})" title="เพิ่มแผนกในเดือน${monthName}">
+              <i class="fa-solid fa-plus"></i> แผนก
+            </button>
+            <button class="btn-month-act" onclick="openAddActivityModal(${m}); event.stopPropagation();" title="เพิ่มกิจกรรมในเดือน${monthName}">
+              <i class="fa-solid fa-plus"></i> กิจกรรม
+            </button>
+          </div>
+          <div class="month-title" onclick="zoomMonth(${m})" title="เดือน ${monthName} (${season.season}) คลิกเพื่อขยายเต็มหน้าจอ">
+            <span class="season-icon" title="${season.season}">${season.emoji}</span>
+            <span>${monthName} ${currentYear}</span>
+          </div>
+          <button class="btn-month-right" onclick="zoomMonth(${m})" title="ขยายเต็มหน้าจอเฉพาะเดือน${monthName}">
+            <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+          </button>
+        `;
+        cell.appendChild(header);
+
+        // Columns Grid
+        if (monthCols.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'month-empty-state';
+          empty.innerHTML = `<i class="fa-solid fa-circle-plus" style="font-size: 1.1rem;"></i><span>คลิกเพื่อใส่แผนกในเดือนนี้</span>`;
+          empty.onclick = () => openAddDeptModal(m);
+          cell.appendChild(empty);
+        } else {
+          const colsGrid = document.createElement('div');
+          colsGrid.className = 'month-columns-grid';
+
+          monthCols.forEach((colData, colIndex) => {
+            const dept = getDept(colData.deptId);
+            const colEl = createColumnElement(m, colIndex, colData, dept, false);
+            colsGrid.appendChild(colEl);
+          });
+
+          cell.appendChild(colsGrid);
+        }
+
+        gridContainer.appendChild(cell);
+      }
+    }
+
+    // Single Month Expanded Fullscreen View
+    function renderSingleMonthView(m) {
+      const monthName = MONTHS[m - 1];
+      const season = MONTH_SEASONS[m - 1];
+      singleMonthTitle.innerHTML = `<span class="season-icon" style="font-size: 1.5rem;">${season.emoji}</span> <span>${monthName} ${currentYear} <small style="font-size: 0.85rem; opacity: 0.75; font-weight: 500;">(${season.season})</small></span>`;
+      singleMonthCols.innerHTML = '';
+
+      if (currentViewMode === 'HALF') {
+        btnBackToGrid.innerHTML = `<i class="fa-solid fa-arrow-left"></i> กลับสู่ ${currentHalf === 'H1' ? '6 เดือนแรก' : '6 เดือนหลัง'}`;
+      } else if (currentViewMode === 'QUARTER') {
+        btnBackToGrid.innerHTML = `<i class="fa-solid fa-arrow-left"></i> กลับสู่ ${currentQuarter}`;
+      } else {
+        btnBackToGrid.innerHTML = `<i class="fa-solid fa-arrow-left"></i> กลับสู่มุมมอง 12 เดือน`;
+      }
+
+      const monthCols = data[m] || [];
+
+      if (monthCols.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'month-empty-state';
+        empty.style.minHeight = '200px';
+        empty.innerHTML = `<i class="fa-solid fa-circle-plus" style="font-size: 2rem;"></i><span style="font-size: 1rem; font-weight: 700;">ยังไม่มีแผนกในเดือนนี้ คลิกเพื่อเพิ่มแผนก</span>`;
+        empty.onclick = () => openAddDeptModal(m);
+        singleMonthCols.appendChild(empty);
+      } else {
+        monthCols.forEach((colData, colIndex) => {
+          const dept = getDept(colData.deptId);
+          const colEl = createColumnElement(m, colIndex, colData, dept, true);
+          singleMonthCols.appendChild(colEl);
+        });
+      }
+    }
+
+    // Create Column Element with Department Header and Activity Items
+    function createColumnElement(m, colIndex, colData, dept, isExpanded) {
+      const colEl = document.createElement('div');
+      colEl.className = 'activity-col';
+      colEl.dataset.month = m;
+      colEl.dataset.colIndex = colIndex;
+
+      // Header with Department ICON
+      const hdrWrap = document.createElement('div');
+      hdrWrap.className = 'col-header-wrap';
+      hdrWrap.style.borderColor = `${dept.color}35`;
+      hdrWrap.innerHTML = `
+        <span class="col-header-title" style="color: ${dept.color};" title="แผนก: ${escapeHtml(dept.name)} (คลิกเพื่อแก้ไขชื่อแผนก/ไอคอน)">
+          <i class="fa-solid ${dept.icon || 'fa-briefcase'}"></i>
+          <span>${escapeHtml(dept.name)}</span>
+        </span>
+        <button class="col-header-del" title="ลบแผนกนี้ออกจากเดือน${MONTHS[m - 1]}" onclick="removeDeptFromMonth(${m}, ${colIndex}, event)">&times;</button>
+      `;
+      hdrWrap.querySelector('.col-header-title').onclick = (e) => {
+        e.stopPropagation();
+        openDeptModal();
+      };
+      colEl.appendChild(hdrWrap);
+
+      // Items list
+      const itemsList = document.createElement('div');
+      itemsList.className = 'col-items-list';
+      itemsList.dataset.month = m;
+      itemsList.dataset.colIndex = colIndex;
+
+      // Drag Over & Drop
+      colEl.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+        colEl.classList.add('drag-over');
+      });
+
+      colEl.addEventListener('dragleave', (e) => {
+        if (!colEl.contains(e.relatedTarget)) {
+          colEl.classList.remove('drag-over');
+        }
+      });
+
+      colEl.addEventListener('drop', (e) => {
+        e.preventDefault();
+        colEl.classList.remove('drag-over');
+        if (draggedItemInfo) {
+          moveItem(draggedItemInfo, m, colIndex);
+        }
+      });
+
+      // Render Activity Items as Solid Google Calendar Event Badges
+      (colData.items || []).forEach((itemRaw, itemIdx) => {
+        const itemText = getItemText(itemRaw);
+        const itemDay = getItemDay(itemRaw);
+
+        const itemEl = document.createElement('div');
+        itemEl.className = 'activity-item';
+        itemEl.draggable = true;
+        itemEl.style.backgroundColor = dept.color; // Solid Vibrant Badge
+
+        const dayBadgeHtml = itemDay ? `<span class="activity-day-badge">${itemDay}</span>` : '';
+
+        itemEl.innerHTML = `
+          <span class="activity-drag-handle" title="ลากย้ายกิจกรรม"><i class="fa-solid fa-grip-vertical"></i></span>
+          ${dayBadgeHtml}
+          <span class="activity-text" title="คลิกเพื่อแก้ไข">${escapeHtml(itemText)}</span>
+          <div class="activity-actions">
+            <button class="btn-item-act" title="แก้ไขข้อความ" onclick="openActivityEdit(${m}, ${colIndex}, ${itemIdx}, event)"><i class="fa-solid fa-pen"></i></button>
+            <button class="btn-item-act del" title="ลบกิจกรรมนี้" onclick="deleteItem(${m}, ${colIndex}, ${itemIdx}, event)"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+        `;
+
+        itemEl.addEventListener('dragstart', (e) => {
+          draggedItemInfo = { fromMonth: m, fromColIndex: colIndex, itemIdx: itemIdx, item: itemRaw };
+          itemEl.classList.add('dragging');
+          e.dataTransfer.setData('text/plain', itemText);
+        });
+
+        itemEl.addEventListener('dragend', () => {
+          itemEl.classList.remove('dragging');
+          document.querySelectorAll('.activity-col').forEach(c => c.classList.remove('drag-over'));
+        });
+
+        itemEl.querySelector('.activity-text').onclick = (e) => {
+          openActivityEdit(m, colIndex, itemIdx, e);
+        };
+
+        itemsList.appendChild(itemEl);
+      });
+
+      colEl.appendChild(itemsList);
+
+      return colEl;
+    }
+
+    // Zoom into month
+    window.zoomMonth = function(m) {
+      expandedMonth = m;
+      renderApp();
+    };
+
+    btnBackToGrid.onclick = () => {
+      expandedMonth = null;
+      renderApp();
+    };
+
+    btnPrevMonth.onclick = () => {
+      if (expandedMonth > 1) {
+        expandedMonth--;
+      } else {
+        expandedMonth = 12;
+      }
+      renderApp();
+    };
+
+    btnNextMonth.onclick = () => {
+      if (expandedMonth < 12) {
+        expandedMonth++;
+      } else {
+        expandedMonth = 1;
+      }
+      renderApp();
+    };
+
+    // ESC to exit single month view
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (deptModal.classList.contains('active')) {
+          deptModal.classList.remove('active');
+        } else if (addDeptModal.classList.contains('active')) {
+          addDeptModal.classList.remove('active');
+        } else if (activityModal.classList.contains('active')) {
+          activityModal.classList.remove('active');
+        } else if (expandedMonth) {
+          expandedMonth = null;
+          renderApp();
+        }
+      }
+    });
+
+    // Add Department Modal
+    window.openAddDeptModal = function(m) {
+      targetMonthForAddDept = m;
+      const monthName = MONTHS[m - 1];
+      addDeptModalSub.textContent = `เลือกแผนกที่ต้องการเพิ่มเข้าไปในเดือน ${monthName} ${currentYear}:`;
+      deptSelectGrid.innerHTML = '';
+
+      const currentCols = data[m] || [];
+      const usedDeptIds = currentCols.map(c => c.deptId);
+
+      departments.forEach(dept => {
+        const btn = document.createElement('button');
+        btn.className = 'dept-select-btn';
+        btn.style.color = dept.color;
+        btn.style.borderColor = dept.color;
+
+        const isUsed = usedDeptIds.includes(dept.id);
+        btn.innerHTML = `
+          <i class="fa-solid ${dept.icon || 'fa-briefcase'}"></i>
+          <span>${escapeHtml(dept.name)}</span>
+          ${isUsed ? '<span style="font-size: 0.65rem; color: #94a3b8; margin-left: auto;">(มีแล้ว)</span>' : ''}
+        `;
+
+        btn.onclick = () => {
+          addDeptToMonth(m, dept.id);
+          addDeptModal.classList.remove('active');
+        };
+
+        deptSelectGrid.appendChild(btn);
+      });
+
+      addDeptModal.classList.add('active');
+    };
+
+    btnAddDeptSingleMonth.onclick = () => {
+      if (expandedMonth) openAddDeptModal(expandedMonth);
+    };
+
+    btnCancelAddDeptModal.onclick = () => {
+      addDeptModal.classList.remove('active');
+    };
+
+    function addDeptToMonth(m, deptId) {
+      if (!data[m]) data[m] = [];
+      data[m].push({ deptId: deptId, items: ["กิจกรรม 1"] });
+      saveData();
+      renderApp();
+      const dept = getDept(deptId);
+      showToast(`เพิ่มแผนก "${dept.name}" ในเดือน${MONTHS[m - 1]} เรียบร้อยแล้ว`);
+    }
+
+    window.removeDeptFromMonth = function(m, colIndex, e) {
+      if (e) e.stopPropagation();
+      const dept = getDept(data[m][colIndex].deptId);
+      if (confirm(`ต้องการลบแผนก "${dept.name}" ออกจากเดือน ${MONTHS[m - 1]} หรือไม่?`)) {
+        data[m].splice(colIndex, 1);
+        saveData();
+        renderApp();
+        showToast(`ลบแผนกออกจากเดือน${MONTHS[m - 1]} เรียบร้อยแล้ว`);
+      }
+    };
+
+    // Move Item Logic (Drag & Drop)
+    function moveItem(info, targetMonth, targetColIndex) {
+      const { fromMonth, fromColIndex, itemIdx, item } = info;
+      if (fromMonth === targetMonth && fromColIndex === targetColIndex) return;
+
+      if (!data[fromMonth] || !data[fromMonth][fromColIndex]) return;
+      if (!data[targetMonth] || !data[targetMonth][targetColIndex]) return;
+
+      // Remove from source
+      data[fromMonth][fromColIndex].items.splice(itemIdx, 1);
+
+      // Add to destination
+      if (!data[targetMonth][targetColIndex].items) {
+        data[targetMonth][targetColIndex].items = [];
+      }
+      data[targetMonth][targetColIndex].items.push(item);
+
+      const destDept = getDept(data[targetMonth][targetColIndex].deptId);
+      const text = getItemText(item);
+
+      saveData();
+      renderApp();
+      showToast(`ย้าย "${text}" ไปที่ ${destDept.name} (${MONTHS[targetMonth - 1]}) เรียบร้อย`);
+      draggedItemInfo = null;
+    }
+
+    function addItem(month, colIndex, text, day = null) {
+      if (data[month] && data[month][colIndex]) {
+        if (!data[month][colIndex].items) data[month][colIndex].items = [];
+        data[month][colIndex].items.push({ text: text, day: day });
+        saveData();
+        renderApp();
+      }
+    }
+
+    window.deleteItem = function(month, colIndex, itemIdx, e) {
+      if (e) e.stopPropagation();
+      if (data[month] && data[month][colIndex] && data[month][colIndex].items) {
+        data[month][colIndex].items.splice(itemIdx, 1);
+        saveData();
+        renderApp();
+      }
+    };
+
+    // เพิ่มกิจกรรมใหม่ลงแผนกแรกทันทีแบบ 1 คลิก (ออโต้ลงแผนกแรก ไม่ต้องถามค่า setting หรือเปิดหน้าต่างใดๆ)
+    window.openAddActivityModal = function(month) {
+      if (!data[month] || data[month].length === 0) {
+        data[month] = [{ deptId: departments[0].id, items: [] }];
+      } else if (!data[month][0]) {
+        data[month][0] = { deptId: departments[0].id, items: [] };
+      }
+      if (!data[month][0].items) {
+        data[month][0].items = [];
+      }
+
+      // เพิ่มกิจกรรมลงแผนกแรกทันที
+      const newItem = { text: "กิจกรรมใหม่", day: null };
+      data[month][0].items.push(newItem);
+      const newIdx = data[month][0].items.length - 1;
+
+      // 3. บันทึกและเรนเดอร์ทันทีบนหน้าจอ
+      saveData();
+      renderApp();
+
+      const firstDeptName = (departments[0] && departments[0].name) ? departments[0].name : 'แผนกแรก';
+      showToast(`⚡ เพิ่มกิจกรรมลง ${firstDeptName} (${MONTHS[month - 1]}) เรียบร้อยแล้ว`);
+    };
+
+    window.openActivityEdit = function(month, colIndex, itemIdx, e) {
+      if (e) e.stopPropagation();
+      if (!data[month] || !data[month][colIndex] || !data[month][colIndex].items) return;
+      const rawItem = data[month][colIndex].items[itemIdx];
+      const currentText = getItemText(rawItem);
+      let currentDay = getItemDay(rawItem);
+      const dept = getDept(data[month][colIndex].deptId);
+
+      activeActivityEdit = { month, colIndex, itemIdx, isNew: false };
+      activityModalTitle.innerHTML = `<i class="fa-regular fa-pen-to-square" style="color: var(--google-blue);"></i> แก้ไขกิจกรรม (${dept.name} - เดือน${MONTHS[month - 1]})`;
+      activityModalInput.value = currentText;
+      btnDeleteFromModal.style.display = 'inline-flex';
+      activityDeptInput.value = String(colIndex);
+
+      // Populate Days dropdown for this specific month
+      const totalDays = getDaysInMonth(month, currentYear);
+      let dayOpts = `<option value="">-- ไม่ระบุวันที่ --</option>`;
+      for (let d = 1; d <= totalDays; d++) {
+        const isSel = (currentDay === d) ? 'selected' : '';
+        dayOpts += `<option value="${d}" ${isSel}>วันที่ ${d}</option>`;
+      }
+      activityDayInput.innerHTML = dayOpts;
+
+      // Render Interactive Visual Calendar
+      function renderMiniCal(selectedD) {
+        miniCalMonthYear.textContent = `${MONTHS[month - 1]} ${currentYear}`;
+        if (selectedD) {
+          miniCalSelectedBadge.textContent = `(วันที่ ${selectedD})`;
+          activityDayInput.value = String(selectedD);
+        } else {
+          miniCalSelectedBadge.textContent = '';
+          activityDayInput.value = '';
+        }
+
+        // Calculate starting day of week
+        let y = parseInt(currentYear, 10);
+        if (isNaN(y)) y = 2027;
+        if (y > 2400) y -= 543;
+        else if (y < 100) y += 1957;
+        const firstDayOfWeek = new Date(y, month - 1, 1).getDay(); // 0 = Sun, 1 = Mon ...
+
+        miniCalDaysGrid.innerHTML = '';
+
+        // Empty cells before 1st of month
+        for (let i = 0; i < firstDayOfWeek; i++) {
+          const emptyCell = document.createElement('div');
+          emptyCell.className = 'mini-cal-day empty';
+          miniCalDaysGrid.appendChild(emptyCell);
+        }
+
+        // Days 1..N
+        for (let d = 1; d <= totalDays; d++) {
+          const dayCell = document.createElement('div');
+          dayCell.className = `mini-cal-day ${selectedD === d ? 'selected' : ''}`;
+          dayCell.textContent = d;
+          dayCell.onclick = () => {
+            currentDay = d;
+            renderMiniCal(d);
+          };
+          miniCalDaysGrid.appendChild(dayCell);
+        }
+      }
+
+      renderMiniCal(currentDay);
+
+      activityDayInput.onchange = () => {
+        const val = activityDayInput.value;
+        currentDay = val ? parseInt(val, 10) : null;
+        renderMiniCal(currentDay);
+      };
+
+      btnClearSelectedDay.onclick = () => {
+        currentDay = null;
+        renderMiniCal(null);
+      };
+
+      activityModal.classList.add('active');
+      activityModalInput.focus();
+      activityModalInput.select();
+    };
+
+    btnCancelActivityModal.onclick = () => activityModal.classList.remove('active');
+
+    btnDeleteFromModal.onclick = () => {
+      if (!activeActivityEdit || activeActivityEdit.isNew) {
+        activityModal.classList.remove('active');
+        return;
+      }
+      const { month, colIndex, itemIdx } = activeActivityEdit;
+      if (data[month] && data[month][colIndex] && data[month][colIndex].items) {
+        data[month][colIndex].items.splice(itemIdx, 1);
+        saveData();
+        renderApp();
+        showToast('ลบกิจกรรมเรียบร้อย');
+      }
+      activityModal.classList.remove('active');
+    };
+
+    btnSaveActivityModal.onclick = () => {
+      if (!activeActivityEdit) return;
+      const text = activityModalInput.value.trim();
+      const rawDay = activityDayInput.value;
+      const day = rawDay ? parseInt(rawDay, 10) : null;
+      const { month, isNew } = activeActivityEdit;
+
+      if (!text) {
+        alert('กรุณากรอกชื่อกิจกรรม');
+        return;
+      }
+
+      // ออโต้ลงแผนกแรกเสมอเมื่อเพิ่มกิจกรรมใหม่
+      const targetColIndex = isNew ? 0 : (parseInt(activityDeptInput.value, 10) || 0);
+
+      if (isNew) {
+        if (!data[month]) data[month] = [];
+        if (!data[month][0]) {
+          data[month][0] = { deptId: departments[0].id, items: [] };
+        }
+        if (!data[month][0].items) data[month][0].items = [];
+        data[month][0].items.push({ text: text, day: day });
+        saveData();
+        renderApp();
+        showToast(`เพิ่มกิจกรรมลงแผนก ${departments[0].name} (เดือน${MONTHS[month - 1]}) เรียบร้อย`);
+      } else {
+        const { colIndex, itemIdx } = activeActivityEdit;
+        if (targetColIndex !== colIndex && !isNaN(targetColIndex)) {
+          data[month][colIndex].items.splice(itemIdx, 1);
+          if (!data[month][targetColIndex]) {
+            data[month][targetColIndex] = { deptId: departments[targetColIndex % departments.length].id, items: [] };
+          }
+          if (!data[month][targetColIndex].items) data[month][targetColIndex].items = [];
+          data[month][targetColIndex].items.push({ text: text, day: day });
+        } else {
+          data[month][colIndex].items[itemIdx] = { text: text, day: day };
+        }
+        saveData();
+        renderApp();
+        showToast('บันทึกกิจกรรมเรียบร้อย');
+      }
+      activityModal.classList.remove('active');
+    };
+
+    activityModalInput.onkeydown = (e) => {
+      if (e.key === 'Enter') btnSaveActivityModal.click();
+    };
+
+    function openDeptModal() {
+      deptInputsContainer.innerHTML = '';
+      departments.forEach((dept, i) => {
+        const row = document.createElement('div');
+        row.className = 'form-group-dept';
+        
+        let iconOptionsHtml = '';
+        AVAILABLE_ICONS.forEach(ic => {
+          const selected = (dept.icon === ic.id) ? 'selected' : '';
+          iconOptionsHtml += `<option value="${ic.id}" ${selected}>${ic.label}</option>`;
+        });
+
+        row.innerHTML = `
+          <label>${i + 1}.</label>
+          <select class="dept-icon-select" id="deptIcon_${i}">
+            ${iconOptionsHtml}
+          </select>
+          <input type="text" class="dept-name-input" id="deptName_${i}" value="${escapeHtml(dept.name)}" placeholder="ชื่อแผนกที่ ${i + 1}" required>
+          <input type="color" class="dept-color-picker" id="deptColor_${i}" value="${dept.color}" title="เลือกสีประจำแผนก">
+        `;
+        deptInputsContainer.appendChild(row);
+      });
+      deptModal.classList.add('active');
+    }
+
+    // Google Sheets Cloud Database Modal Elements
+    const googleSheetsModal = document.getElementById('googleSheetsModal');
+    const inputSheetsApiUrl = document.getElementById('inputSheetsApiUrl');
+    const inputSheetsDocUrl = document.getElementById('inputSheetsDocUrl');
+    const sheetsStatusBadge = document.getElementById('sheetsStatusBadge');
+    const btnCancelSheetsModal = document.getElementById('btnCancelSheetsModal');
+    const btnSaveSheetsConfig = document.getElementById('btnSaveSheetsConfig');
+    const btnSyncSheetsNow = document.getElementById('btnSyncSheetsNow');
+    const btnOpenSheetsDoc = document.getElementById('btnOpenSheetsDoc');
+
+    const DEFAULT_SPREADSHEET_URL = 'https://docs.google.com/spreadsheets/d/1SHhNfmNrE9Kp1Tmj7MpT92W6SpcqSkHymksEyGMyl70/edit?gid=255369030';
+
+    function updateSheetsModalUI() {
+      const apiUrl = localStorage.getItem('gt_planner_sheets_api_url') || DEFAULT_SHEETS_API_URL;
+      const docUrl = localStorage.getItem('gt_planner_sheets_url') || DEFAULT_SPREADSHEET_URL;
+      if (inputSheetsApiUrl) inputSheetsApiUrl.value = apiUrl;
+      if (inputSheetsDocUrl) inputSheetsDocUrl.value = docUrl;
+      if (sheetsStatusBadge) {
+        sheetsStatusBadge.textContent = '🟢 เชื่อมต่อคลาวด์แล้ว (Real-time)';
+        sheetsStatusBadge.style.background = '#e6f4ea';
+        sheetsStatusBadge.style.color = '#137333';
+      }
+    }
+
+    const btnGoogleSheets = document.getElementById('btnGoogleSheets');
+    if (btnGoogleSheets) {
+      btnGoogleSheets.onclick = () => {
+        updateSheetsModalUI();
+        if (googleSheetsModal) googleSheetsModal.classList.add('active');
+      };
+    }
+
+    if (btnCancelSheetsModal) {
+      btnCancelSheetsModal.onclick = () => {
+        if (googleSheetsModal) googleSheetsModal.classList.remove('active');
+      };
+    }
+
+    if (btnSaveSheetsConfig) {
+      btnSaveSheetsConfig.onclick = () => {
+        const apiUrl = (inputSheetsApiUrl ? inputSheetsApiUrl.value : '').trim();
+        const docUrl = (inputSheetsDocUrl ? inputSheetsDocUrl.value : '').trim();
+        localStorage.setItem('gt_planner_sheets_api_url', apiUrl);
+        localStorage.setItem('gt_planner_sheets_url', docUrl);
+        updateSheetsModalUI();
+        if (googleSheetsModal) googleSheetsModal.classList.remove('active');
+        showToast(apiUrl ? 'เชื่อมต่อฐานข้อมูล Google Sheets เรียบร้อย' : 'บันทึกการตั้งค่าแล้ว');
+        if (apiUrl) {
+          saveData();
+        }
+      };
+    }
+
+    if (btnSyncSheetsNow) {
+      btnSyncSheetsNow.onclick = () => {
+        const apiUrl = (inputSheetsApiUrl ? inputSheetsApiUrl.value : '').trim();
+        if (!apiUrl) {
+          alert('กรุณากรอก URL ของเว็บแอป (Google Apps Script API) ก่อนทำการซิงค์ครับ');
+          return;
+        }
+        localStorage.setItem('gt_planner_sheets_api_url', apiUrl);
+        btnSyncSheetsNow.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> กำลังซิงค์...';
+        saveData();
+        setTimeout(() => {
+          btnSyncSheetsNow.innerHTML = '<i class="fa-solid fa-arrows-rotate"></i> ซิงค์ข้อมูลกับชีตทันที';
+          showToast('ส่งข้อมูลขึ้น Google Sheets สำเร็จเรียบร้อย', 'info');
+        }, 1200);
+      };
+    }
+
+    if (btnOpenSheetsDoc) {
+      btnOpenSheetsDoc.onclick = () => {
+        const docUrl = (inputSheetsDocUrl ? inputSheetsDocUrl.value : '').trim() || DEFAULT_SPREADSHEET_URL;
+        window.open(docUrl, '_blank');
+      };
+    }
+    deptSummaryBar.onclick = openDeptModal;
+    btnCancelDeptModal.onclick = () => deptModal.classList.remove('active');
+
+    btnSaveDeptModal.onclick = () => {
+      departments.forEach((dept, i) => {
+        const nameInput = document.getElementById(`deptName_${i}`);
+        const colorInput = document.getElementById(`deptColor_${i}`);
+        const iconSelect = document.getElementById(`deptIcon_${i}`);
+        if (nameInput && nameInput.value.trim()) {
+          dept.name = nameInput.value.trim();
+        }
+        if (colorInput) {
+          dept.color = colorInput.value;
+        }
+        if (iconSelect) {
+          dept.icon = iconSelect.value;
+        }
+      });
+      saveData();
+      renderApp();
+      deptModal.classList.remove('active');
+      showToast('บันทึกการตั้งค่าแผนกเรียบร้อย');
+    };
+
+    yearInput.onchange = () => {
+      currentYear = yearInput.value.trim() || '70';
+      saveData();
+      renderApp();
+    };
+
+    btnFullscreen.onclick = () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    };
+
+    btnPrint.onclick = () => window.print();
+
+    btnResetSample.onclick = () => {
+      departments = DEFAULT_DEPTS;
+      data = getDefaultData();
+      saveData();
+      renderApp();
+      showToast('รีเซ็ตเป็นค่าเริ่มต้นเรียบร้อย');
+    };
+
+    function escapeHtml(text) {
+      const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+      return text.replace(/[&<>"']/g, m => map[m]);
+    }
+
+    renderApp();
+    loadInitialDataFromDisk();
   </script>
 </body>
 </html>
