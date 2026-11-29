@@ -1619,6 +1619,8 @@
             updatedAt: new Date().toISOString()
           });
 
+          isSavingToCloud = true;
+          lastCloudJson = JSON.stringify({ d: data, depts: departments, y: currentYear });
           fetch(sheetsApiUrl, {
             method: 'POST',
             mode: 'no-cors',
@@ -1626,9 +1628,12 @@
             body: payload
           })
           .then(() => {
+            isSavingToCloud = false;
             updateAutoSaveBadge(true, 'Google Sheets');
           })
-          .catch(() => {});
+          .catch(() => {
+            isSavingToCloud = false;
+          });
         }
       } catch(e) {
         console.error('saveData error:', e);
@@ -2618,29 +2623,45 @@
       return text.replace(/[&<>"']/g, m => map[m]);
     }
 
-    async function syncFromCloudOnLoad() {
+    let lastCloudJson = '';
+    let isSavingToCloud = false;
+
+    async function syncFromCloud(silent = false) {
+      if (isSavingToCloud) return; // Don't overwrite while user is currently pushing changes
       const apiUrl = localStorage.getItem('gt_planner_sheets_api_url') || DEFAULT_SHEETS_API_URL;
       if (!apiUrl) return;
       try {
-        const res = await fetch(apiUrl);
+        const cacheBustUrl = apiUrl + (apiUrl.includes('?') ? '&' : '?') + '_t=' + Date.now();
+        const res = await fetch(cacheBustUrl, { cache: 'no-store' });
         if (!res.ok) return;
         const cloud = await res.json();
         if (cloud && cloud.data && cloud.departments) {
-          data = cloud.data;
-          departments = cloud.departments;
-          if (cloud.year) currentYear = cloud.year;
-          saveData();
-          renderApp();
-          updateAutoSaveBadge(true, 'Google Sheets');
+          const currentStr = JSON.stringify({ d: cloud.data, depts: cloud.departments, y: cloud.year });
+          if (currentStr !== lastCloudJson) {
+            lastCloudJson = currentStr;
+            data = cloud.data;
+            departments = cloud.departments;
+            if (cloud.year) currentYear = cloud.year;
+            try {
+              localStorage.setItem('gt_planner_data_v15', JSON.stringify(data));
+              localStorage.setItem('gt_planner_depts_v15', JSON.stringify(departments));
+              localStorage.setItem('gt_planner_year_v15', currentYear);
+            } catch(e) {}
+            renderApp();
+            updateAutoSaveBadge(true, 'Google Sheets');
+          }
         }
       } catch(e) {
-        console.log('Background cloud sync offline or skipped:', e);
+        console.log('Real-time cloud sync offline or skipped:', e);
       }
     }
 
     renderApp();
     loadInitialDataFromDisk();
-    syncFromCloudOnLoad();
+    // Immediate cloud fetch with no-cache timestamp
+    syncFromCloud(false);
+    // Real-time automatic background polling every 6 seconds so all devices see live edits
+    setInterval(() => syncFromCloud(true), 6000);
   </script>
 </body>
 </html>
