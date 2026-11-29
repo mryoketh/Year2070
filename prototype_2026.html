@@ -2618,8 +2618,29 @@
       return text.replace(/[&<>"']/g, m => map[m]);
     }
 
+    async function syncFromCloudOnLoad() {
+      const apiUrl = localStorage.getItem('gt_planner_sheets_api_url') || DEFAULT_SHEETS_API_URL;
+      if (!apiUrl) return;
+      try {
+        const res = await fetch(apiUrl);
+        if (!res.ok) return;
+        const cloud = await res.json();
+        if (cloud && cloud.data && cloud.departments) {
+          data = cloud.data;
+          departments = cloud.departments;
+          if (cloud.year) currentYear = cloud.year;
+          saveData();
+          renderApp();
+          updateAutoSaveBadge(true, 'Google Sheets');
+        }
+      } catch(e) {
+        console.log('Background cloud sync offline or skipped:', e);
+      }
+    }
+
     renderApp();
     loadInitialDataFromDisk();
+    syncFromCloudOnLoad();
   </script>
 </body>
 </html>
