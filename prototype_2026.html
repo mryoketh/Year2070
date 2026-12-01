@@ -314,8 +314,9 @@
       border-right: 1px solid var(--google-border);
     }
 
-    .year-wrap input {
-      width: 48px;
+    .year-wrap input,
+    .year-wrap select {
+      width: 54px;
       border: none;
       padding: 5px 6px;
       text-align: center;
@@ -325,6 +326,7 @@
       outline: none;
       font-family: inherit;
       background: transparent;
+      cursor: pointer;
     }
 
     /* 4x3 Fullscreen Calendar Grid View */
@@ -1352,10 +1354,13 @@
         <i class="fa-solid fa-table"></i> Database Google Sheets
       </button>
 
-      <!-- Year Selector -->
-      <div class="year-wrap">
+      <!-- Year Selector Combo Box (70 / 71) -->
+      <div class="year-wrap" title="เลือกปีวางแผนงาน (70 หรือ 71)">
         <span>ปี</span>
-        <input type="text" id="yearInput" value="70">
+        <select id="yearInput" aria-label="เลือกปีวางแผนงาน">
+          <option value="70">70</option>
+          <option value="71">71</option>
+        </select>
       </div>
 
       <!-- Toggle Fullscreen -->
@@ -1597,11 +1602,14 @@
     ];
 
     // Default Departments Matching User Screenshot
-    const DEFAULT_DEPTS = [{"id":1,"name":"วิชาการ","color":"#e11d48","icon":"fa-heart"},{"id":2,"name":"ประชาสัมพันธ์","color":"#0c4ee9","icon":"fa-chart-line"},{"id":3,"name":"การตลาด","color":"#dfa23a","icon":"fa-bullhorn"},{"id":4,"name":"ธุรการ","color":"#08c205","icon":"fa-file-lines"},{"id":5,"name":"ทราย","color":"#8b5cf6","icon":"fa-star"},{"id":6,"name":"ไอที","color":"#0284c7","icon":"fa-laptop-code"}];
+    const DEFAULT_DEPTS = [{"color":"#ea1a1a","name":"วิชาการ","id":1,"icon":"fa-heart"},{"color":"#0c4ee9","name":"ประชาสัมพันธ์","id":2,"icon":"fa-chart-line"},{"color":"#ffa200","name":"การตลาด","id":3,"icon":"fa-bullhorn"},{"color":"#039301","name":"ธุรการ","id":4,"icon":"fa-file-lines"},{"color":"#8b5cf6","name":"test","id":5,"icon":"fa-star"},{"color":"#4bd3dd","name":"ไอที","id":6,"icon":"fa-laptop-code"}];
 
-    const MASTER_STORE = {"version":"2.1_GoogleCalendarEdition","year":"70","departments":[{"color":"#e11d48","name":"วิชาการ","id":1,"icon":"fa-heart"},{"color":"#0c4ee9","name":"ประชาสัมพันธ์","id":2,"icon":"fa-chart-line"},{"color":"#dfa23a","name":"การตลาด","id":3,"icon":"fa-bullhorn"},{"color":"#08c205","name":"ธุรการ","id":4,"icon":"fa-file-lines"},{"color":"#8b5cf6","name":"ทราย","id":5,"icon":"fa-star"},{"color":"#0284c7","name":"ไอที","id":6,"icon":"fa-laptop-code"}],"data":{"1":[{"deptId":1,"items":[{"text":"สื่อแสดงวัฒนธรรมจีน มุมถ่ายรูป ชุดจีน 2/1","day":null},{"text":"Contentวิชาการ#1","day":null}]},{"deptId":2,"items":[{"text":"ออกบูธวันเด็ก@narit","day":9}]},{"deptId":3,"items":[{"text":"New Year New Skill","day":null},{"text":"2.HR โรงเเรม","day":1}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายวัฒนธรรมจีน","day":null}]},{"deptId":6,"items":[{"text":"กิจกรรม 1","day":null},{"text":"กิจกรรมใหม่","day":null},{"text":"กิจกรรมใหม่","day":null},{"text":"กิจกรรมใหม่","day":null},{"text":"กิจกรรมใหม่","day":null},{"text":"กิจกรรมใหม่","day":null}]}],"2":[{"deptId":1,"items":[{"text":"หลักสูตรจีน-wellness","day":null}]},{"deptId":2,"items":[{"text":"เทศกาลโคมไฟ","day":20}]},{"deptId":3,"items":[{"text":"ห่อเกี๊ยวตรุษจีน","day":4},{"text":"ตกแต่งตรุษจีน/KT","day":null},{"text":"โคมจีนกลุ่มเด็ก/KT","day":null},{"text":"โปรวาเลนไทน์","day":null}]},{"deptId":4,"items":[{"text":"สรุปเอกสารบัญชีส่ง วชิระ","day":null},{"text":"สรุปค่าใช่จ่ายกิจกรรมตรุษจีน","day":null},{"text":"สรุปค่าใช่จ่ายแจกหนังสือคำศัพท์HSK","day":null}]}],"3":[{"deptId":1,"items":[{"text":"สอนฟรีCSRเพื่อการค้าขาย 2ชม","day":null},{"text":"หลักสูตรเสนอขายสินค้าPC","day":null}]},{"deptId":2,"items":[{"text":"CSR#1 บ้านข้างวัด/JJ  1-19 มี.ค.","day":null}]},{"deptId":3,"items":[{"text":"ป้ายชุนเหลียน","day":20},{"text":"เสนอหลักสูตรโรงแรม out source","day":null},{"text":"รีวิวแจกหนังคำศัพท์ HSK1","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายกิจกรรมป้ายชุนเหลียน","day":null}]}],"4":[{"deptId":1,"items":[{"text":"ประชุมครูเด็ก","day":null},{"text":"Contentวิชาการ#2","day":null}]},{"deptId":2,"items":[{"text":"CSR#2 เพื่อการค้าขาย @วัวลาย","day":null},{"text":"ทำตุง @วัดศรีสุพรรณ","day":null}]},{"deptId":3,"items":[{"text":"โปรคอร์สท่องเที่ยวจีน","day":null}]}],"5":[{"deptId":1,"items":[{"text":"หลักสูตร TECH+EV","day":null}]},{"deptId":2,"items":[{"text":"เสนอหลักสูตร TECH+EV out Source","day":null}]},{"deptId":3,"items":[{"text":"โปรโมชั่น","day":null},{"text":"โปรวันเกิดนร./KT","day":null}]}],"6":[{"deptId":1,"items":[{"text":"อบรมครูประจำปี","day":null}]},{"deptId":2,"items":[{"text":"บูธ เชียงใหม่ Book fair แอร์พอร์ต","day":null},{"text":"เสนอหลักสูตรอสังหา อรสิริน/DD Property","day":null},{"text":"เสนอหลักสูตรเสนอขายสินค้าPC ไทยวัสดุ/Homepro","day":null}]},{"deptId":3,"items":[{"text":"โปรติวสอบ HSK+YCT","day":null},{"text":"ตกแต่งห้องเทศกาลบ๊ะจ่าง/KT","day":null},{"text":"บ๊ะจ่างกลุ่มเด็ก/KT","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายกิจกรรมเทศกาลบ๊ะจ่าง","day":null}]}],"7":[{"deptId":1,"items":[{"text":"โครงการระยะสั้นคุณหมิง","day":null},{"text":"Contentวิชาการ#3","day":null}]},{"deptId":2,"items":[{"text":"บูธ เชียงใหม่ Book fair แอร์พอร์ต","day":null}]},{"deptId":3,"items":[{"text":"Mid year sale Online Only","day":null}]}],"8":[{"deptId":1,"items":[{"text":"หลักสูตรผู้บริหาร","day":null},{"text":"ติวสอบHSK@ส่วนบุญ#1","day":null},{"text":"แข่งคัดลายมือจีน","day":null}]},{"deptId":2,"items":[{"text":"ติดต่อหอการค้า","day":null},{"text":"เทศการซีซี แจก ดอกไม้ ขนม ตามชั้นเรียน 5-8 ส.ค.","day":8},{"text":"คัดเลือกนร.เข้าแข่งขันค้ดลายมือถ้วยพระราชทาน","day":null}]},{"deptId":3,"items":[{"text":"โปรคอร์สเด็ก","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายกิจกรรมเทศกาลซีซี","day":null},{"text":"สรุปเอกสารบัญชีครึ่งปี70 ส่ง วชิระ","day":null},{"text":"สรุปค่าใช้จ่ายคัดลายมือ","day":null}]}],"9":[{"deptId":1,"items":[{"text":"ติวสอบHSK@ส่วนบุญ#2","day":null}]},{"deptId":2,"items":[{"text":"สมัครแข่งขันค้ดลายมือถ้วยพระราชทาน","day":21}]},{"deptId":3,"items":[{"text":"ไหว้พระจันทร์","day":15},{"text":"ทำขนมไหว้พระจันทร์+ชิม /G+KT","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายกิจกรรมไหว้พระจันทร์","day":null}]}],"10":[{"deptId":1,"items":[{"text":"พบปะเจ้าของภาษา","day":null},{"text":"หลักสูตรการแปลและล่า","day":null},{"text":"Contentวิชาการ#4","day":null}]},{"deptId":2,"items":[{"text":"interbook sale@แอร์พอร์ต","day":null},{"text":"CSR#3 @nimman","day":null}]},{"deptId":3,"items":[{"text":"Day Camp Work Shop ใบ้คำ โคมจีน","day":null},{"text":"จำลองสอบฟรี HSK นร.เก่า","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่าย Day Camp","day":null}]}],"11":[{"deptId":1,"items":[{"text":"แข่งขันทักษะภายใน","day":null},{"text":"แข่งขันวัฒนธรรม ร้องเพลง แต่งกาย","day":null}]},{"deptId":2,"items":[{"text":"CSR#4 กาดดาราเทวี","day":null},{"text":"บูธคณะวิทย์","day":null}]},{"deptId":3,"items":[{"text":"ลอยกระทง","day":13},{"text":"แข่งขันVDO คลิปพูดบทความลอยกระทง 1รางวัล /KT","day":null},{"text":"คอร์ส CN Flash sale","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายกิจกรรมลอยกระทง","day":null}]}],"12":[{"deptId":1,"items":[{"text":"หลักสูตรจีนบัญชี","day":null}]},{"deptId":2,"items":[{"text":"บูธwinter Fes@nimcity/Meta mall","day":null}]},{"deptId":3,"items":[{"text":"คริสมาสต์","day":25},{"text":"20-24 ทำถังหูลู่/KT","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่าย ถังหูลู่","day":null}]}]},"updatedAt":"2026-11-29T02:34:10.085Z"};
+    const MASTER_STORE = {"version":"2.2_GoogleCalendarEdition_MultiYear","year":"70","departments":[{"color":"#ea1a1a","name":"วิชาการ","id":1,"icon":"fa-heart"},{"color":"#0c4ee9","name":"ประชาสัมพันธ์","id":2,"icon":"fa-chart-line"},{"color":"#ffa200","name":"การตลาด","id":3,"icon":"fa-bullhorn"},{"color":"#039301","name":"ธุรการ","id":4,"icon":"fa-file-lines"},{"color":"#8b5cf6","name":"test","id":5,"icon":"fa-star"},{"color":"#4bd3dd","name":"ไอที","id":6,"icon":"fa-laptop-code"}],"data":{"1":[{"deptId":1,"items":[{"text":"สื่อแสดงวัฒนธรรมจีน มุมถ่ายรูป ชุดจีน 2/1","day":null},{"text":"Contentวิชาการ#1","day":null}]},{"deptId":2,"items":[{"text":"ออกบูธวันเด็ก@narit","day":9},{"text":"ติดต่อหอการค้า","day":null}]},{"deptId":3,"items":[{"text":"Promotion Hybrid+Online","day":null},{"text":"เสนอขายหลักสูตรโรงเเรม(เชียงใหม่)","day":null},{"text":"คูปองส่วนลด เเนะนำเพื่อนสมัคร","day":null},{"text":"ติดตามนักเรียน / KT","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายวัฒนธรรมจีน","day":null},{"text":"ระบบเช็คชื่อสำหรับคอร์สออนไลน์ 100%","day":null},{"text":"ปรับรูปแบบรายงานการประชุม","day":null},{"text":"แบบฟอร์มการสั่งหนังสือและเอกสารการเรียน","day":null}]},{"deptId":6,"items":[{"text":"UPS เครื่องกระแต","day":null},{"text":"Mic ห้อง2/1","day":null},{"text":"TV ห้อง2/1","day":null},{"text":"แก้ฟอร์มใบสมัคร","day":null},{"text":"Website ENG","day":null},{"text":"ลง windowใหม่","day":null},{"text":"Remove sirithape@gmail","day":null}]}],"2":[{"deptId":1,"items":[{"text":"หลักสูตรจีน-wellness","day":null}]},{"deptId":2,"items":[{"text":"เทศกาลโคมไฟ","day":20},{"text":"CSR#1 บ้านข้างวัด/JJ  1-19 มี.ค.","day":null}]},{"deptId":3,"items":[{"text":"ห่อเกี๊ยวตรุษจีน / KT","day":4},{"text":"ตกแต่งตรุษจีน/KT","day":null},{"text":"โคมจีนกลุ่มเด็ก/KT","day":null},{"text":"โปรวาเลนไทน์","day":null},{"text":"โปรโมทคอร์สโรงเเรมด้วยคลิป AI","day":null},{"text":"โปรโมทคอร์สเตรียมสอบ HSK","day":null}]},{"deptId":4,"items":[{"text":"สรุปเอกสารบัญชีส่ง วชิระ","day":null},{"text":"สรุปค่าใช่จ่ายกิจกรรมตรุษจีน","day":null},{"text":"สรุปค่าใช่จ่ายแจกหนังสือคำศัพท์HSK","day":null}]},{"deptId":6,"items":[{"text":"Mic2/1","day":null},{"text":"TV 2/1","day":null},{"text":"แก้ฟอร์มใบสมัคร","day":null},{"text":"website ENG","day":null},{"text":"ลงwindowใหม่","day":null},{"text":"Remove sirithape@gmail","day":null},{"text":"zoomroom","day":null},{"text":"Office365","day":null}]}],"3":[{"deptId":1,"items":[{"text":"สอนฟรีCSRเพื่อการค้าขาย 2ชม","day":null},{"text":"หลักสูตรเสนอขายสินค้าPC","day":null}]},{"deptId":2,"items":[{"text":"เสนอหลักสูตรอสังหา อรสิริน/DD Property","day":null}]},{"deptId":3,"items":[{"text":"ป้ายชุนเหลียน / KT","day":20},{"text":"โปรโมทคอร์ส Wellness","day":null},{"text":"โปรโมทคอร์สโรงเเรมผ่าน Linkedin","day":null},{"text":"เปลี่ยนภาพชุดใหม่ในการยิงแอดคอร์สพื้นฐาน","day":null},{"text":"ติดตามนักเรียน / KT","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายกิจกรรมป้ายชุนเหลียน","day":null}]},{"deptId":6,"items":[{"text":"Mic2/1","day":null},{"text":"TV 2/1","day":null},{"text":"แก้ฟอร์มใบสมัคร","day":null},{"text":"website ENG","day":null},{"text":"ลงwindowใหม่","day":null},{"text":"Remove sirithape@gmail","day":null},{"text":"Atom Hostting","day":null},{"text":"Form Publisher","day":null},{"text":"Canva","day":null}]}],"4":[{"deptId":1,"items":[{"text":"ประชุมครูเด็ก","day":null},{"text":"Contentวิชาการ#2","day":null},{"text":"ปฐมพยาบาลเด็ก","day":19}]},{"deptId":2,"items":[{"text":"CSR#2 เพื่อการค้าขาย @วัวลาย","day":10},{"text":"ทำตุง @วัดศรีสุพรรณ","day":null}]},{"deptId":3,"items":[{"text":"โปรโมทคอร์สสำหรับ PC เครื่องสำอางค์","day":null},{"text":"โปรโมทคอร์สกลุ่มภาษาอังกฤษพื้นฐาน","day":null},{"text":"แคมเปญ Early Bird","day":null},{"text":"ทำหนังสือ และแจกหนังสือ HSK1 / KT","day":null}]},{"deptId":4,"items":[{"text":"รายชื่อนักเรียนค้างชำระมัดจำ/ชำระแล้ว","day":null}]},{"deptId":6,"items":[{"text":"Domain","day":null}]}],"5":[{"deptId":1,"items":[{"text":"หลักสูตร TECH+EV","day":null}]},{"deptId":2,"items":[{"text":"เสนอหลักสูตร Wellness","day":null}]},{"deptId":3,"items":[{"text":"ยิงแอดคอร์สโรงเเรม+ลงคลิปตัวอย่างการสอนจริง","day":null},{"text":"เปิดคลาสติวสอบ HSK3+YCT1","day":null},{"text":"โปรโมทคอร์สพื้นฐานลงโซเชียล+Linkedin","day":null},{"text":"ทำโบรชัวร์ ไหมจีน Book Fair / KT","day":null}]},{"deptId":4,"items":[{"text":"รายชื่อนักเรียนค้างชำระมัดจำ/ชำระแล้ว","day":null}]},{"deptId":6,"items":[{"text":"Line@","day":null}]}],"6":[{"deptId":1,"items":[{"text":"อบรมครูประจำปี-workshop","day":15}]},{"deptId":2,"items":[{"text":"บูธ เชียงใหม่ Book fair แอร์พอร์ต","day":null},{"text":"เสนอหลักสูตรเสนอขายสินค้าPC ไทยวัสดุ/Homepro","day":null}]},{"deptId":3,"items":[{"text":"ตกแต่งห้องเทศกาลบ๊ะจ่าง/KT","day":null},{"text":"บ๊ะจ่างกลุ่มเด็ก/KT","day":null},{"text":"โปรโมทคอร์ส Technology รถ EV","day":null},{"text":"โปรโมชั่น Mid Year Sale 6.6","day":null},{"text":"คอร์สติวสอบ จีน+อังกฤษ","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายกิจกรรมเทศกาลบ๊ะจ่าง","day":null}]},{"deptId":6,"items":[{"text":"ถ่ายรูปอนุบาลเลิศ,เอี่ยมสะอาด","day":null},{"text":"ถ่ายรูปสายดรุณ","day":null}]}],"7":[{"deptId":1,"items":[{"text":"โครงการระยะสั้น คุณหมิง / กว่างโจว","day":null},{"text":"Contentวิชาการ#3","day":null}]},{"deptId":2,"items":[{"text":"บูธ เชียงใหม่ Book fair แอร์พอร์ต","day":null},{"text":"เสนอหลักสูตร TECH+EV out Source","day":null}]},{"deptId":3,"items":[{"text":"Creative Refresh Promotion (Hybrid+Online)","day":null},{"text":"ติดตามนักเรียน / KT","day":null}]},{"deptId":4,"items":[{"text":"สรุปเอกสารบัญชีครึ่งปี70 ส่ง วชิระ","day":null}]}],"8":[{"deptId":1,"items":[{"text":"หลักสูตรผู้บริหาร","day":null},{"text":"ติวสอบHSK@ส่วนบุญ#1","day":null},{"text":"แข่งคัดลายมือจีน","day":null}]},{"deptId":2,"items":[{"text":"เทศการซีซี แจก ดอกไม้ ขนม ตามชั้นเรียน 5-8 ส.ค.","day":8},{"text":"คัดเลือกนร.เข้าแข่งขันค้ดลายมือถ้วยพระราชทาน","day":null},{"text":"บูธ งานสวนรถไฟ (Amazing Chiang Mai Green Guide Fest)","day":null}]},{"deptId":3,"items":[{"text":"โปรวันเเม่","day":null},{"text":"โปร CNBC","day":null},{"text":"โปรโมทคอร์ส PC รอบ 2","day":null},{"text":"ติดตามนักเรียน / KT","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายกิจกรรมเทศกาลซีซี","day":null},{"text":"สรุปค่าใช้จ่ายคัดลายมือ","day":null}]}],"9":[{"deptId":1,"items":[{"text":"ติวสอบHSK@ส่วนบุญ#2","day":null}]},{"deptId":2,"items":[{"text":"สมัครแข่งขันค้ดลายมือถ้วยพระราชทาน","day":21},{"text":"บูธ คณะวิทย์ Inter-Education Fair","day":null},{"text":"inter book sale @Central Hall","day":null}]},{"deptId":3,"items":[{"text":"ไหว้พระจันทร์","day":15},{"text":"ทำขนมไหว้พระจันทร์+ชิม /G+KT","day":null},{"text":"โปร9.9","day":null},{"text":"โปรโมทคอร์สโรงเเรม+ยิงแอด","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายกิจกรรมไหว้พระจันทร์","day":null}]},{"deptId":6,"items":[{"text":"ถ่ายรูปอนุบาลเลิศ,เอี่ยมสะอาด","day":null},{"text":"ถ่ายรูปสายดรุณ","day":null}]}],"10":[{"deptId":1,"items":[{"text":"พบปะเจ้าของภาษา","day":null},{"text":"หลักสูตรการแปลและล่า","day":null},{"text":"Contentวิชาการ#4","day":null}]},{"deptId":2,"items":[{"text":"บูธลานนาEXPO-หอการค้า","day":null}]},{"deptId":3,"items":[{"text":"โปรโมทคอร์ส Executive Chinese","day":null},{"text":"แคมเปญ Early Bird Q4","day":null},{"text":"ติดตามนักเรียน / KT","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่าย Day Camp","day":null},{"text":"ลงแบบบันทึกสมุดรายชื่อนักเรียนที่เรียนกลุ่มทั้งหมด","day":null}]},{"deptId":6,"items":[{"text":"จ่าย3BB","day":null}]}],"11":[{"deptId":1,"items":[{"text":"แข่งขันทักษะภายใน","day":null},{"text":"แข่งขันวัฒนธรรม ร้องเพลง แต่งกาย","day":null}]},{"deptId":2,"items":[{"text":"บูธงาน @กาดดาราเทวี","day":null},{"text":"บูธ คณะวิทย์ Job Fair","day":null}]},{"deptId":3,"items":[{"text":"ลอยกระทง","day":13},{"text":"แข่งขันVDO คลิปพูดบทความลอยกระทง 1รางวัล /KT","day":null},{"text":"คอร์ส CN Mega sale 11.11","day":null},{"text":"โปรโมทคอร์สฝึกทักษะการแปลเอกสารและการเป็นล่าม","day":null},{"text":"ตะลุยข้อสอบปลายปี","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายกิจกรรมลอยกระทง","day":null},{"text":"ลงแบบบันทึกสมุดรายชื่อนักเรียนที่เรียนกลุ่มทั้งหมด","day":null},{"text":"รวบรวมเอกสารปี 2570","day":null}]},{"deptId":6,"items":[{"text":"Gemini Pro +google 5TB","day":null}]}],"12":[{"deptId":1,"items":[{"text":"หลักสูตรจีนบัญชี","day":null}]},{"deptId":2,"items":[{"text":"บูธ งาน winter Fes@nimcity/Meta mall","day":null}]},{"deptId":3,"items":[{"text":"คริสมาสต์","day":25},{"text":"20-24 ทำถังหูลู่/KT","day":null},{"text":"โปร 12.12","day":null},{"text":"แพ็กเกจอบรมภาษาจีนโรงแรมแบบ","day":null},{"text":"ถ่ายทำวิดีโอสัมภาษณ์ความสำเร็จนักเรียนปี 2570","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่าย ถังหูลู่","day":null},{"text":"รวบรวมเอกสารปี 2570","day":null},{"text":"ลงแบบบันทึกสมุดรายชื่อนักเรียนที่เรียนกลุ่มทั้งหมด","day":null}]}]},"yearsData":{"70":{"1":[{"deptId":1,"items":[{"text":"สื่อแสดงวัฒนธรรมจีน มุมถ่ายรูป ชุดจีน 2/1","day":null},{"text":"Contentวิชาการ#1","day":null}]},{"deptId":2,"items":[{"text":"ออกบูธวันเด็ก@narit","day":9},{"text":"ติดต่อหอการค้า","day":null}]},{"deptId":3,"items":[{"text":"Promotion Hybrid+Online","day":null},{"text":"เสนอขายหลักสูตรโรงเเรม(เชียงใหม่)","day":null},{"text":"คูปองส่วนลด เเนะนำเพื่อนสมัคร","day":null},{"text":"ติดตามนักเรียน / KT","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายวัฒนธรรมจีน","day":null},{"text":"ระบบเช็คชื่อสำหรับคอร์สออนไลน์ 100%","day":null},{"text":"ปรับรูปแบบรายงานการประชุม","day":null},{"text":"แบบฟอร์มการสั่งหนังสือและเอกสารการเรียน","day":null}]},{"deptId":6,"items":[{"text":"UPS เครื่องกระแต","day":null},{"text":"Mic ห้อง2/1","day":null},{"text":"TV ห้อง2/1","day":null},{"text":"แก้ฟอร์มใบสมัคร","day":null},{"text":"Website ENG","day":null},{"text":"ลง windowใหม่","day":null},{"text":"Remove sirithape@gmail","day":null}]}],"2":[{"deptId":1,"items":[{"text":"หลักสูตรจีน-wellness","day":null}]},{"deptId":2,"items":[{"text":"เทศกาลโคมไฟ","day":20},{"text":"CSR#1 บ้านข้างวัด/JJ  1-19 มี.ค.","day":null}]},{"deptId":3,"items":[{"text":"ห่อเกี๊ยวตรุษจีน / KT","day":4},{"text":"ตกแต่งตรุษจีน/KT","day":null},{"text":"โคมจีนกลุ่มเด็ก/KT","day":null},{"text":"โปรวาเลนไทน์","day":null},{"text":"โปรโมทคอร์สโรงเเรมด้วยคลิป AI","day":null},{"text":"โปรโมทคอร์สเตรียมสอบ HSK","day":null}]},{"deptId":4,"items":[{"text":"สรุปเอกสารบัญชีส่ง วชิระ","day":null},{"text":"สรุปค่าใช่จ่ายกิจกรรมตรุษจีน","day":null},{"text":"สรุปค่าใช่จ่ายแจกหนังสือคำศัพท์HSK","day":null}]},{"deptId":6,"items":[{"text":"Mic2/1","day":null},{"text":"TV 2/1","day":null},{"text":"แก้ฟอร์มใบสมัคร","day":null},{"text":"website ENG","day":null},{"text":"ลงwindowใหม่","day":null},{"text":"Remove sirithape@gmail","day":null},{"text":"zoomroom","day":null},{"text":"Office365","day":null}]}],"3":[{"deptId":1,"items":[{"text":"สอนฟรีCSRเพื่อการค้าขาย 2ชม","day":null},{"text":"หลักสูตรเสนอขายสินค้าPC","day":null}]},{"deptId":2,"items":[{"text":"เสนอหลักสูตรอสังหา อรสิริน/DD Property","day":null}]},{"deptId":3,"items":[{"text":"ป้ายชุนเหลียน / KT","day":20},{"text":"โปรโมทคอร์ส Wellness","day":null},{"text":"โปรโมทคอร์สโรงเเรมผ่าน Linkedin","day":null},{"text":"เปลี่ยนภาพชุดใหม่ในการยิงแอดคอร์สพื้นฐาน","day":null},{"text":"ติดตามนักเรียน / KT","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายกิจกรรมป้ายชุนเหลียน","day":null}]},{"deptId":6,"items":[{"text":"Mic2/1","day":null},{"text":"TV 2/1","day":null},{"text":"แก้ฟอร์มใบสมัคร","day":null},{"text":"website ENG","day":null},{"text":"ลงwindowใหม่","day":null},{"text":"Remove sirithape@gmail","day":null},{"text":"Atom Hostting","day":null},{"text":"Form Publisher","day":null},{"text":"Canva","day":null}]}],"4":[{"deptId":1,"items":[{"text":"ประชุมครูเด็ก","day":null},{"text":"Contentวิชาการ#2","day":null},{"text":"ปฐมพยาบาลเด็ก","day":19}]},{"deptId":2,"items":[{"text":"CSR#2 เพื่อการค้าขาย @วัวลาย","day":10},{"text":"ทำตุง @วัดศรีสุพรรณ","day":null}]},{"deptId":3,"items":[{"text":"โปรโมทคอร์สสำหรับ PC เครื่องสำอางค์","day":null},{"text":"โปรโมทคอร์สกลุ่มภาษาอังกฤษพื้นฐาน","day":null},{"text":"แคมเปญ Early Bird","day":null},{"text":"ทำหนังสือ และแจกหนังสือ HSK1 / KT","day":null}]},{"deptId":4,"items":[{"text":"รายชื่อนักเรียนค้างชำระมัดจำ/ชำระแล้ว","day":null}]},{"deptId":6,"items":[{"text":"Domain","day":null}]}],"5":[{"deptId":1,"items":[{"text":"หลักสูตร TECH+EV","day":null}]},{"deptId":2,"items":[{"text":"เสนอหลักสูตร Wellness","day":null}]},{"deptId":3,"items":[{"text":"ยิงแอดคอร์สโรงเเรม+ลงคลิปตัวอย่างการสอนจริง","day":null},{"text":"เปิดคลาสติวสอบ HSK3+YCT1","day":null},{"text":"โปรโมทคอร์สพื้นฐานลงโซเชียล+Linkedin","day":null},{"text":"ทำโบรชัวร์ ไหมจีน Book Fair / KT","day":null}]},{"deptId":4,"items":[{"text":"รายชื่อนักเรียนค้างชำระมัดจำ/ชำระแล้ว","day":null}]},{"deptId":6,"items":[{"text":"Line@","day":null}]}],"6":[{"deptId":1,"items":[{"text":"อบรมครูประจำปี-workshop","day":15}]},{"deptId":2,"items":[{"text":"บูธ เชียงใหม่ Book fair แอร์พอร์ต","day":null},{"text":"เสนอหลักสูตรเสนอขายสินค้าPC ไทยวัสดุ/Homepro","day":null}]},{"deptId":3,"items":[{"text":"ตกแต่งห้องเทศกาลบ๊ะจ่าง/KT","day":null},{"text":"บ๊ะจ่างกลุ่มเด็ก/KT","day":null},{"text":"โปรโมทคอร์ส Technology รถ EV","day":null},{"text":"โปรโมชั่น Mid Year Sale 6.6","day":null},{"text":"คอร์สติวสอบ จีน+อังกฤษ","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายกิจกรรมเทศกาลบ๊ะจ่าง","day":null}]},{"deptId":6,"items":[{"text":"ถ่ายรูปอนุบาลเลิศ,เอี่ยมสะอาด","day":null},{"text":"ถ่ายรูปสายดรุณ","day":null}]}],"7":[{"deptId":1,"items":[{"text":"โครงการระยะสั้น คุณหมิง / กว่างโจว","day":null},{"text":"Contentวิชาการ#3","day":null}]},{"deptId":2,"items":[{"text":"บูธ เชียงใหม่ Book fair แอร์พอร์ต","day":null},{"text":"เสนอหลักสูตร TECH+EV out Source","day":null}]},{"deptId":3,"items":[{"text":"Creative Refresh Promotion (Hybrid+Online)","day":null},{"text":"ติดตามนักเรียน / KT","day":null}]},{"deptId":4,"items":[{"text":"สรุปเอกสารบัญชีครึ่งปี70 ส่ง วชิระ","day":null}]}],"8":[{"deptId":1,"items":[{"text":"หลักสูตรผู้บริหาร","day":null},{"text":"ติวสอบHSK@ส่วนบุญ#1","day":null},{"text":"แข่งคัดลายมือจีน","day":null}]},{"deptId":2,"items":[{"text":"เทศการซีซี แจก ดอกไม้ ขนม ตามชั้นเรียน 5-8 ส.ค.","day":8},{"text":"คัดเลือกนร.เข้าแข่งขันค้ดลายมือถ้วยพระราชทาน","day":null},{"text":"บูธ งานสวนรถไฟ (Amazing Chiang Mai Green Guide Fest)","day":null}]},{"deptId":3,"items":[{"text":"โปรวันเเม่","day":null},{"text":"โปร CNBC","day":null},{"text":"โปรโมทคอร์ส PC รอบ 2","day":null},{"text":"ติดตามนักเรียน / KT","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายกิจกรรมเทศกาลซีซี","day":null},{"text":"สรุปค่าใช้จ่ายคัดลายมือ","day":null}]}],"9":[{"deptId":1,"items":[{"text":"ติวสอบHSK@ส่วนบุญ#2","day":null}]},{"deptId":2,"items":[{"text":"สมัครแข่งขันค้ดลายมือถ้วยพระราชทาน","day":21},{"text":"บูธ คณะวิทย์ Inter-Education Fair","day":null},{"text":"inter book sale @Central Hall","day":null}]},{"deptId":3,"items":[{"text":"ไหว้พระจันทร์","day":15},{"text":"ทำขนมไหว้พระจันทร์+ชิม /G+KT","day":null},{"text":"โปร9.9","day":null},{"text":"โปรโมทคอร์สโรงเเรม+ยิงแอด","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายกิจกรรมไหว้พระจันทร์","day":null}]},{"deptId":6,"items":[{"text":"ถ่ายรูปอนุบาลเลิศ,เอี่ยมสะอาด","day":null},{"text":"ถ่ายรูปสายดรุณ","day":null}]}],"10":[{"deptId":1,"items":[{"text":"พบปะเจ้าของภาษา","day":null},{"text":"หลักสูตรการแปลและล่า","day":null},{"text":"Contentวิชาการ#4","day":null}]},{"deptId":2,"items":[{"text":"บูธลานนาEXPO-หอการค้า","day":null}]},{"deptId":3,"items":[{"text":"โปรโมทคอร์ส Executive Chinese","day":null},{"text":"แคมเปญ Early Bird Q4","day":null},{"text":"ติดตามนักเรียน / KT","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่าย Day Camp","day":null},{"text":"ลงแบบบันทึกสมุดรายชื่อนักเรียนที่เรียนกลุ่มทั้งหมด","day":null}]},{"deptId":6,"items":[{"text":"จ่าย3BB","day":null}]}],"11":[{"deptId":1,"items":[{"text":"แข่งขันทักษะภายใน","day":null},{"text":"แข่งขันวัฒนธรรม ร้องเพลง แต่งกาย","day":null}]},{"deptId":2,"items":[{"text":"บูธงาน @กาดดาราเทวี","day":null},{"text":"บูธ คณะวิทย์ Job Fair","day":null}]},{"deptId":3,"items":[{"text":"ลอยกระทง","day":13},{"text":"แข่งขันVDO คลิปพูดบทความลอยกระทง 1รางวัล /KT","day":null},{"text":"คอร์ส CN Mega sale 11.11","day":null},{"text":"โปรโมทคอร์สฝึกทักษะการแปลเอกสารและการเป็นล่าม","day":null},{"text":"ตะลุยข้อสอบปลายปี","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายกิจกรรมลอยกระทง","day":null},{"text":"ลงแบบบันทึกสมุดรายชื่อนักเรียนที่เรียนกลุ่มทั้งหมด","day":null},{"text":"รวบรวมเอกสารปี 2570","day":null}]},{"deptId":6,"items":[{"text":"Gemini Pro +google 5TB","day":null}]}],"12":[{"deptId":1,"items":[{"text":"หลักสูตรจีนบัญชี","day":null}]},{"deptId":2,"items":[{"text":"บูธ งาน winter Fes@nimcity/Meta mall","day":null}]},{"deptId":3,"items":[{"text":"คริสมาสต์","day":25},{"text":"20-24 ทำถังหูลู่/KT","day":null},{"text":"โปร 12.12","day":null},{"text":"แพ็กเกจอบรมภาษาจีนโรงแรมแบบ","day":null},{"text":"ถ่ายทำวิดีโอสัมภาษณ์ความสำเร็จนักเรียนปี 2570","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่าย ถังหูลู่","day":null},{"text":"รวบรวมเอกสารปี 2570","day":null},{"text":"ลงแบบบันทึกสมุดรายชื่อนักเรียนที่เรียนกลุ่มทั้งหมด","day":null}]}]},"71":{"1":[{"deptId":1,"items":[{"text":"สื่อแสดงวัฒนธรรมจีน มุมถ่ายรูป ชุดจีน 2/1","day":null},{"text":"Contentวิชาการ#1","day":null}]},{"deptId":2,"items":[{"text":"ออกบูธวันเด็ก@narit","day":9},{"text":"ติดต่อหอการค้า","day":null}]},{"deptId":3,"items":[{"text":"Promotion Hybrid+Online","day":null},{"text":"เสนอขายหลักสูตรโรงเเรม(เชียงใหม่)","day":null},{"text":"คูปองส่วนลด เเนะนำเพื่อนสมัคร","day":null},{"text":"ติดตามนักเรียน / KT","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายวัฒนธรรมจีน","day":null},{"text":"ระบบเช็คชื่อสำหรับคอร์สออนไลน์ 100%","day":null},{"text":"ปรับรูปแบบรายงานการประชุม","day":null},{"text":"แบบฟอร์มการสั่งหนังสือและเอกสารการเรียน","day":null}]},{"deptId":6,"items":[{"text":"UPS เครื่องกระแต","day":null},{"text":"Mic ห้อง2/1","day":null},{"text":"TV ห้อง2/1","day":null},{"text":"แก้ฟอร์มใบสมัคร","day":null},{"text":"Website ENG","day":null},{"text":"ลง windowใหม่","day":null},{"text":"Remove sirithape@gmail","day":null}]}],"2":[{"deptId":1,"items":[{"text":"หลักสูตรจีน-wellness","day":null}]},{"deptId":2,"items":[{"text":"เทศกาลโคมไฟ","day":20},{"text":"CSR#1 บ้านข้างวัด/JJ  1-19 มี.ค.","day":null}]},{"deptId":3,"items":[{"text":"ห่อเกี๊ยวตรุษจีน / KT","day":4},{"text":"ตกแต่งตรุษจีน/KT","day":null},{"text":"โคมจีนกลุ่มเด็ก/KT","day":null},{"text":"โปรวาเลนไทน์","day":null},{"text":"โปรโมทคอร์สโรงเเรมด้วยคลิป AI","day":null},{"text":"โปรโมทคอร์สเตรียมสอบ HSK","day":null}]},{"deptId":4,"items":[{"text":"สรุปเอกสารบัญชีส่ง วชิระ","day":null},{"text":"สรุปค่าใช่จ่ายกิจกรรมตรุษจีน","day":null},{"text":"สรุปค่าใช่จ่ายแจกหนังสือคำศัพท์HSK","day":null}]},{"deptId":6,"items":[{"text":"Mic2/1","day":null},{"text":"TV 2/1","day":null},{"text":"แก้ฟอร์มใบสมัคร","day":null},{"text":"website ENG","day":null},{"text":"ลงwindowใหม่","day":null},{"text":"Remove sirithape@gmail","day":null},{"text":"zoomroom","day":null},{"text":"Office365","day":null}]}],"3":[{"deptId":1,"items":[{"text":"สอนฟรีCSRเพื่อการค้าขาย 2ชม","day":null},{"text":"หลักสูตรเสนอขายสินค้าPC","day":null}]},{"deptId":2,"items":[{"text":"เสนอหลักสูตรอสังหา อรสิริน/DD Property","day":null}]},{"deptId":3,"items":[{"text":"ป้ายชุนเหลียน / KT","day":20},{"text":"โปรโมทคอร์ส Wellness","day":null},{"text":"โปรโมทคอร์สโรงเเรมผ่าน Linkedin","day":null},{"text":"เปลี่ยนภาพชุดใหม่ในการยิงแอดคอร์สพื้นฐาน","day":null},{"text":"ติดตามนักเรียน / KT","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายกิจกรรมป้ายชุนเหลียน","day":null}]},{"deptId":6,"items":[{"text":"Mic2/1","day":null},{"text":"TV 2/1","day":null},{"text":"แก้ฟอร์มใบสมัคร","day":null},{"text":"website ENG","day":null},{"text":"ลงwindowใหม่","day":null},{"text":"Remove sirithape@gmail","day":null},{"text":"Atom Hostting","day":null},{"text":"Form Publisher","day":null},{"text":"Canva","day":null}]}],"4":[{"deptId":1,"items":[{"text":"ประชุมครูเด็ก","day":null},{"text":"Contentวิชาการ#2","day":null},{"text":"ปฐมพยาบาลเด็ก","day":19}]},{"deptId":2,"items":[{"text":"CSR#2 เพื่อการค้าขาย @วัวลาย","day":10},{"text":"ทำตุง @วัดศรีสุพรรณ","day":null}]},{"deptId":3,"items":[{"text":"โปรโมทคอร์สสำหรับ PC เครื่องสำอางค์","day":null},{"text":"โปรโมทคอร์สกลุ่มภาษาอังกฤษพื้นฐาน","day":null},{"text":"แคมเปญ Early Bird","day":null},{"text":"ทำหนังสือ และแจกหนังสือ HSK1 / KT","day":null}]},{"deptId":4,"items":[{"text":"รายชื่อนักเรียนค้างชำระมัดจำ/ชำระแล้ว","day":null}]},{"deptId":6,"items":[{"text":"Domain","day":null}]}],"5":[{"deptId":1,"items":[{"text":"หลักสูตร TECH+EV","day":null}]},{"deptId":2,"items":[{"text":"เสนอหลักสูตร Wellness","day":null}]},{"deptId":3,"items":[{"text":"ยิงแอดคอร์สโรงเเรม+ลงคลิปตัวอย่างการสอนจริง","day":null},{"text":"เปิดคลาสติวสอบ HSK3+YCT1","day":null},{"text":"โปรโมทคอร์สพื้นฐานลงโซเชียล+Linkedin","day":null},{"text":"ทำโบรชัวร์ ไหมจีน Book Fair / KT","day":null}]},{"deptId":4,"items":[{"text":"รายชื่อนักเรียนค้างชำระมัดจำ/ชำระแล้ว","day":null}]},{"deptId":6,"items":[{"text":"Line@","day":null}]}],"6":[{"deptId":1,"items":[{"text":"อบรมครูประจำปี-workshop","day":15}]},{"deptId":2,"items":[{"text":"บูธ เชียงใหม่ Book fair แอร์พอร์ต","day":null},{"text":"เสนอหลักสูตรเสนอขายสินค้าPC ไทยวัสดุ/Homepro","day":null}]},{"deptId":3,"items":[{"text":"ตกแต่งห้องเทศกาลบ๊ะจ่าง/KT","day":null},{"text":"บ๊ะจ่างกลุ่มเด็ก/KT","day":null},{"text":"โปรโมทคอร์ส Technology รถ EV","day":null},{"text":"โปรโมชั่น Mid Year Sale 6.6","day":null},{"text":"คอร์สติวสอบ จีน+อังกฤษ","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายกิจกรรมเทศกาลบ๊ะจ่าง","day":null}]},{"deptId":6,"items":[{"text":"ถ่ายรูปอนุบาลเลิศ,เอี่ยมสะอาด","day":null},{"text":"ถ่ายรูปสายดรุณ","day":null}]}],"7":[{"deptId":1,"items":[{"text":"โครงการระยะสั้น คุณหมิง / กว่างโจว","day":null},{"text":"Contentวิชาการ#3","day":null}]},{"deptId":2,"items":[{"text":"บูธ เชียงใหม่ Book fair แอร์พอร์ต","day":null},{"text":"เสนอหลักสูตร TECH+EV out Source","day":null}]},{"deptId":3,"items":[{"text":"Creative Refresh Promotion (Hybrid+Online)","day":null},{"text":"ติดตามนักเรียน / KT","day":null}]},{"deptId":4,"items":[{"text":"สรุปเอกสารบัญชีครึ่งปี70 ส่ง วชิระ","day":null}]}],"8":[{"deptId":1,"items":[{"text":"หลักสูตรผู้บริหาร","day":null},{"text":"ติวสอบHSK@ส่วนบุญ#1","day":null},{"text":"แข่งคัดลายมือจีน","day":null}]},{"deptId":2,"items":[{"text":"เทศการซีซี แจก ดอกไม้ ขนม ตามชั้นเรียน 5-8 ส.ค.","day":8},{"text":"คัดเลือกนร.เข้าแข่งขันค้ดลายมือถ้วยพระราชทาน","day":null},{"text":"บูธ งานสวนรถไฟ (Amazing Chiang Mai Green Guide Fest)","day":null}]},{"deptId":3,"items":[{"text":"โปรวันเเม่","day":null},{"text":"โปร CNBC","day":null},{"text":"โปรโมทคอร์ส PC รอบ 2","day":null},{"text":"ติดตามนักเรียน / KT","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายกิจกรรมเทศกาลซีซี","day":null},{"text":"สรุปค่าใช้จ่ายคัดลายมือ","day":null}]}],"9":[{"deptId":1,"items":[{"text":"ติวสอบHSK@ส่วนบุญ#2","day":null}]},{"deptId":2,"items":[{"text":"สมัครแข่งขันค้ดลายมือถ้วยพระราชทาน","day":21},{"text":"บูธ คณะวิทย์ Inter-Education Fair","day":null},{"text":"inter book sale @Central Hall","day":null}]},{"deptId":3,"items":[{"text":"ไหว้พระจันทร์","day":15},{"text":"ทำขนมไหว้พระจันทร์+ชิม /G+KT","day":null},{"text":"โปร9.9","day":null},{"text":"โปรโมทคอร์สโรงเเรม+ยิงแอด","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายกิจกรรมไหว้พระจันทร์","day":null}]},{"deptId":6,"items":[{"text":"ถ่ายรูปอนุบาลเลิศ,เอี่ยมสะอาด","day":null},{"text":"ถ่ายรูปสายดรุณ","day":null}]}],"10":[{"deptId":1,"items":[{"text":"พบปะเจ้าของภาษา","day":null},{"text":"หลักสูตรการแปลและล่า","day":null},{"text":"Contentวิชาการ#4","day":null}]},{"deptId":2,"items":[{"text":"บูธลานนาEXPO-หอการค้า","day":null}]},{"deptId":3,"items":[{"text":"โปรโมทคอร์ส Executive Chinese","day":null},{"text":"แคมเปญ Early Bird Q4","day":null},{"text":"ติดตามนักเรียน / KT","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่าย Day Camp","day":null},{"text":"ลงแบบบันทึกสมุดรายชื่อนักเรียนที่เรียนกลุ่มทั้งหมด","day":null}]},{"deptId":6,"items":[{"text":"จ่าย3BB","day":null}]}],"11":[{"deptId":1,"items":[{"text":"แข่งขันทักษะภายใน","day":null},{"text":"แข่งขันวัฒนธรรม ร้องเพลง แต่งกาย","day":null}]},{"deptId":2,"items":[{"text":"บูธงาน @กาดดาราเทวี","day":null},{"text":"บูธ คณะวิทย์ Job Fair","day":null}]},{"deptId":3,"items":[{"text":"ลอยกระทง","day":13},{"text":"แข่งขันVDO คลิปพูดบทความลอยกระทง 1รางวัล /KT","day":null},{"text":"คอร์ส CN Mega sale 11.11","day":null},{"text":"โปรโมทคอร์สฝึกทักษะการแปลเอกสารและการเป็นล่าม","day":null},{"text":"ตะลุยข้อสอบปลายปี","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่ายกิจกรรมลอยกระทง","day":null},{"text":"ลงแบบบันทึกสมุดรายชื่อนักเรียนที่เรียนกลุ่มทั้งหมด","day":null},{"text":"รวบรวมเอกสารปี 2570","day":null}]},{"deptId":6,"items":[{"text":"Gemini Pro +google 5TB","day":null}]}],"12":[{"deptId":1,"items":[{"text":"หลักสูตรจีนบัญชี","day":null}]},{"deptId":2,"items":[{"text":"บูธ งาน winter Fes@nimcity/Meta mall","day":null}]},{"deptId":3,"items":[{"text":"คริสมาสต์","day":25},{"text":"20-24 ทำถังหูลู่/KT","day":null},{"text":"โปร 12.12","day":null},{"text":"แพ็กเกจอบรมภาษาจีนโรงแรมแบบ","day":null},{"text":"ถ่ายทำวิดีโอสัมภาษณ์ความสำเร็จนักเรียนปี 2570","day":null}]},{"deptId":4,"items":[{"text":"สรุปค่าใช่จ่าย ถังหูลู่","day":null},{"text":"รวบรวมเอกสารปี 2570","day":null},{"text":"ลงแบบบันทึกสมุดรายชื่อนักเรียนที่เรียนกลุ่มทั้งหมด","day":null}]}]}},"updatedAt":"2026-12-01T12:40:53.552Z"};
 
+    const AVAILABLE_YEARS = ['70', '71'];
     let currentYear = localStorage.getItem('gt_planner_year_v15') || '70';
+    if (!AVAILABLE_YEARS.includes(currentYear)) currentYear = '70';
+
     let departments = null;
     try {
       departments = JSON.parse(localStorage.getItem('gt_planner_depts_v15') || 'null');
@@ -1615,29 +1623,43 @@
       });
     }
 
-    function getDefaultData() {
+    function getDefaultData(yearKey = '70') {
+      if (MASTER_STORE.yearsData && MASTER_STORE.yearsData[yearKey]) {
+        return JSON.parse(JSON.stringify(MASTER_STORE.yearsData[yearKey]));
+      }
       return JSON.parse(JSON.stringify(MASTER_STORE.data));
     }
 
-    let data = null;
+    let yearsData = null;
     try {
-      data = JSON.parse(localStorage.getItem('gt_planner_data_v15') || 'null');
-    } catch(e) { data = null; }
+      yearsData = JSON.parse(localStorage.getItem('gt_planner_years_v15') || 'null');
+    } catch(e) { yearsData = null; }
 
-    // Normalize data: ensure it is a dictionary of 1..12
-    if (!data || !data['1'] || data.data) {
-      if (data && data.data && data.data['1']) {
-        data = data.data;
-      } else {
-        data = getDefaultData();
-      }
+    if (!yearsData || typeof yearsData !== 'object' || !yearsData['70']) {
+      yearsData = {};
+      let legacyData = null;
       try {
-        localStorage.setItem('gt_planner_data_v15', JSON.stringify(data));
-      } catch(e) {}
+        legacyData = JSON.parse(localStorage.getItem('gt_planner_data_v15') || 'null');
+      } catch(e) { legacyData = null; }
+      if (legacyData && legacyData.data && legacyData.data['1']) legacyData = legacyData.data;
+      yearsData['70'] = (legacyData && legacyData['1']) ? legacyData : getDefaultData('70');
+      yearsData['71'] = getDefaultData('71');
     }
+    if (!yearsData['71'] || !yearsData['71']['1']) {
+      yearsData['71'] = JSON.parse(JSON.stringify(yearsData['70']));
+    }
+
+    let data = yearsData[currentYear] || yearsData['70'];
+    try {
+      localStorage.setItem('gt_planner_years_v15', JSON.stringify(yearsData));
+      localStorage.setItem('gt_planner_data_v15', JSON.stringify(data));
+      localStorage.setItem('gt_planner_year_v15', currentYear);
+    } catch(e) {}
 
     let expandedMonth = null;
     let targetMonthForAddDept = null;
+    let lastCloudJson = '';
+    let isSavingToCloud = false;
 
     function updateAutoSaveBadge(synced = false, targetName = '') {
       const badge = document.getElementById('autoSaveBadge');
@@ -1655,25 +1677,28 @@
 
     function saveData() {
       try {
+        yearsData[currentYear] = data;
+        localStorage.setItem('gt_planner_years_v15', JSON.stringify(yearsData));
         localStorage.setItem('gt_planner_data_v15', JSON.stringify(data));
         localStorage.setItem('gt_planner_depts_v15', JSON.stringify(departments));
         localStorage.setItem('gt_planner_year_v15', currentYear);
         localStorage.setItem('gt_planner_last_saved', new Date().toISOString());
         updateAutoSaveBadge(false);
 
-        // ซิงค์อัตโนมัติลง Google Sheets ในพื้นหลังแบบ Real-time
+        // ซิงค์อัตโนมัติลง Google Sheets ในพื้นหลังแบบ Real-time (ครบทุกปี 70 & 71)
         const sheetsApiUrl = localStorage.getItem('gt_planner_sheets_api_url') || DEFAULT_SHEETS_API_URL;
         if (sheetsApiUrl) {
           const payload = JSON.stringify({
-            version: "2.1_GoogleCalendarEdition",
+            version: "2.2_GoogleCalendarEdition_MultiYear",
             year: currentYear,
             departments: departments,
             data: data,
+            yearsData: yearsData,
             updatedAt: new Date().toISOString()
           });
 
           isSavingToCloud = true;
-          lastCloudJson = JSON.stringify({ d: data, depts: departments, y: currentYear });
+          lastCloudJson = JSON.stringify({ yearsData: yearsData, depts: departments });
           fetch(sheetsApiUrl, {
             method: 'POST',
             mode: 'no-cors',
@@ -1695,10 +1720,12 @@
 
     function loadInitialDataFromDisk() {
       if (!data || !data['1'] || Object.keys(data).length === 0) {
-        data = getDefaultData();
+        data = getDefaultData(currentYear);
+        yearsData[currentYear] = data;
         saveData();
       }
       try {
+        document.title = `ตารางวางแผนงาน 12 เดือน ${currentYear} (Google Calendar Edition)`;
         renderApp();
       } catch(e) {
         console.error('renderApp error in loadInitialData:', e);
@@ -1794,12 +1821,13 @@
     btnSaveFile.onclick = () => {
       saveData();
       const exportObject = {
-        version: "2.1_GoogleCalendarEdition",
+        version: "2.2_GoogleCalendarEdition_MultiYear",
         appName: "GT_Yearly_Planner_GoogleCalendar",
         savedAt: new Date().toISOString(),
         year: currentYear,
         departments: departments,
-        data: data
+        data: data,
+        yearsData: yearsData
       };
 
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportObject, null, 2));
@@ -1827,10 +1855,21 @@
       reader.onload = (event) => {
         try {
           const parsed = JSON.parse(event.target.result);
-          if (parsed && (parsed.data || parsed.departments)) {
-            if (parsed.data) data = parsed.data;
+          if (parsed && (parsed.yearsData || parsed.data || parsed.departments)) {
             if (parsed.departments) departments = parsed.departments;
-            if (parsed.year) currentYear = parsed.year;
+            if (parsed.year && AVAILABLE_YEARS.includes(String(parsed.year))) {
+              currentYear = String(parsed.year);
+            }
+            if (parsed.yearsData && typeof parsed.yearsData === 'object') {
+              yearsData = parsed.yearsData;
+              if (!yearsData['71'] && yearsData['70']) {
+                yearsData['71'] = JSON.parse(JSON.stringify(yearsData['70']));
+              }
+              data = yearsData[currentYear] || yearsData['70'];
+            } else if (parsed.data) {
+              data = parsed.data;
+              yearsData[currentYear] = data;
+            }
 
             saveData();
             renderApp();
@@ -2682,9 +2721,21 @@
     };
 
     yearInput.onchange = () => {
-      currentYear = yearInput.value.trim() || '70';
-      saveData();
+      yearsData[currentYear] = data;
+      const nextYear = yearInput.value || '70';
+      currentYear = AVAILABLE_YEARS.includes(nextYear) ? nextYear : '70';
+      if (!yearsData[currentYear] || !yearsData[currentYear]['1']) {
+        yearsData[currentYear] = JSON.parse(JSON.stringify(yearsData['70'] || getDefaultData('70')));
+      }
+      data = yearsData[currentYear];
+      try {
+        localStorage.setItem('gt_planner_year_v15', currentYear);
+        localStorage.setItem('gt_planner_data_v15', JSON.stringify(data));
+        localStorage.setItem('gt_planner_years_v15', JSON.stringify(yearsData));
+      } catch(e) {}
+      document.title = `ตารางวางแผนงาน 12 เดือน ${currentYear} (Google Calendar Edition)`;
       renderApp();
+      showToast(`สลับเป็นตารางวางแผนงาน ปี ${currentYear}`);
     };
 
     btnFullscreen.onclick = () => {
@@ -2698,20 +2749,18 @@
     btnPrint.onclick = () => window.print();
 
     btnResetSample.onclick = () => {
-      departments = DEFAULT_DEPTS;
-      data = getDefaultData();
+      departments = JSON.parse(JSON.stringify(DEFAULT_DEPTS));
+      data = getDefaultData(currentYear);
+      yearsData[currentYear] = data;
       saveData();
       renderApp();
-      showToast('รีเซ็ตเป็นค่าเริ่มต้นเรียบร้อย');
+      showToast(`รีเซ็ตข้อมูลปี ${currentYear} เป็นค่าเริ่มต้นเรียบร้อย`);
     };
 
     function escapeHtml(text) {
       const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
       return text.replace(/[&<>"']/g, m => map[m]);
     }
-
-    let lastCloudJson = '';
-    let isSavingToCloud = false;
 
     async function syncFromCloud(silent = false) {
       if (isSavingToCloud) return; // Don't overwrite while user is currently pushing changes
@@ -2722,17 +2771,32 @@
         const res = await fetch(cacheBustUrl, { cache: 'no-store' });
         if (!res.ok) return;
         const cloud = await res.json();
-        if (cloud && cloud.data && cloud.departments) {
-          const currentStr = JSON.stringify({ d: cloud.data, depts: cloud.departments, y: cloud.year });
+        if (cloud && cloud.departments && (cloud.yearsData || cloud.data)) {
+          let incomingYears = null;
+          if (cloud.yearsData && typeof cloud.yearsData === 'object' && cloud.yearsData['70']) {
+            incomingYears = cloud.yearsData;
+            if (!incomingYears['71']) {
+              incomingYears['71'] = JSON.parse(JSON.stringify(incomingYears['70']));
+            }
+          } else if (cloud.data) {
+            incomingYears = Object.assign({}, yearsData);
+            const cloudYr = AVAILABLE_YEARS.includes(String(cloud.year)) ? String(cloud.year) : '70';
+            incomingYears[cloudYr] = cloud.data;
+            if (!incomingYears['71']) {
+              incomingYears['71'] = JSON.parse(JSON.stringify(incomingYears['70'] || cloud.data));
+            }
+          }
+
+          const currentStr = JSON.stringify({ yearsData: incomingYears, depts: cloud.departments });
           if (currentStr !== lastCloudJson) {
             lastCloudJson = currentStr;
-            data = cloud.data;
+            yearsData = incomingYears;
             departments = cloud.departments;
-            if (cloud.year) currentYear = cloud.year;
+            data = yearsData[currentYear] || yearsData['70'];
             try {
+              localStorage.setItem('gt_planner_years_v15', JSON.stringify(yearsData));
               localStorage.setItem('gt_planner_data_v15', JSON.stringify(data));
               localStorage.setItem('gt_planner_depts_v15', JSON.stringify(departments));
-              localStorage.setItem('gt_planner_year_v15', currentYear);
             } catch(e) {}
             renderApp();
             updateAutoSaveBadge(true, 'Google Sheets');
