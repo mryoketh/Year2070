@@ -1,9 +1,9 @@
 ﻿{
-    "version":  "2.1_GoogleCalendarEdition",
+    "version":  "2.2_GoogleCalendarEdition_MultiYear",
     "year":  "70",
     "departments":  [
                         {
-                            "color":  "#e11d48",
+                            "color":  "#ea1a1a",
                             "name":  "วิชาการ",
                             "id":  1,
                             "icon":  "fa-heart"
@@ -15,25 +15,25 @@
                             "icon":  "fa-chart-line"
                         },
                         {
-                            "color":  "#dfa23a",
+                            "color":  "#ffa200",
                             "name":  "การตลาด",
                             "id":  3,
                             "icon":  "fa-bullhorn"
                         },
                         {
-                            "color":  "#08c205",
+                            "color":  "#039301",
                             "name":  "ธุรการ",
                             "id":  4,
                             "icon":  "fa-file-lines"
                         },
                         {
                             "color":  "#8b5cf6",
-                            "name":  "ทราย",
+                            "name":  "test",
                             "id":  5,
                             "icon":  "fa-star"
                         },
                         {
-                            "color":  "#0284c7",
+                            "color":  "#4bd3dd",
                             "name":  "ไอที",
                             "id":  6,
                             "icon":  "fa-laptop-code"
@@ -60,6 +60,10 @@
                                              {
                                                  "text":  "ออกบูธวันเด็ก@narit",
                                                  "day":  9
+                                             },
+                                             {
+                                                 "text":  "ติดต่อหอการค้า",
+                                                 "day":  null
                                              }
                                          ]
                            },
@@ -67,12 +71,20 @@
                                "deptId":  3,
                                "items":  [
                                              {
-                                                 "text":  "New Year New Skill",
+                                                 "text":  "Promotion Hybrid+Online",
                                                  "day":  null
                                              },
                                              {
-                                                 "text":  "2.HR โรงเเรม",
-                                                 "day":  1
+                                                 "text":  "เสนอขายหลักสูตรโรงเเรม(เชียงใหม่)",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "คูปองส่วนลด เเนะนำเพื่อนสมัคร",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "ติดตามนักเรียน / KT",
+                                                 "day":  null
                                              }
                                          ]
                            },
@@ -82,6 +94,18 @@
                                              {
                                                  "text":  "สรุปค่าใช่จ่ายวัฒนธรรมจีน",
                                                  "day":  null
+                                             },
+                                             {
+                                                 "text":  "ระบบเช็คชื่อสำหรับคอร์สออนไลน์ 100%",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "ปรับรูปแบบรายงานการประชุม",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "แบบฟอร์มการสั่งหนังสือและเอกสารการเรียน",
+                                                 "day":  null
                                              }
                                          ]
                            },
@@ -89,27 +113,31 @@
                                "deptId":  6,
                                "items":  [
                                              {
-                                                 "text":  "กิจกรรม 1",
+                                                 "text":  "UPS เครื่องกระแต",
                                                  "day":  null
                                              },
                                              {
-                                                 "text":  "กิจกรรมใหม่",
+                                                 "text":  "Mic ห้อง2/1",
                                                  "day":  null
                                              },
                                              {
-                                                 "text":  "กิจกรรมใหม่",
+                                                 "text":  "TV ห้อง2/1",
                                                  "day":  null
                                              },
                                              {
-                                                 "text":  "กิจกรรมใหม่",
+                                                 "text":  "แก้ฟอร์มใบสมัคร",
                                                  "day":  null
                                              },
                                              {
-                                                 "text":  "กิจกรรมใหม่",
+                                                 "text":  "Website ENG",
                                                  "day":  null
                                              },
                                              {
-                                                 "text":  "กิจกรรมใหม่",
+                                                 "text":  "ลง windowใหม่",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "Remove sirithape@gmail",
                                                  "day":  null
                                              }
                                          ]
@@ -131,6 +159,10 @@
                                              {
                                                  "text":  "เทศกาลโคมไฟ",
                                                  "day":  20
+                                             },
+                                             {
+                                                 "text":  "CSR#1 บ้านข้างวัด/JJ  1-19 มี.ค.",
+                                                 "day":  null
                                              }
                                          ]
                            },
@@ -138,7 +170,7 @@
                                "deptId":  3,
                                "items":  [
                                              {
-                                                 "text":  "ห่อเกี๊ยวตรุษจีน",
+                                                 "text":  "ห่อเกี๊ยวตรุษจีน / KT",
                                                  "day":  4
                                              },
                                              {
@@ -151,6 +183,14 @@
                                              },
                                              {
                                                  "text":  "โปรวาเลนไทน์",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "โปรโมทคอร์สโรงเเรมด้วยคลิป AI",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "โปรโมทคอร์สเตรียมสอบ HSK",
                                                  "day":  null
                                              }
                                          ]
@@ -168,6 +208,43 @@
                                              },
                                              {
                                                  "text":  "สรุปค่าใช่จ่ายแจกหนังสือคำศัพท์HSK",
+                                                 "day":  null
+                                             }
+                                         ]
+                           },
+                           {
+                               "deptId":  6,
+                               "items":  [
+                                             {
+                                                 "text":  "Mic2/1",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "TV 2/1",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "แก้ฟอร์มใบสมัคร",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "website ENG",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "ลงwindowใหม่",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "Remove sirithape@gmail",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "zoomroom",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "Office365",
                                                  "day":  null
                                              }
                                          ]
@@ -191,7 +268,7 @@
                                "deptId":  2,
                                "items":  [
                                              {
-                                                 "text":  "CSR#1 บ้านข้างวัด/JJ  1-19 มี.ค.",
+                                                 "text":  "เสนอหลักสูตรอสังหา อรสิริน/DD Property",
                                                  "day":  null
                                              }
                                          ]
@@ -200,15 +277,23 @@
                                "deptId":  3,
                                "items":  [
                                              {
-                                                 "text":  "ป้ายชุนเหลียน",
+                                                 "text":  "ป้ายชุนเหลียน / KT",
                                                  "day":  20
                                              },
                                              {
-                                                 "text":  "เสนอหลักสูตรโรงแรม out source",
+                                                 "text":  "โปรโมทคอร์ส Wellness",
                                                  "day":  null
                                              },
                                              {
-                                                 "text":  "รีวิวแจกหนังคำศัพท์ HSK1",
+                                                 "text":  "โปรโมทคอร์สโรงเเรมผ่าน Linkedin",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "เปลี่ยนภาพชุดใหม่ในการยิงแอดคอร์สพื้นฐาน",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "ติดตามนักเรียน / KT",
                                                  "day":  null
                                              }
                                          ]
@@ -218,6 +303,47 @@
                                "items":  [
                                              {
                                                  "text":  "สรุปค่าใช่จ่ายกิจกรรมป้ายชุนเหลียน",
+                                                 "day":  null
+                                             }
+                                         ]
+                           },
+                           {
+                               "deptId":  6,
+                               "items":  [
+                                             {
+                                                 "text":  "Mic2/1",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "TV 2/1",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "แก้ฟอร์มใบสมัคร",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "website ENG",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "ลงwindowใหม่",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "Remove sirithape@gmail",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "Atom Hostting",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "Form Publisher",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "Canva",
                                                  "day":  null
                                              }
                                          ]
@@ -234,6 +360,10 @@
                                              {
                                                  "text":  "Contentวิชาการ#2",
                                                  "day":  null
+                                             },
+                                             {
+                                                 "text":  "ปฐมพยาบาลเด็ก",
+                                                 "day":  19
                                              }
                                          ]
                            },
@@ -242,7 +372,7 @@
                                "items":  [
                                              {
                                                  "text":  "CSR#2 เพื่อการค้าขาย @วัวลาย",
-                                                 "day":  null
+                                                 "day":  10
                                              },
                                              {
                                                  "text":  "ทำตุง @วัดศรีสุพรรณ",
@@ -254,7 +384,37 @@
                                "deptId":  3,
                                "items":  [
                                              {
-                                                 "text":  "โปรคอร์สท่องเที่ยวจีน",
+                                                 "text":  "โปรโมทคอร์สสำหรับ PC เครื่องสำอางค์",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "โปรโมทคอร์สกลุ่มภาษาอังกฤษพื้นฐาน",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "แคมเปญ Early Bird",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "ทำหนังสือ และแจกหนังสือ HSK1 / KT",
+                                                 "day":  null
+                                             }
+                                         ]
+                           },
+                           {
+                               "deptId":  4,
+                               "items":  [
+                                             {
+                                                 "text":  "รายชื่อนักเรียนค้างชำระมัดจำ/ชำระแล้ว",
+                                                 "day":  null
+                                             }
+                                         ]
+                           },
+                           {
+                               "deptId":  6,
+                               "items":  [
+                                             {
+                                                 "text":  "Domain",
                                                  "day":  null
                                              }
                                          ]
@@ -274,7 +434,7 @@
                                "deptId":  2,
                                "items":  [
                                              {
-                                                 "text":  "เสนอหลักสูตร TECH+EV out Source",
+                                                 "text":  "เสนอหลักสูตร Wellness",
                                                  "day":  null
                                              }
                                          ]
@@ -283,11 +443,37 @@
                                "deptId":  3,
                                "items":  [
                                              {
-                                                 "text":  "โปรโมชั่น",
+                                                 "text":  "ยิงแอดคอร์สโรงเเรม+ลงคลิปตัวอย่างการสอนจริง",
                                                  "day":  null
                                              },
                                              {
-                                                 "text":  "โปรวันเกิดนร./KT",
+                                                 "text":  "เปิดคลาสติวสอบ HSK3+YCT1",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "โปรโมทคอร์สพื้นฐานลงโซเชียล+Linkedin",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "ทำโบรชัวร์ ไหมจีน Book Fair / KT",
+                                                 "day":  null
+                                             }
+                                         ]
+                           },
+                           {
+                               "deptId":  4,
+                               "items":  [
+                                             {
+                                                 "text":  "รายชื่อนักเรียนค้างชำระมัดจำ/ชำระแล้ว",
+                                                 "day":  null
+                                             }
+                                         ]
+                           },
+                           {
+                               "deptId":  6,
+                               "items":  [
+                                             {
+                                                 "text":  "Line@",
                                                  "day":  null
                                              }
                                          ]
@@ -298,8 +484,8 @@
                                "deptId":  1,
                                "items":  [
                                              {
-                                                 "text":  "อบรมครูประจำปี",
-                                                 "day":  null
+                                                 "text":  "อบรมครูประจำปี-workshop",
+                                                 "day":  15
                                              }
                                          ]
                            },
@@ -308,10 +494,6 @@
                                "items":  [
                                              {
                                                  "text":  "บูธ เชียงใหม่ Book fair แอร์พอร์ต",
-                                                 "day":  null
-                                             },
-                                             {
-                                                 "text":  "เสนอหลักสูตรอสังหา อรสิริน/DD Property",
                                                  "day":  null
                                              },
                                              {
@@ -324,15 +506,23 @@
                                "deptId":  3,
                                "items":  [
                                              {
-                                                 "text":  "โปรติวสอบ HSK+YCT",
-                                                 "day":  null
-                                             },
-                                             {
                                                  "text":  "ตกแต่งห้องเทศกาลบ๊ะจ่าง/KT",
                                                  "day":  null
                                              },
                                              {
                                                  "text":  "บ๊ะจ่างกลุ่มเด็ก/KT",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "โปรโมทคอร์ส Technology รถ EV",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "โปรโมชั่น Mid Year Sale 6.6",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "คอร์สติวสอบ จีน+อังกฤษ",
                                                  "day":  null
                                              }
                                          ]
@@ -345,6 +535,19 @@
                                                  "day":  null
                                              }
                                          ]
+                           },
+                           {
+                               "deptId":  6,
+                               "items":  [
+                                             {
+                                                 "text":  "ถ่ายรูปอนุบาลเลิศ,เอี่ยมสะอาด",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "ถ่ายรูปสายดรุณ",
+                                                 "day":  null
+                                             }
+                                         ]
                            }
                        ],
                  "7":  [
@@ -352,7 +555,7 @@
                                "deptId":  1,
                                "items":  [
                                              {
-                                                 "text":  "โครงการระยะสั้นคุณหมิง",
+                                                 "text":  "โครงการระยะสั้น คุณหมิง / กว่างโจว",
                                                  "day":  null
                                              },
                                              {
@@ -367,6 +570,10 @@
                                              {
                                                  "text":  "บูธ เชียงใหม่ Book fair แอร์พอร์ต",
                                                  "day":  null
+                                             },
+                                             {
+                                                 "text":  "เสนอหลักสูตร TECH+EV out Source",
+                                                 "day":  null
                                              }
                                          ]
                            },
@@ -374,7 +581,20 @@
                                "deptId":  3,
                                "items":  [
                                              {
-                                                 "text":  "Mid year sale Online Only",
+                                                 "text":  "Creative Refresh Promotion (Hybrid+Online)",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "ติดตามนักเรียน / KT",
+                                                 "day":  null
+                                             }
+                                         ]
+                           },
+                           {
+                               "deptId":  4,
+                               "items":  [
+                                             {
+                                                 "text":  "สรุปเอกสารบัญชีครึ่งปี70 ส่ง วชิระ",
                                                  "day":  null
                                              }
                                          ]
@@ -402,15 +622,15 @@
                                "deptId":  2,
                                "items":  [
                                              {
-                                                 "text":  "ติดต่อหอการค้า",
-                                                 "day":  null
-                                             },
-                                             {
                                                  "text":  "เทศการซีซี แจก ดอกไม้ ขนม ตามชั้นเรียน 5-8 ส.ค.",
                                                  "day":  8
                                              },
                                              {
                                                  "text":  "คัดเลือกนร.เข้าแข่งขันค้ดลายมือถ้วยพระราชทาน",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "บูธ งานสวนรถไฟ (Amazing Chiang Mai Green Guide Fest)",
                                                  "day":  null
                                              }
                                          ]
@@ -419,7 +639,19 @@
                                "deptId":  3,
                                "items":  [
                                              {
-                                                 "text":  "โปรคอร์สเด็ก",
+                                                 "text":  "โปรวันเเม่",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "โปร CNBC",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "โปรโมทคอร์ส PC รอบ 2",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "ติดตามนักเรียน / KT",
                                                  "day":  null
                                              }
                                          ]
@@ -429,10 +661,6 @@
                                "items":  [
                                              {
                                                  "text":  "สรุปค่าใช่จ่ายกิจกรรมเทศกาลซีซี",
-                                                 "day":  null
-                                             },
-                                             {
-                                                 "text":  "สรุปเอกสารบัญชีครึ่งปี70 ส่ง วชิระ",
                                                  "day":  null
                                              },
                                              {
@@ -458,6 +686,14 @@
                                              {
                                                  "text":  "สมัครแข่งขันค้ดลายมือถ้วยพระราชทาน",
                                                  "day":  21
+                                             },
+                                             {
+                                                 "text":  "บูธ คณะวิทย์ Inter-Education Fair",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "inter book sale @Central Hall",
+                                                 "day":  null
                                              }
                                          ]
                            },
@@ -471,6 +707,14 @@
                                              {
                                                  "text":  "ทำขนมไหว้พระจันทร์+ชิม /G+KT",
                                                  "day":  null
+                                             },
+                                             {
+                                                 "text":  "โปร9.9",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "โปรโมทคอร์สโรงเเรม+ยิงแอด",
+                                                 "day":  null
                                              }
                                          ]
                            },
@@ -479,6 +723,19 @@
                                "items":  [
                                              {
                                                  "text":  "สรุปค่าใช่จ่ายกิจกรรมไหว้พระจันทร์",
+                                                 "day":  null
+                                             }
+                                         ]
+                           },
+                           {
+                               "deptId":  6,
+                               "items":  [
+                                             {
+                                                 "text":  "ถ่ายรูปอนุบาลเลิศ,เอี่ยมสะอาด",
+                                                 "day":  null
+                                             },
+                                             {
+                                                 "text":  "ถ่ายรูปสายดรุณ",
                                                  "day":  null
                                              }
                                          ]
@@ -506,11 +763,7 @@
                                 "deptId":  2,
                                 "items":  [
                                               {
-                                                  "text":  "interbook sale@แอร์พอร์ต",
-                                                  "day":  null
-                                              },
-                                              {
-                                                  "text":  "CSR#3 @nimman",
+                                                  "text":  "บูธลานนาEXPO-หอการค้า",
                                                   "day":  null
                                               }
                                           ]
@@ -519,11 +772,15 @@
                                 "deptId":  3,
                                 "items":  [
                                               {
-                                                  "text":  "Day Camp Work Shop ใบ้คำ โคมจีน",
+                                                  "text":  "โปรโมทคอร์ส Executive Chinese",
                                                   "day":  null
                                               },
                                               {
-                                                  "text":  "จำลองสอบฟรี HSK นร.เก่า",
+                                                  "text":  "แคมเปญ Early Bird Q4",
+                                                  "day":  null
+                                              },
+                                              {
+                                                  "text":  "ติดตามนักเรียน / KT",
                                                   "day":  null
                                               }
                                           ]
@@ -533,6 +790,19 @@
                                 "items":  [
                                               {
                                                   "text":  "สรุปค่าใช่จ่าย Day Camp",
+                                                  "day":  null
+                                              },
+                                              {
+                                                  "text":  "ลงแบบบันทึกสมุดรายชื่อนักเรียนที่เรียนกลุ่มทั้งหมด",
+                                                  "day":  null
+                                              }
+                                          ]
+                            },
+                            {
+                                "deptId":  6,
+                                "items":  [
+                                              {
+                                                  "text":  "จ่าย3BB",
                                                   "day":  null
                                               }
                                           ]
@@ -556,11 +826,11 @@
                                 "deptId":  2,
                                 "items":  [
                                               {
-                                                  "text":  "CSR#4 กาดดาราเทวี",
+                                                  "text":  "บูธงาน @กาดดาราเทวี",
                                                   "day":  null
                                               },
                                               {
-                                                  "text":  "บูธคณะวิทย์",
+                                                  "text":  "บูธ คณะวิทย์ Job Fair",
                                                   "day":  null
                                               }
                                           ]
@@ -577,7 +847,15 @@
                                                   "day":  null
                                               },
                                               {
-                                                  "text":  "คอร์ส CN Flash sale",
+                                                  "text":  "คอร์ส CN Mega sale 11.11",
+                                                  "day":  null
+                                              },
+                                              {
+                                                  "text":  "โปรโมทคอร์สฝึกทักษะการแปลเอกสารและการเป็นล่าม",
+                                                  "day":  null
+                                              },
+                                              {
+                                                  "text":  "ตะลุยข้อสอบปลายปี",
                                                   "day":  null
                                               }
                                           ]
@@ -587,6 +865,23 @@
                                 "items":  [
                                               {
                                                   "text":  "สรุปค่าใช่จ่ายกิจกรรมลอยกระทง",
+                                                  "day":  null
+                                              },
+                                              {
+                                                  "text":  "ลงแบบบันทึกสมุดรายชื่อนักเรียนที่เรียนกลุ่มทั้งหมด",
+                                                  "day":  null
+                                              },
+                                              {
+                                                  "text":  "รวบรวมเอกสารปี 2570",
+                                                  "day":  null
+                                              }
+                                          ]
+                            },
+                            {
+                                "deptId":  6,
+                                "items":  [
+                                              {
+                                                  "text":  "Gemini Pro +google 5TB",
                                                   "day":  null
                                               }
                                           ]
@@ -606,7 +901,7 @@
                                 "deptId":  2,
                                 "items":  [
                                               {
-                                                  "text":  "บูธwinter Fes@nimcity/Meta mall",
+                                                  "text":  "บูธ งาน winter Fes@nimcity/Meta mall",
                                                   "day":  null
                                               }
                                           ]
@@ -621,6 +916,18 @@
                                               {
                                                   "text":  "20-24 ทำถังหูลู่/KT",
                                                   "day":  null
+                                              },
+                                              {
+                                                  "text":  "โปร 12.12",
+                                                  "day":  null
+                                              },
+                                              {
+                                                  "text":  "แพ็กเกจอบรมภาษาจีนโรงแรมแบบ",
+                                                  "day":  null
+                                              },
+                                              {
+                                                  "text":  "ถ่ายทำวิดีโอสัมภาษณ์ความสำเร็จนักเรียนปี 2570",
+                                                  "day":  null
                                               }
                                           ]
                             },
@@ -630,10 +937,1842 @@
                                               {
                                                   "text":  "สรุปค่าใช่จ่าย ถังหูลู่",
                                                   "day":  null
+                                              },
+                                              {
+                                                  "text":  "รวบรวมเอกสารปี 2570",
+                                                  "day":  null
+                                              },
+                                              {
+                                                  "text":  "ลงแบบบันทึกสมุดรายชื่อนักเรียนที่เรียนกลุ่มทั้งหมด",
+                                                  "day":  null
                                               }
                                           ]
                             }
                         ]
              },
-    "updatedAt":  "2026-11-29T02:34:10.085Z"
+    "yearsData":  {
+                      "70":  {
+                                 "1":  [
+                                           {
+                                               "deptId":  1,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "สื่อแสดงวัฒนธรรมจีน มุมถ่ายรูป ชุดจีน 2/1",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "Contentวิชาการ#1",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  2,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "ออกบูธวันเด็ก@narit",
+                                                                 "day":  9
+                                                             },
+                                                             {
+                                                                 "text":  "ติดต่อหอการค้า",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  3,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "Promotion Hybrid+Online",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "เสนอขายหลักสูตรโรงเเรม(เชียงใหม่)",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "คูปองส่วนลด เเนะนำเพื่อนสมัคร",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "ติดตามนักเรียน / KT",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  4,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "สรุปค่าใช่จ่ายวัฒนธรรมจีน",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "ระบบเช็คชื่อสำหรับคอร์สออนไลน์ 100%",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "ปรับรูปแบบรายงานการประชุม",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "แบบฟอร์มการสั่งหนังสือและเอกสารการเรียน",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  6,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "UPS เครื่องกระแต",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "Mic ห้อง2/1",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "TV ห้อง2/1",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "แก้ฟอร์มใบสมัคร",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "Website ENG",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "ลง windowใหม่",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "Remove sirithape@gmail",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           }
+                                       ],
+                                 "2":  [
+                                           {
+                                               "deptId":  1,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "หลักสูตรจีน-wellness",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  2,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "เทศกาลโคมไฟ",
+                                                                 "day":  20
+                                                             },
+                                                             {
+                                                                 "text":  "CSR#1 บ้านข้างวัด/JJ  1-19 มี.ค.",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  3,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "ห่อเกี๊ยวตรุษจีน / KT",
+                                                                 "day":  4
+                                                             },
+                                                             {
+                                                                 "text":  "ตกแต่งตรุษจีน/KT",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "โคมจีนกลุ่มเด็ก/KT",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "โปรวาเลนไทน์",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "โปรโมทคอร์สโรงเเรมด้วยคลิป AI",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "โปรโมทคอร์สเตรียมสอบ HSK",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  4,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "สรุปเอกสารบัญชีส่ง วชิระ",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "สรุปค่าใช่จ่ายกิจกรรมตรุษจีน",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "สรุปค่าใช่จ่ายแจกหนังสือคำศัพท์HSK",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  6,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "Mic2/1",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "TV 2/1",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "แก้ฟอร์มใบสมัคร",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "website ENG",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "ลงwindowใหม่",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "Remove sirithape@gmail",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "zoomroom",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "Office365",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           }
+                                       ],
+                                 "3":  [
+                                           {
+                                               "deptId":  1,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "สอนฟรีCSRเพื่อการค้าขาย 2ชม",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "หลักสูตรเสนอขายสินค้าPC",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  2,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "เสนอหลักสูตรอสังหา อรสิริน/DD Property",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  3,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "ป้ายชุนเหลียน / KT",
+                                                                 "day":  20
+                                                             },
+                                                             {
+                                                                 "text":  "โปรโมทคอร์ส Wellness",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "โปรโมทคอร์สโรงเเรมผ่าน Linkedin",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "เปลี่ยนภาพชุดใหม่ในการยิงแอดคอร์สพื้นฐาน",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "ติดตามนักเรียน / KT",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  4,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "สรุปค่าใช่จ่ายกิจกรรมป้ายชุนเหลียน",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  6,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "Mic2/1",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "TV 2/1",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "แก้ฟอร์มใบสมัคร",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "website ENG",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "ลงwindowใหม่",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "Remove sirithape@gmail",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "Atom Hostting",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "Form Publisher",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "Canva",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           }
+                                       ],
+                                 "4":  [
+                                           {
+                                               "deptId":  1,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "ประชุมครูเด็ก",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "Contentวิชาการ#2",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "ปฐมพยาบาลเด็ก",
+                                                                 "day":  19
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  2,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "CSR#2 เพื่อการค้าขาย @วัวลาย",
+                                                                 "day":  10
+                                                             },
+                                                             {
+                                                                 "text":  "ทำตุง @วัดศรีสุพรรณ",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  3,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "โปรโมทคอร์สสำหรับ PC เครื่องสำอางค์",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "โปรโมทคอร์สกลุ่มภาษาอังกฤษพื้นฐาน",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "แคมเปญ Early Bird",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "ทำหนังสือ และแจกหนังสือ HSK1 / KT",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  4,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "รายชื่อนักเรียนค้างชำระมัดจำ/ชำระแล้ว",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  6,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "Domain",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           }
+                                       ],
+                                 "5":  [
+                                           {
+                                               "deptId":  1,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "หลักสูตร TECH+EV",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  2,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "เสนอหลักสูตร Wellness",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  3,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "ยิงแอดคอร์สโรงเเรม+ลงคลิปตัวอย่างการสอนจริง",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "เปิดคลาสติวสอบ HSK3+YCT1",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "โปรโมทคอร์สพื้นฐานลงโซเชียล+Linkedin",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "ทำโบรชัวร์ ไหมจีน Book Fair / KT",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  4,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "รายชื่อนักเรียนค้างชำระมัดจำ/ชำระแล้ว",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  6,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "Line@",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           }
+                                       ],
+                                 "6":  [
+                                           {
+                                               "deptId":  1,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "อบรมครูประจำปี-workshop",
+                                                                 "day":  15
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  2,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "บูธ เชียงใหม่ Book fair แอร์พอร์ต",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "เสนอหลักสูตรเสนอขายสินค้าPC ไทยวัสดุ/Homepro",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  3,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "ตกแต่งห้องเทศกาลบ๊ะจ่าง/KT",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "บ๊ะจ่างกลุ่มเด็ก/KT",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "โปรโมทคอร์ส Technology รถ EV",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "โปรโมชั่น Mid Year Sale 6.6",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "คอร์สติวสอบ จีน+อังกฤษ",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  4,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "สรุปค่าใช่จ่ายกิจกรรมเทศกาลบ๊ะจ่าง",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  6,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "ถ่ายรูปอนุบาลเลิศ,เอี่ยมสะอาด",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "ถ่ายรูปสายดรุณ",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           }
+                                       ],
+                                 "7":  [
+                                           {
+                                               "deptId":  1,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "โครงการระยะสั้น คุณหมิง / กว่างโจว",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "Contentวิชาการ#3",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  2,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "บูธ เชียงใหม่ Book fair แอร์พอร์ต",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "เสนอหลักสูตร TECH+EV out Source",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  3,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "Creative Refresh Promotion (Hybrid+Online)",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "ติดตามนักเรียน / KT",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  4,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "สรุปเอกสารบัญชีครึ่งปี70 ส่ง วชิระ",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           }
+                                       ],
+                                 "8":  [
+                                           {
+                                               "deptId":  1,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "หลักสูตรผู้บริหาร",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "ติวสอบHSK@ส่วนบุญ#1",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "แข่งคัดลายมือจีน",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  2,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "เทศการซีซี แจก ดอกไม้ ขนม ตามชั้นเรียน 5-8 ส.ค.",
+                                                                 "day":  8
+                                                             },
+                                                             {
+                                                                 "text":  "คัดเลือกนร.เข้าแข่งขันค้ดลายมือถ้วยพระราชทาน",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "บูธ งานสวนรถไฟ (Amazing Chiang Mai Green Guide Fest)",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  3,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "โปรวันเเม่",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "โปร CNBC",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "โปรโมทคอร์ส PC รอบ 2",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "ติดตามนักเรียน / KT",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  4,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "สรุปค่าใช่จ่ายกิจกรรมเทศกาลซีซี",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "สรุปค่าใช้จ่ายคัดลายมือ",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           }
+                                       ],
+                                 "9":  [
+                                           {
+                                               "deptId":  1,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "ติวสอบHSK@ส่วนบุญ#2",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  2,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "สมัครแข่งขันค้ดลายมือถ้วยพระราชทาน",
+                                                                 "day":  21
+                                                             },
+                                                             {
+                                                                 "text":  "บูธ คณะวิทย์ Inter-Education Fair",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "inter book sale @Central Hall",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  3,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "ไหว้พระจันทร์",
+                                                                 "day":  15
+                                                             },
+                                                             {
+                                                                 "text":  "ทำขนมไหว้พระจันทร์+ชิม /G+KT",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "โปร9.9",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "โปรโมทคอร์สโรงเเรม+ยิงแอด",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  4,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "สรุปค่าใช่จ่ายกิจกรรมไหว้พระจันทร์",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  6,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "ถ่ายรูปอนุบาลเลิศ,เอี่ยมสะอาด",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "ถ่ายรูปสายดรุณ",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           }
+                                       ],
+                                 "10":  [
+                                            {
+                                                "deptId":  1,
+                                                "items":  [
+                                                              {
+                                                                  "text":  "พบปะเจ้าของภาษา",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "หลักสูตรการแปลและล่า",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "Contentวิชาการ#4",
+                                                                  "day":  null
+                                                              }
+                                                          ]
+                                            },
+                                            {
+                                                "deptId":  2,
+                                                "items":  [
+                                                              {
+                                                                  "text":  "บูธลานนาEXPO-หอการค้า",
+                                                                  "day":  null
+                                                              }
+                                                          ]
+                                            },
+                                            {
+                                                "deptId":  3,
+                                                "items":  [
+                                                              {
+                                                                  "text":  "โปรโมทคอร์ส Executive Chinese",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "แคมเปญ Early Bird Q4",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "ติดตามนักเรียน / KT",
+                                                                  "day":  null
+                                                              }
+                                                          ]
+                                            },
+                                            {
+                                                "deptId":  4,
+                                                "items":  [
+                                                              {
+                                                                  "text":  "สรุปค่าใช่จ่าย Day Camp",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "ลงแบบบันทึกสมุดรายชื่อนักเรียนที่เรียนกลุ่มทั้งหมด",
+                                                                  "day":  null
+                                                              }
+                                                          ]
+                                            },
+                                            {
+                                                "deptId":  6,
+                                                "items":  [
+                                                              {
+                                                                  "text":  "จ่าย3BB",
+                                                                  "day":  null
+                                                              }
+                                                          ]
+                                            }
+                                        ],
+                                 "11":  [
+                                            {
+                                                "deptId":  1,
+                                                "items":  [
+                                                              {
+                                                                  "text":  "แข่งขันทักษะภายใน",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "แข่งขันวัฒนธรรม ร้องเพลง แต่งกาย",
+                                                                  "day":  null
+                                                              }
+                                                          ]
+                                            },
+                                            {
+                                                "deptId":  2,
+                                                "items":  [
+                                                              {
+                                                                  "text":  "บูธงาน @กาดดาราเทวี",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "บูธ คณะวิทย์ Job Fair",
+                                                                  "day":  null
+                                                              }
+                                                          ]
+                                            },
+                                            {
+                                                "deptId":  3,
+                                                "items":  [
+                                                              {
+                                                                  "text":  "ลอยกระทง",
+                                                                  "day":  13
+                                                              },
+                                                              {
+                                                                  "text":  "แข่งขันVDO คลิปพูดบทความลอยกระทง 1รางวัล /KT",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "คอร์ส CN Mega sale 11.11",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "โปรโมทคอร์สฝึกทักษะการแปลเอกสารและการเป็นล่าม",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "ตะลุยข้อสอบปลายปี",
+                                                                  "day":  null
+                                                              }
+                                                          ]
+                                            },
+                                            {
+                                                "deptId":  4,
+                                                "items":  [
+                                                              {
+                                                                  "text":  "สรุปค่าใช่จ่ายกิจกรรมลอยกระทง",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "ลงแบบบันทึกสมุดรายชื่อนักเรียนที่เรียนกลุ่มทั้งหมด",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "รวบรวมเอกสารปี 2570",
+                                                                  "day":  null
+                                                              }
+                                                          ]
+                                            },
+                                            {
+                                                "deptId":  6,
+                                                "items":  [
+                                                              {
+                                                                  "text":  "Gemini Pro +google 5TB",
+                                                                  "day":  null
+                                                              }
+                                                          ]
+                                            }
+                                        ],
+                                 "12":  [
+                                            {
+                                                "deptId":  1,
+                                                "items":  [
+                                                              {
+                                                                  "text":  "หลักสูตรจีนบัญชี",
+                                                                  "day":  null
+                                                              }
+                                                          ]
+                                            },
+                                            {
+                                                "deptId":  2,
+                                                "items":  [
+                                                              {
+                                                                  "text":  "บูธ งาน winter Fes@nimcity/Meta mall",
+                                                                  "day":  null
+                                                              }
+                                                          ]
+                                            },
+                                            {
+                                                "deptId":  3,
+                                                "items":  [
+                                                              {
+                                                                  "text":  "คริสมาสต์",
+                                                                  "day":  25
+                                                              },
+                                                              {
+                                                                  "text":  "20-24 ทำถังหูลู่/KT",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "โปร 12.12",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "แพ็กเกจอบรมภาษาจีนโรงแรมแบบ",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "ถ่ายทำวิดีโอสัมภาษณ์ความสำเร็จนักเรียนปี 2570",
+                                                                  "day":  null
+                                                              }
+                                                          ]
+                                            },
+                                            {
+                                                "deptId":  4,
+                                                "items":  [
+                                                              {
+                                                                  "text":  "สรุปค่าใช่จ่าย ถังหูลู่",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "รวบรวมเอกสารปี 2570",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "ลงแบบบันทึกสมุดรายชื่อนักเรียนที่เรียนกลุ่มทั้งหมด",
+                                                                  "day":  null
+                                                              }
+                                                          ]
+                                            }
+                                        ]
+                             },
+                      "71":  {
+                                 "1":  [
+                                           {
+                                               "deptId":  1,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "สื่อแสดงวัฒนธรรมจีน มุมถ่ายรูป ชุดจีน 2/1",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "Contentวิชาการ#1",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  2,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "ออกบูธวันเด็ก@narit",
+                                                                 "day":  9
+                                                             },
+                                                             {
+                                                                 "text":  "ติดต่อหอการค้า",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  3,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "Promotion Hybrid+Online",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "เสนอขายหลักสูตรโรงเเรม(เชียงใหม่)",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "คูปองส่วนลด เเนะนำเพื่อนสมัคร",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "ติดตามนักเรียน / KT",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  4,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "สรุปค่าใช่จ่ายวัฒนธรรมจีน",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "ระบบเช็คชื่อสำหรับคอร์สออนไลน์ 100%",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "ปรับรูปแบบรายงานการประชุม",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "แบบฟอร์มการสั่งหนังสือและเอกสารการเรียน",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  6,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "UPS เครื่องกระแต",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "Mic ห้อง2/1",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "TV ห้อง2/1",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "แก้ฟอร์มใบสมัคร",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "Website ENG",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "ลง windowใหม่",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "Remove sirithape@gmail",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           }
+                                       ],
+                                 "2":  [
+                                           {
+                                               "deptId":  1,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "หลักสูตรจีน-wellness",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  2,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "เทศกาลโคมไฟ",
+                                                                 "day":  20
+                                                             },
+                                                             {
+                                                                 "text":  "CSR#1 บ้านข้างวัด/JJ  1-19 มี.ค.",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  3,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "ห่อเกี๊ยวตรุษจีน / KT",
+                                                                 "day":  4
+                                                             },
+                                                             {
+                                                                 "text":  "ตกแต่งตรุษจีน/KT",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "โคมจีนกลุ่มเด็ก/KT",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "โปรวาเลนไทน์",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "โปรโมทคอร์สโรงเเรมด้วยคลิป AI",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "โปรโมทคอร์สเตรียมสอบ HSK",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  4,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "สรุปเอกสารบัญชีส่ง วชิระ",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "สรุปค่าใช่จ่ายกิจกรรมตรุษจีน",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "สรุปค่าใช่จ่ายแจกหนังสือคำศัพท์HSK",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  6,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "Mic2/1",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "TV 2/1",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "แก้ฟอร์มใบสมัคร",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "website ENG",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "ลงwindowใหม่",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "Remove sirithape@gmail",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "zoomroom",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "Office365",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           }
+                                       ],
+                                 "3":  [
+                                           {
+                                               "deptId":  1,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "สอนฟรีCSRเพื่อการค้าขาย 2ชม",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "หลักสูตรเสนอขายสินค้าPC",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  2,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "เสนอหลักสูตรอสังหา อรสิริน/DD Property",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  3,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "ป้ายชุนเหลียน / KT",
+                                                                 "day":  20
+                                                             },
+                                                             {
+                                                                 "text":  "โปรโมทคอร์ส Wellness",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "โปรโมทคอร์สโรงเเรมผ่าน Linkedin",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "เปลี่ยนภาพชุดใหม่ในการยิงแอดคอร์สพื้นฐาน",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "ติดตามนักเรียน / KT",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  4,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "สรุปค่าใช่จ่ายกิจกรรมป้ายชุนเหลียน",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  6,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "Mic2/1",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "TV 2/1",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "แก้ฟอร์มใบสมัคร",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "website ENG",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "ลงwindowใหม่",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "Remove sirithape@gmail",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "Atom Hostting",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "Form Publisher",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "Canva",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           }
+                                       ],
+                                 "4":  [
+                                           {
+                                               "deptId":  1,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "ประชุมครูเด็ก",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "Contentวิชาการ#2",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "ปฐมพยาบาลเด็ก",
+                                                                 "day":  19
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  2,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "CSR#2 เพื่อการค้าขาย @วัวลาย",
+                                                                 "day":  10
+                                                             },
+                                                             {
+                                                                 "text":  "ทำตุง @วัดศรีสุพรรณ",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  3,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "โปรโมทคอร์สสำหรับ PC เครื่องสำอางค์",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "โปรโมทคอร์สกลุ่มภาษาอังกฤษพื้นฐาน",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "แคมเปญ Early Bird",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "ทำหนังสือ และแจกหนังสือ HSK1 / KT",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  4,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "รายชื่อนักเรียนค้างชำระมัดจำ/ชำระแล้ว",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  6,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "Domain",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           }
+                                       ],
+                                 "5":  [
+                                           {
+                                               "deptId":  1,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "หลักสูตร TECH+EV",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  2,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "เสนอหลักสูตร Wellness",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  3,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "ยิงแอดคอร์สโรงเเรม+ลงคลิปตัวอย่างการสอนจริง",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "เปิดคลาสติวสอบ HSK3+YCT1",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "โปรโมทคอร์สพื้นฐานลงโซเชียล+Linkedin",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "ทำโบรชัวร์ ไหมจีน Book Fair / KT",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  4,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "รายชื่อนักเรียนค้างชำระมัดจำ/ชำระแล้ว",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  6,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "Line@",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           }
+                                       ],
+                                 "6":  [
+                                           {
+                                               "deptId":  1,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "อบรมครูประจำปี-workshop",
+                                                                 "day":  15
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  2,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "บูธ เชียงใหม่ Book fair แอร์พอร์ต",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "เสนอหลักสูตรเสนอขายสินค้าPC ไทยวัสดุ/Homepro",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  3,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "ตกแต่งห้องเทศกาลบ๊ะจ่าง/KT",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "บ๊ะจ่างกลุ่มเด็ก/KT",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "โปรโมทคอร์ส Technology รถ EV",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "โปรโมชั่น Mid Year Sale 6.6",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "คอร์สติวสอบ จีน+อังกฤษ",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  4,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "สรุปค่าใช่จ่ายกิจกรรมเทศกาลบ๊ะจ่าง",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  6,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "ถ่ายรูปอนุบาลเลิศ,เอี่ยมสะอาด",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "ถ่ายรูปสายดรุณ",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           }
+                                       ],
+                                 "7":  [
+                                           {
+                                               "deptId":  1,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "โครงการระยะสั้น คุณหมิง / กว่างโจว",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "Contentวิชาการ#3",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  2,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "บูธ เชียงใหม่ Book fair แอร์พอร์ต",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "เสนอหลักสูตร TECH+EV out Source",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  3,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "Creative Refresh Promotion (Hybrid+Online)",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "ติดตามนักเรียน / KT",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  4,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "สรุปเอกสารบัญชีครึ่งปี70 ส่ง วชิระ",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           }
+                                       ],
+                                 "8":  [
+                                           {
+                                               "deptId":  1,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "หลักสูตรผู้บริหาร",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "ติวสอบHSK@ส่วนบุญ#1",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "แข่งคัดลายมือจีน",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  2,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "เทศการซีซี แจก ดอกไม้ ขนม ตามชั้นเรียน 5-8 ส.ค.",
+                                                                 "day":  8
+                                                             },
+                                                             {
+                                                                 "text":  "คัดเลือกนร.เข้าแข่งขันค้ดลายมือถ้วยพระราชทาน",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "บูธ งานสวนรถไฟ (Amazing Chiang Mai Green Guide Fest)",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  3,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "โปรวันเเม่",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "โปร CNBC",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "โปรโมทคอร์ส PC รอบ 2",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "ติดตามนักเรียน / KT",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  4,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "สรุปค่าใช่จ่ายกิจกรรมเทศกาลซีซี",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "สรุปค่าใช้จ่ายคัดลายมือ",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           }
+                                       ],
+                                 "9":  [
+                                           {
+                                               "deptId":  1,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "ติวสอบHSK@ส่วนบุญ#2",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  2,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "สมัครแข่งขันค้ดลายมือถ้วยพระราชทาน",
+                                                                 "day":  21
+                                                             },
+                                                             {
+                                                                 "text":  "บูธ คณะวิทย์ Inter-Education Fair",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "inter book sale @Central Hall",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  3,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "ไหว้พระจันทร์",
+                                                                 "day":  15
+                                                             },
+                                                             {
+                                                                 "text":  "ทำขนมไหว้พระจันทร์+ชิม /G+KT",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "โปร9.9",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "โปรโมทคอร์สโรงเเรม+ยิงแอด",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  4,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "สรุปค่าใช่จ่ายกิจกรรมไหว้พระจันทร์",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           },
+                                           {
+                                               "deptId":  6,
+                                               "items":  [
+                                                             {
+                                                                 "text":  "ถ่ายรูปอนุบาลเลิศ,เอี่ยมสะอาด",
+                                                                 "day":  null
+                                                             },
+                                                             {
+                                                                 "text":  "ถ่ายรูปสายดรุณ",
+                                                                 "day":  null
+                                                             }
+                                                         ]
+                                           }
+                                       ],
+                                 "10":  [
+                                            {
+                                                "deptId":  1,
+                                                "items":  [
+                                                              {
+                                                                  "text":  "พบปะเจ้าของภาษา",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "หลักสูตรการแปลและล่า",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "Contentวิชาการ#4",
+                                                                  "day":  null
+                                                              }
+                                                          ]
+                                            },
+                                            {
+                                                "deptId":  2,
+                                                "items":  [
+                                                              {
+                                                                  "text":  "บูธลานนาEXPO-หอการค้า",
+                                                                  "day":  null
+                                                              }
+                                                          ]
+                                            },
+                                            {
+                                                "deptId":  3,
+                                                "items":  [
+                                                              {
+                                                                  "text":  "โปรโมทคอร์ส Executive Chinese",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "แคมเปญ Early Bird Q4",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "ติดตามนักเรียน / KT",
+                                                                  "day":  null
+                                                              }
+                                                          ]
+                                            },
+                                            {
+                                                "deptId":  4,
+                                                "items":  [
+                                                              {
+                                                                  "text":  "สรุปค่าใช่จ่าย Day Camp",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "ลงแบบบันทึกสมุดรายชื่อนักเรียนที่เรียนกลุ่มทั้งหมด",
+                                                                  "day":  null
+                                                              }
+                                                          ]
+                                            },
+                                            {
+                                                "deptId":  6,
+                                                "items":  [
+                                                              {
+                                                                  "text":  "จ่าย3BB",
+                                                                  "day":  null
+                                                              }
+                                                          ]
+                                            }
+                                        ],
+                                 "11":  [
+                                            {
+                                                "deptId":  1,
+                                                "items":  [
+                                                              {
+                                                                  "text":  "แข่งขันทักษะภายใน",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "แข่งขันวัฒนธรรม ร้องเพลง แต่งกาย",
+                                                                  "day":  null
+                                                              }
+                                                          ]
+                                            },
+                                            {
+                                                "deptId":  2,
+                                                "items":  [
+                                                              {
+                                                                  "text":  "บูธงาน @กาดดาราเทวี",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "บูธ คณะวิทย์ Job Fair",
+                                                                  "day":  null
+                                                              }
+                                                          ]
+                                            },
+                                            {
+                                                "deptId":  3,
+                                                "items":  [
+                                                              {
+                                                                  "text":  "ลอยกระทง",
+                                                                  "day":  13
+                                                              },
+                                                              {
+                                                                  "text":  "แข่งขันVDO คลิปพูดบทความลอยกระทง 1รางวัล /KT",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "คอร์ส CN Mega sale 11.11",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "โปรโมทคอร์สฝึกทักษะการแปลเอกสารและการเป็นล่าม",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "ตะลุยข้อสอบปลายปี",
+                                                                  "day":  null
+                                                              }
+                                                          ]
+                                            },
+                                            {
+                                                "deptId":  4,
+                                                "items":  [
+                                                              {
+                                                                  "text":  "สรุปค่าใช่จ่ายกิจกรรมลอยกระทง",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "ลงแบบบันทึกสมุดรายชื่อนักเรียนที่เรียนกลุ่มทั้งหมด",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "รวบรวมเอกสารปี 2570",
+                                                                  "day":  null
+                                                              }
+                                                          ]
+                                            },
+                                            {
+                                                "deptId":  6,
+                                                "items":  [
+                                                              {
+                                                                  "text":  "Gemini Pro +google 5TB",
+                                                                  "day":  null
+                                                              }
+                                                          ]
+                                            }
+                                        ],
+                                 "12":  [
+                                            {
+                                                "deptId":  1,
+                                                "items":  [
+                                                              {
+                                                                  "text":  "หลักสูตรจีนบัญชี",
+                                                                  "day":  null
+                                                              }
+                                                          ]
+                                            },
+                                            {
+                                                "deptId":  2,
+                                                "items":  [
+                                                              {
+                                                                  "text":  "บูธ งาน winter Fes@nimcity/Meta mall",
+                                                                  "day":  null
+                                                              }
+                                                          ]
+                                            },
+                                            {
+                                                "deptId":  3,
+                                                "items":  [
+                                                              {
+                                                                  "text":  "คริสมาสต์",
+                                                                  "day":  25
+                                                              },
+                                                              {
+                                                                  "text":  "20-24 ทำถังหูลู่/KT",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "โปร 12.12",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "แพ็กเกจอบรมภาษาจีนโรงแรมแบบ",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "ถ่ายทำวิดีโอสัมภาษณ์ความสำเร็จนักเรียนปี 2570",
+                                                                  "day":  null
+                                                              }
+                                                          ]
+                                            },
+                                            {
+                                                "deptId":  4,
+                                                "items":  [
+                                                              {
+                                                                  "text":  "สรุปค่าใช่จ่าย ถังหูลู่",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "รวบรวมเอกสารปี 2570",
+                                                                  "day":  null
+                                                              },
+                                                              {
+                                                                  "text":  "ลงแบบบันทึกสมุดรายชื่อนักเรียนที่เรียนกลุ่มทั้งหมด",
+                                                                  "day":  null
+                                                              }
+                                                          ]
+                                            }
+                                        ]
+                             }
+                  },
+    "updatedAt":  "2026-12-01T12:40:53.552Z"
 }
